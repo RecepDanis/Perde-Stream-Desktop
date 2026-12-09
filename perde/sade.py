@@ -107,6 +107,9 @@ def main():
     for rel, old, new in EDITS:
         p = os.path.join(ROOT, *rel.split('/'))
         s = open(p, encoding='utf-8').read()
+        eklenen = [l for l in new.splitlines() if l.strip() and l not in old.splitlines()]
+        if (new and new in s) or (eklenen and all(l in s for l in eklenen)):
+            continue  # zaten uygulanmış
         if s.count(old) == 1:
             open(p, 'w', encoding='utf-8', newline='\n').write(s.replace(old, new))
         elif new and new not in s:

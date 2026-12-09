@@ -1,4 +1,4 @@
-﻿﻿[Setup]
+﻿[Setup]
 #include "version.iss"
 AppId={{819EE8B9-69B9-48B9-B10A-90FAEFD06D7F}}
 AppName=Perde Stream Desktop

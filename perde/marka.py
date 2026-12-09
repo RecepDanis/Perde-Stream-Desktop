@@ -50,8 +50,10 @@ def main():
     bad = 0
     for rel, old, new, count in EDITS:
         p = os.path.join(ROOT, *rel.split('/'))
-        s = open(p, encoding='utf-8').read()
+        s = open(p, encoding='utf-8-sig').read()
         n = s.count(old)
+        if new in s and (old not in new or s.count(new) >= max(count or 1, 1)):
+            continue  # zaten uygulanmış
         if n and (count is None or n == count):
             open(p, 'w', encoding='utf-8', newline='\n').write(s.replace(old, new))
         elif new not in s:
@@ -68,7 +70,7 @@ def main():
 
 def installer():
     p = os.path.join(ROOT, 'installer', 'setup.iss')
-    s = open(p, encoding='utf-8').read()
+    s = open(p, encoding='utf-8-sig').read()
     reps = [
         ('AppId={{C626E83F-8C3A-4D78-B5B3-FA19FE223E0C}', 'AppId={{819EE8B9-69B9-48B9-B10A-90FAEFD06D7F}'),
         ('AppName=CloudStream\n', 'AppName=%s\n' % NAME),

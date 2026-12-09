@@ -64,7 +64,7 @@ fun StreamLoadingOverlay(
                     .data(backdropUrl)
                     .size(640, 360)
                     .build(),
-                contentDescription = "Backdrop",
+                contentDescription = "Arka plan",
                 contentScale = ContentScale.Crop,
                 modifier = Modifier.fillMaxSize().blur(24.dp),
             )
@@ -82,7 +82,7 @@ fun StreamLoadingOverlay(
             ) {
                 Icon(
                     imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                    contentDescription = "Back",
+                    contentDescription = "Geri",
                     tint = Color.White,
                     modifier = Modifier.size(32.dp),
                 )
@@ -100,7 +100,7 @@ fun StreamLoadingOverlay(
                         onClick = onCancel,
                         modifier = Modifier.align(Alignment.TopEnd).padding(8.dp),
                     ) {
-                        Icon(Icons.Default.Close, contentDescription = "Close", tint = DesktopUi.TextMuted)
+                        Icon(Icons.Default.Close, contentDescription = "Kapat", tint = DesktopUi.TextMuted)
                     }
                 }
 
@@ -238,7 +238,7 @@ fun PlayerLoadingOverlay(
         ) {
             Icon(
                 imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                contentDescription = "Back",
+                contentDescription = "Geri",
                 tint = Color.White,
                 modifier = Modifier.size(28.dp),
             )

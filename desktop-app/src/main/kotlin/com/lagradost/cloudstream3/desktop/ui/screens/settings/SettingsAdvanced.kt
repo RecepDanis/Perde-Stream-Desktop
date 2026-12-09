@@ -191,7 +191,7 @@ fun SettingsAdvanced(viewModel: SettingsViewModel) {
                             color = MaterialTheme.colorScheme.primary,
                         )
                         DesktopIconButton(onClick = { viewModel.onEvent(SettingsUiEvent.RefreshStorageMetrics) }) {
-                            Icon(Icons.Default.Refresh, contentDescription = "Refresh", modifier = Modifier.size(20.dp))
+                            Icon(Icons.Default.Refresh, contentDescription = "Yenile", modifier = Modifier.size(20.dp))
                         }
                     }
                 }

@@ -344,7 +344,7 @@ fun ComposeHomeScreen(
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
                     Icon(
                         imageVector = androidx.compose.material.icons.Icons.Default.Warning,
-                        contentDescription = "No providers",
+                        contentDescription = "Kaynak yok",
                         modifier = Modifier.size(64.dp),
                         tint = MaterialTheme.colorScheme.onSurfaceVariant,
                     )

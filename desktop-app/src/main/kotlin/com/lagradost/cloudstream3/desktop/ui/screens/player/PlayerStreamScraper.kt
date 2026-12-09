@@ -71,7 +71,7 @@ class PlayerStreamScraper(
 
                     if (!streamUrl.isNullOrBlank()) {
                         val file = item?.files?.find { it.id == fileId }
-                        val videoTitle = file?.name?.takeIf { it.isNotBlank() } ?: nextEp.name ?: "Next Episode"
+                        val videoTitle = file?.name?.takeIf { it.isNotBlank() } ?: nextEp.name ?: "Sonraki bölüm"
                         val effectiveBytes = file?.size ?: 0L
                         val sizeStr = if (effectiveBytes > 0L) {
                             val gb = effectiveBytes.toDouble() / (1024.0 * 1024.0 * 1024.0)
@@ -262,10 +262,10 @@ class PlayerStreamScraper(
                 currentLaunchData.loadResponse?.tags?.contains("Live") == true
             val ytQualities = if (isLiveStream) {
                 listOf(
-                    Pair(0, "Live (Auto)"),
-                    Pair(com.lagradost.cloudstream3.utils.Qualities.P1080.value, "Live 1080p"),
-                    Pair(com.lagradost.cloudstream3.utils.Qualities.P720.value, "Live 720p"),
-                    Pair(com.lagradost.cloudstream3.utils.Qualities.P480.value, "Live 480p"),
+                    Pair(0, "Canlı (otomatik)"),
+                    Pair(com.lagradost.cloudstream3.utils.Qualities.P1080.value, "Canlı 1080p"),
+                    Pair(com.lagradost.cloudstream3.utils.Qualities.P720.value, "Canlı 720p"),
+                    Pair(com.lagradost.cloudstream3.utils.Qualities.P480.value, "Canlı 480p"),
                 )
             } else {
                 listOf(

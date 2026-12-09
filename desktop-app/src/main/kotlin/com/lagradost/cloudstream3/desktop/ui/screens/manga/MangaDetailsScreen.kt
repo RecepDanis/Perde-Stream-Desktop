@@ -677,7 +677,7 @@ fun MangaDetailsScreen(
                                     Icon(Icons.Default.Download, contentDescription = null, modifier = Modifier.size(16.dp))
                                     Spacer(Modifier.width(6.dp))
                                     Text(
-                                        text = if (activeDownloadCount > 0) "Downloading ($activeDownloadCount)" else "Download",
+                                        text = if (activeDownloadCount > 0) "Downloading ($activeDownloadCount)" else "İndir",
                                         fontSize = 12.sp,
                                     )
                                 }

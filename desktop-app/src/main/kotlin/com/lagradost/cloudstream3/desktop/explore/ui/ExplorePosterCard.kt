@@ -191,7 +191,7 @@ internal fun ExplorePosterCard(
                         ) {
                             Icon(
                                 imageVector = Icons.Default.PlayArrow,
-                                contentDescription = "Play",
+                                contentDescription = "Oynat",
                                 tint = Color.White,
                                 modifier = Modifier.size(32.dp).padding(start = 2.dp),
                             )
@@ -303,7 +303,7 @@ internal fun ExplorePosterCard(
                             ) {
                                 Icon(
                                     imageVector = Icons.Default.Check,
-                                    contentDescription = "Watched",
+                                    contentDescription = "İzlendi",
                                     tint = MaterialTheme.colorScheme.primary,
                                     modifier = Modifier.size(11.dp),
                                 )

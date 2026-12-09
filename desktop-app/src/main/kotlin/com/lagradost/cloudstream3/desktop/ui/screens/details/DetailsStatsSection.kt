@@ -123,7 +123,7 @@ fun DetailsStatsSection(
             list.add("Status" to status)
         }
         if (!relDate.isNullOrBlank()) {
-            val dateLabel = if (isTv) "First Aired" else "Release Date"
+            val dateLabel = if (isTv) "İlk yayın" else "Release Date"
             list.add(dateLabel to formatReleaseDate(relDate))
         }
         if (!runtimeStr.isNullOrBlank()) {
@@ -141,7 +141,7 @@ fun DetailsStatsSection(
             list.add("Original Language" to lang)
         }
         if (seasons != null && seasons > 0) {
-            val epStr = if (episodes != null && episodes > 0) " ($episodes Episodes)" else ""
+            val epStr = if (episodes != null && episodes > 0) " ($episodes bölüm)" else ""
             list.add("Seasons" to "$seasons ${if (seasons == 1) "Season" else "Seasons"}$epStr")
         }
         if (budget != null && budget > 0) {
@@ -351,7 +351,7 @@ private fun ProductionCompanySectionLayout(
                         horizontalArrangement = Arrangement.spacedBy(4.dp),
                     ) {
                         Text(
-                            text = if (expanded) "Show less" else "Show all (${companies.size})",
+                            text = if (expanded) "Daha az göster" else "Show all (${companies.size})",
                             style = MaterialTheme.typography.labelSmall,
                             color = MaterialTheme.colorScheme.primary,
                             fontWeight = FontWeight.Medium,
@@ -458,7 +458,7 @@ fun DetailsStudiosSection(
     if (displayCompanies.isEmpty()) return
 
     val sectionTitle = if (!separateNetworksPref && netCompanies.isNotEmpty() && prodCompanies.isNotEmpty()) {
-        "STUDIOS & NETWORKS"
+        "STÜDYOLAR VE KANALLAR"
     } else {
         "STUDIOS"
     }

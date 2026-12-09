@@ -344,7 +344,7 @@ fun SectionHeader(
 }
 
 /**
- * Neutral monochromatic glass "View All" capsule button for category row headers.
+ * Neutral monochromatic glass "Tümünü gör" capsule button for category row headers.
  * Aligns to 34dp height with matching curve and spring feedback.
  */
 @Composable

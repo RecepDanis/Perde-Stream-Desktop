@@ -242,7 +242,7 @@ fun LocalBookmarkCard(
             ) {
                 Icon(
                     imageVector = if (isProviderMissing) Icons.Default.Sync else Icons.Default.PlayArrow,
-                    contentDescription = if (isProviderMissing) "Re-link" else "Open",
+                    contentDescription = if (isProviderMissing) "Re-link" else "Aç",
                     tint = Color.White,
                     modifier = Modifier.size(30.dp),
                 )
@@ -455,13 +455,13 @@ fun TrackerLibraryCard(
             ) {
                 val progressText = when {
                     entry.isMovie -> when (entry.status) {
-                        UnifiedWatchStatus.COMPLETED -> "Watched"
-                        UnifiedWatchStatus.PLAN_TO_WATCH -> "Plan to Watch"
-                        UnifiedWatchStatus.DROPPED -> if (entry.progress >= 1) "Watched • Dropped" else "Dropped"
-                        UnifiedWatchStatus.PAUSED -> "Paused"
-                        UnifiedWatchStatus.WATCHING -> "Watching"
+                        UnifiedWatchStatus.COMPLETED -> "İzlendi"
+                        UnifiedWatchStatus.PLAN_TO_WATCH -> "İzlenecek"
+                        UnifiedWatchStatus.DROPPED -> if (entry.progress >= 1) "Watched • Dropped" else "Bırakıldı"
+                        UnifiedWatchStatus.PAUSED -> "Ara verildi"
+                        UnifiedWatchStatus.WATCHING -> "İzleniyor"
                         UnifiedWatchStatus.REWATCHING -> "Rewatching"
-                        UnifiedWatchStatus.NONE -> if (entry.progress >= 1) "Watched" else "Unwatched"
+                        UnifiedWatchStatus.NONE -> if (entry.progress >= 1) "İzlendi" else "İzlenmedi"
                     }
                     entry.totalEpisodes != null && entry.totalEpisodes > 0 -> "Ep ${entry.progress} / ${entry.totalEpisodes}"
                     else -> "Ep ${entry.progress}"
@@ -537,7 +537,7 @@ fun TrackerLibraryCard(
                 if (entry.releaseBounds.isAiringOrHiatus) {
                     add("Airing")
                 } else if (entry.releaseBounds.isNotYetReleased) {
-                    add("Upcoming")
+                    add("Yakında")
                 }
             }
             if (metaParts.isNotEmpty() || entry.score100 > 0 || linkedBookmark != null) {

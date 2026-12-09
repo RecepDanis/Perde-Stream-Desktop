@@ -107,7 +107,7 @@ fun SettingsCardsLayoutScreen() {
     val sampleMovie = remember {
         val dummyApi = object : MainAPI() {
             override var mainUrl = ""
-            override var name = "Preview"
+            override var name = "Önizleme"
             override val hasMainPage = true
         }
         dummyApi.newMovieSearchResponse("Dune: Part Two [4K] [HDR]", "preview_dune", TvType.Movie, false) {
@@ -297,7 +297,7 @@ fun SettingsCardsLayoutScreen() {
                                 if (isSelected) {
                                     Icon(
                                         Icons.Default.CheckCircle,
-                                        contentDescription = "Selected",
+                                        contentDescription = "Seçili",
                                         tint = MaterialTheme.colorScheme.primary,
                                         modifier = Modifier.size(16.dp),
                                     )
@@ -576,7 +576,7 @@ fun SettingsCardsLayoutScreen() {
                             ) {
                                 Icon(
                                     imageVector = Icons.Default.DragHandle,
-                                    contentDescription = "Drag to reorder",
+                                    contentDescription = "Sıralamak için sürükle",
                                     tint = if (isDraggingThis) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
                                     modifier = Modifier.size(20.dp),
                                 )
@@ -665,7 +665,7 @@ fun SettingsCardsLayoutScreen() {
 
                     Icon(
                         imageVector = if (isAdvancedOpen) Icons.Default.ExpandLess else Icons.Default.ExpandMore,
-                        contentDescription = if (isAdvancedOpen) "Collapse" else "Expand",
+                        contentDescription = if (isAdvancedOpen) "Daralt" else "Expand",
                         tint = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.size(24.dp),
                     )

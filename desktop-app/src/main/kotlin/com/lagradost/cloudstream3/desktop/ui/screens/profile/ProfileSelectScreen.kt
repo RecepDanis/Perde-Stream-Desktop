@@ -125,7 +125,7 @@ fun ProfileSelectScreen(
                 verticalArrangement = Arrangement.Center,
             ) {
                 Text(
-                    text = if (uiState.isManageMode) "Manage Profiles" else "Who's Watching?",
+                    text = if (uiState.isManageMode) "Profilleri yönet" else "Kim izliyor?",
                     style = MaterialTheme.typography.headlineLarge,
                     fontWeight = FontWeight.ExtraBold,
                     color = MaterialTheme.colorScheme.onBackground,
@@ -133,7 +133,7 @@ fun ProfileSelectScreen(
                 )
                 Spacer(modifier = Modifier.height(8.dp))
                 Text(
-                    text = if (uiState.isManageMode) "Click any profile to customize its name, colors, picture, or PIN." else "Select a profile to continue watching your movies and series.",
+                    text = if (uiState.isManageMode) "Adını, rengini, resmini ya da PIN'ini değiştirmek için bir profile tıkla." else "Devam etmek için bir profil seç.",
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     textAlign = TextAlign.Center,
@@ -189,13 +189,13 @@ fun ProfileSelectScreen(
                         ) {
                             Column {
                                 Text(
-                                    "Auto Sign-In on Launch",
+                                    "Açılışta otomatik giriş",
                                     style = MaterialTheme.typography.bodyMedium,
                                     fontWeight = FontWeight.SemiBold,
                                     color = MaterialTheme.colorScheme.onSurface,
                                 )
                                 Text(
-                                    "Automatically sign in to active profile at startup without prompting",
+                                    "Açılışta sormadan bu profille gir",
                                     style = MaterialTheme.typography.bodySmall,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 )
@@ -305,7 +305,7 @@ private fun ProfileCardItem(
                         .background(Color.Black.copy(alpha = 0.65f)),
                     contentAlignment = Alignment.Center,
                 ) {
-                    Icon(Icons.Default.Lock, contentDescription = "Locked", tint = Color.White, modifier = Modifier.size(13.dp))
+                    Icon(Icons.Default.Lock, contentDescription = "Kilitli", tint = Color.White, modifier = Modifier.size(13.dp))
                 }
             }
 
@@ -332,7 +332,7 @@ private fun ProfileCardItem(
                         .background(Color.Black.copy(alpha = 0.55f)),
                     contentAlignment = Alignment.Center,
                 ) {
-                    Icon(Icons.Default.Edit, contentDescription = "Edit", tint = Color.White, modifier = Modifier.size(32.dp))
+                    Icon(Icons.Default.Edit, contentDescription = "Düzenle", tint = Color.White, modifier = Modifier.size(32.dp))
                 }
             }
         }
@@ -416,7 +416,7 @@ private fun AddProfileCardItem(
         ) {
             Icon(
                 Icons.Default.Add,
-                contentDescription = "Add Profile",
+                contentDescription = "Profil ekle",
                 modifier = Modifier.size(36.dp),
                 tint = if (isActiveVisual) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
             )

@@ -1271,3 +1271,227 @@ Update ${update.newVersion} downloaded. Ready to install.	${update.newVersion} i
 External Link	Dış bağlantı
 You are about to open an external link. How would you like to open it?	Dış bir bağlantı açılacak. Nasıl açılsın?
 Don't ask me again	Bir daha sorma
+Not Installed ✓	Kurulu değil ✓
+Not Installed	Kurulu değil
+Unselect All	Seçimi kaldır
+Select All (${filteredPlugins.size})	Hepsini seç (${filteredPlugins.size})
+Installing ${prog.first}/${prog.second}...	Kuruluyor ${prog.first}/${prog.second}...
+Install (${selectedUninstalledItems.size})	Kur (${selectedUninstalledItems.size})
+Select All ($totalCount)	Hepsini seç ($totalCount)
+Stremio Addons	Stremio eklentileri
+Plugin Security Notice: 	Eklenti güvenlik uyarısı: 
+Plugin Security: 	Eklenti güvenliği: 
+Failed to load repository. Check the URL and try again.	Depo yüklenemedi. Adresi kontrol edip tekrar dene.
+Removing ${urls.size} repositories...	${urls.size} depo kaldırılıyor...
+Error removing repositories: $reason	Depolar kaldırılırken hata: $reason
+Refreshing ${urls.size} selected repositories...	Seçili ${urls.size} depo yenileniyor...
+Refreshing selected repositories ($done/$total)...	Seçili depolar yenileniyor ($done/$total)...
+Refreshed ${urls.size} repositories ($count plugins indexed).	${urls.size} depo yenilendi ($count eklenti).
+Error refreshing: $reason	Yenileme hatası: $reason
+Refreshing repositories...	Depolar yenileniyor...
+Refreshing repositories ($done/$total)...	Depolar yenileniyor ($done/$total)...
+Fetching plugins from repositories...	Depolardan eklentiler getiriliyor...
+Fetching repositories ($done/$total)...	Depolar getiriliyor ($done/$total)...
+Installing 0/${queue.size} extensions...	Kuruluyor 0/${queue.size} eklenti...
+Downloaded $done/${queue.size} extensions...	İndirildi $done/${queue.size} eklenti...
+Failed to download '${plugin.name}': Network or server error	'${plugin.name}' indirilemedi: ağ ya da sunucu hatası
+Enabled '${plugin.name}' (v${casResult.entry.version}) for '$profileName' (reused cached extension)	'${plugin.name}' (v${casResult.entry.version}) etkinleştirildi
+Installed '${plugin.name}' (v${plugin.version}) for '$profileName'	'${plugin.name}' (v${plugin.version}) kuruldu
+Suspicious bytecode or unverified class access detected.	Şüpheli kod ya da doğrulanmamış sınıf erişimi bulundu.
+Failed to install '${plugin.name}': ${e.message ?: e.javaClass.simpleName}	'${plugin.name}' kurulamadı: ${e.message ?: e.javaClass.simpleName}
+Enabled '${casResult.entry.name}' (reused cached binary)	'${casResult.entry.name}' etkinleştirildi
+Imported '${casResult.entry.name}'	'${casResult.entry.name}' içe aktarıldı
+Installed '${it.name}' successfully!	'${it.name}' kuruldu!
+Failed to install addon	Eklenti kurulamadı
+Customize ${catalogProvider?.name}	${catalogProvider?.name} ayarları
+Manage Home Screen Feed	Ana sayfa içeriği
+Enable, disable, and drag to reorder catalogs.	Katalogları aç, kapat, sürükleyip sırala.
+Mix, reorder, and customize multiple providers.	Birden çok kaynağı karıştır ve sırala.
+Choose a provider to display on your Home Screen.	Ana sayfada gösterilecek kaynağı seç.
+P2P is disabled. Enable it to use torrent providers.	P2P kapalı. Torrent kaynakları için aç.
+TorrServer is currently disabled. Would you like to enable P2P to use all sources, or continue with direct streams only (torrents will be auto-skipped in real time)?	TorrServer kapalı. Tüm kaynaklar için P2P açılsın mı, yoksa yalnızca doğrudan yayınlarla mı devam edilsin (torrentler atlanır)?
+Select All (${filteredInstalledPlugins.size})	Hepsini seç (${filteredInstalledPlugins.size})
+Uninstalling...	Kaldırılıyor...
+Uninstall (${selectedPlugins.size})	Kaldır (${selectedPlugins.size})
+No installed plugins matched \"$searchQuery\".	'$searchQuery' ile eşleşen kurulu eklenti yok.
+Applying...	Uygulanıyor...
+Apply & Close	Uygula ve kapat
+Stremio & External Catalogs	Stremio ve dış kataloglar
+Accounts & API Integrations	Hesaplar ve API bağlantıları
+Scrapers & Engines	Kazıyıcılar ve motorlar
+General Configurations	Genel ayarlar
+Maximum simultaneous connection threads for network operations.	Ağ işlemleri için en fazla eşzamanlı bağlantı.
+Connection timeout duration in seconds.	Bağlantı zaman aşımı (saniye).
+Prioritize direct file download links over streaming playback.	Doğrudan dosya bağlantılarını yayına tercih et.
+Configure authentication credentials/API key for $friendly.	$friendly için giriş bilgisi / API anahtarı.
+Configure the API or media server endpoint address.	API ya da medya sunucusu adresi.
+Configure external streaming catalog endpoints.	Dış katalog adresleri.
+Configure subtitle provider and language integration.	Altyazı kaynağı ve dili.
+Preferred media streaming quality.	Tercih edilen yayın kalitesi.
+Toggle individual sub-scrapers and data sources for this plugin.	Bu eklentinin alt kaynaklarını aç/kapat.
+Enable or disable this data source.	Bu kaynağı aç ya da kapat.
+Adjust configuration setting for $friendly.	$friendly ayarı.
+Delete Profile?	Profil silinsin mi?
+Are you sure you want to delete profile '${uiState.originalName}'? Its watch history and bookmarks will be permanently removed.	'${uiState.originalName}' profili silinsin mi? İzleme geçmişi ve yer imleri kalıcı olarak silinir.
+Avatar Credits & Licenses	Avatar lisansları
+Set up profile identity, artwork, and access lock.	Profil adı, resmi ve kilidi.
+Customize profile name, avatar artwork, and security lock.	Profil adı, resmi ve kilidi.
+Profile	Profil
+Profile Name	Profil adı
+Family and animation highlights.	Aile ve animasyon içerikleri öne çıkar.
+Auto Sign-In on Launch	Açılışta otomatik giriş
+Skip switcher when opening the app.	Açılışta profil seçimini atla.
+Profile PIN Lock	Profil PIN kilidi
+Require a 4–6 digit PIN to enter.	Girişte 4–6 haneli PIN iste.
+PINs cannot be recovered or reset if forgotten.	PIN unutulursa kurtarılamaz.
+Save Profile	Profili kaydet
+Delete Profile	Profili sil
+Avatar & Artwork	Avatar ve resim
+Pick a color palette for your profile initial.	Profil harfin için bir renk seç.
+Use a local image, animated GIF, or remote image URL.	Bilgisayarından resim, GIF ya da resim adresi kullan.
+Scroll to browse styles, choose a background, and select an avatar.	Stillere göz at, arka plan ve avatar seç.
+Gradients	Renkler
+Image / GIF	Resim / GIF
+Avatars	Avatarlar
+Color Palette	Renk paleti
+Gradient mode displays your profile's first letter on the selected color gradient.	Seçilen renkte profil adının ilk harfi gösterilir.
+Image or Animated GIF URL / Local Path	Resim ya da GIF adresi / dosya yolu
+Choose Avatar Image / GIF	Avatar resmi / GIF seç
+Browse Local Image / GIF	Bilgisayardan resim / GIF seç
+Crop & Adjust	Kırp ve ayarla
+Supports static PNG, JPG, WebP, and animated GIF files. Remote URLs are cached locally as PNG/GIF when you save.	PNG, JPG, WebP ve GIF desteklenir. Adresler kaydedince bilgisayara alınır.
+Curated Mix	Karışık
+Load 20 more	20 tane daha
+Fresh set	Yenile
+Custom word or phrase	Özel kelime
+Type any word to generate an avatar	Avatar için bir kelime yaz
+Hide custom word	Özel kelimeyi gizle
+Custom word	Özel kelime
+Who's Watching?	Kim izliyor?
+Click any profile to customize its name, colors, picture, or PIN.	Adını, rengini, resmini ya da PIN'ini değiştirmek için bir profile tıkla.
+Select a profile to continue watching your movies and series.	Devam etmek için bir profil seç.
+Automatically sign in to active profile at startup without prompting	Açılışta sormadan bu profille gir
+Edit	Düzenle
+Remove \"${repo.name}\" (${repo.url}) from your saved repositories?	'${repo.name}' (${repo.url}) deposu kaldırılsın mı?
+Plugin	Eklenti
+Search plugins inside ${repo.name}...	${repo.name} içinde eklenti ara...
+Select All (${repoPlugins.size})	Hepsini seç (${repoPlugins.size})
+Install (${selectedUninstalled.size})	Kur (${selectedUninstalled.size})
+This repository currently has no listed plugins.	Bu depoda eklenti yok.
+No plugins matched your current filters in ${repo.name}.	${repo.name} içinde filtreye uyan eklenti yok.
+Remove \"${target.name}\" (${target.url}) from your saved repositories?	'${target.name}' (${target.url}) deposu kaldırılsın mı?
+Select All (${filteredRepos.size})	Hepsini seç (${filteredRepos.size})
+No repositories matched \"$repoFilterQuery\".	'$repoFilterQuery' ile eşleşen depo yok.
+Documentaries	Belgeseller
+Search catalog addons (movies, series, anime)...	Kataloglarda ara (film, dizi, anime)...
+Search movies, series, anime...	Film, dizi, anime ara...
+Search catalog addons	Kataloglarda ara
+Search movies, series, or anime	Film, dizi ya da anime ara
+No results found for \"${uiState.searchQuery}\"	'${uiState.searchQuery}' için sonuç yok
+Search across catalogs with multi-extension stream matching.	Kataloglarda ara, kaynaklarda eşleştir.
+Searching across all installed plugins.	Tüm kurulu eklentilerde aranıyor.
+Searching across ${uiState.selectedProviderNames.size} selected sources.	Seçili ${uiState.selectedProviderNames.size} kaynakta aranıyor.
+Try checking your spelling or search a different title.	Yazımı kontrol et ya da başka bir ad dene.
+Try selecting more sources or check your spelling.	Daha çok kaynak seç ya da yazımı kontrol et.
+Test ${api.name}	${api.name} test et
+TorrServer removed from disk	TorrServer silindi
+Delete yt-dlp Resolver?	yt-dlp silinsin mi?
+Download completed successfully	İndirme bitti
+Download failed	İndirme başarısız
+Download cancelled	İndirme iptal edildi
+Downloading in background...	Arka planda indiriliyor...
+Notifications	Bildirimler
+Extensions Updated	Eklentiler güncellendi
+View ${pluginHistory.size} past extension update(s)	${pluginHistory.size} eski eklenti güncellemesini gör
+Just now	Az önce
+Downloading Portable Package...	Taşınabilir paket indiriliyor...
+Downloading Setup Installer...	Kurulum dosyası indiriliyor...
+Portable Update Downloaded	Taşınabilir güncelleme indirildi
+Installer Downloaded & Ready	Kurulum dosyası hazır
+CloudStream will close automatically so the installer can update your files without interruption.	Kurulum dosyaları güncelleyebilsin diye uygulama kendiliğinden kapanacak.
+Network connection interrupted. You can retry or download directly from GitHub.	Bağlantı kesildi. Tekrar dene ya da GitHub'dan indir.
+No release notes provided.	Sürüm notu yok.
+Update Engine Now	Şimdi güncelle
+Exit Full Screen (Esc / F11)	Tam ekrandan çık (Esc / F11)
+Full Screen (F11)	Tam ekran (F11)
+Exit Full Screen	Tam ekrandan çık
+Full Screen	Tam ekran
+Mounting active extension...	Etkin eklenti yükleniyor...
+Checking active extension updates...	Eklenti güncellemeleri denetleniyor...
+Initializing runtime...	Başlatılıyor...
+Loading storage & security...	Depolama ve güvenlik yükleniyor...
+Connecting network...	Ağa bağlanılıyor...
+Finalizing UI...	Arayüz hazırlanıyor...
+No items found.	İçerik bulunamadı.
+Connection error	Bağlantı hatası
+Season $selectedSeason Cast & Characters	$selectedSeason. sezon oyuncuları
+Season $selectedSeason	$selectedSeason. sezon
+All Seasons	Tüm sezonlar
+Season $s	$s. sezon
+Voice: ${actor.voiceActor?.name}	Ses: ${actor.voiceActor?.name}
+Voice	Ses
+Asian Drama	Asya dizisi
+Hide secondary actions	Diğer seçenekleri gizle
+Show more actions & tracking	Diğer seçenekler
+Show more actions	Diğer seçenekler
+Open in Browser (${provider.name})	Tarayıcıda aç (${provider.name})
+Unwatched	İzlenmedi
+Not rated	Puanlanmadı
+Screenshot ${index + 1}	Görüntü ${index + 1}
+Connection Timed Out (${timeoutMs / 1000}s)	Bağlantı zaman aşımı (${timeoutMs / 1000} sn)
+Now playing: ${currentPhase.link.name}$qualStr	Oynatılıyor: ${currentPhase.link.name}$qualStr
+Stream ended prematurely at ${posSec}s	Yayın erken bitti (${posSec} sn)
+Stream interrupted prematurely (${posSec}s / ${durSec}s)	Yayın kesildi (${posSec} / ${durSec} sn)
+Playback paused: Sleep timer reached end of episode	Uyku zamanlayıcısı: bölüm sonunda duraklatıldı
+Stream error ($reason). Reconnecting (${retries + 1}/$maxRetries)...	Yayın hatası ($reason). Yeniden bağlanılıyor (${retries + 1}/$maxRetries)...
+All $totalCandidates sources failed ($reason)	$totalCandidates kaynağın hiçbiri açılmadı ($reason)
+Switching to ${link.name}$qualStr...	${link.name}$qualStr kaynağına geçiliyor...
+Plugin not found — cannot load video.	Eklenti bulunamadı, video açılamıyor.
+Downloaded (Offline)	İndirilmiş (çevrimdışı)
+No next episode found	Sonraki bölüm yok
+No previous episode found	Önceki bölüm yok
+Episode is not available on ${currentProvider.name}.	Bu bölüm ${currentProvider.name} kaynağında yok.
+S${ep.season} • EPISODE $epNum	S${ep.season} • BÖLÜM $epNum
+EPISODE $epNum	BÖLÜM $epNum
+Episode title hidden	Bölüm adı gizli
+Description hidden.	Açıklama gizli.
+Runtime: $runTimeStr	Süre: $runTimeStr
+No description available.	Açıklama yok.
+S${ep.season} E$epNum	S${ep.season} B$epNum
+Ep $epNum	Bölüm $epNum
+Description hidden by Anti-spoiler.	Açıklama gizli (sürpriz bozmasın).
+No description available for this episode.	Bu bölümün açıklaması yok.
+Rate This Episode	Bölümü puanla
+Rate this episode (saved locally)	Bölümü puanla
+Syncing...	Eşitleniyor...
+Season ${history.season} • Episode ${history.episode}: $epTitle	${history.season}. sezon • ${history.episode}. bölüm: $epTitle
+Season ${history.season} • Episode ${history.episode}	${history.season}. sezon • ${history.episode}. bölüm
+Could not start player.	Oynatıcı başlatılamadı.
+Link failed. Auto-trying next: ${nextLink.name}	Bağlantı açılmadı. Sıradaki deneniyor: ${nextLink.name}
+P2P Torrent Streaming enabled	P2P torrent yayını açıldı
+TorrServer installed successfully	TorrServer kuruldu
+Finding streams for you...	Bağlantılar aranıyor...
+No streams found for this title.	Bu içerik için bağlantı bulunamadı.
+Invalid stream	Geçersiz bağlantı
+Launching ${effectivePlayer.uppercase()}...	${effectivePlayer.uppercase()} açılıyor...
+Playing in embedded player: ${link.name}	Oynatılıyor: ${link.name}
+Provider failed ($pluginName): $message	Kaynak hatası ($pluginName): $message
+Network error reaching $url: $message	Ağ hatası ($url): $message
+Unknown error: $message	Bilinmeyen hata: $message
+Connection Timed Out	Bağlantı zaman aşımı
+Connection Refused	Bağlantı reddedildi
+Encrypted Stream (DRM)	Şifreli yayın (DRM)
+Hardware Decoder Error	Donanım çözücü hatası
+Slow down (-0.25x)	Yavaşlat (-0.25x)
+Toggle Fullscreen	Tam ekran aç/kapat
+Navigation & Seeking	Gezinme ve sarma
+Seek ±10 seconds	±10 saniye sar
+Micro-seek ±2 seconds	±2 saniye sar
+Skip 85s (OP / Intro)	85 sn atla (giriş)
+Mute / Unmute	Sesi kapat / aç
+Subtitles & Sync	Altyazı ve senkron
+Toggle Subtitles On / Off	Altyazı aç / kapat
+Subtitle Delay (±100ms sync)	Altyazı gecikmesi (±100 ms)
+Stream does not support seeking	Bu yayında sarma yapılamıyor
+Skipped ${interval.label}	Atlandı: ${interval.label}
+Failed to load subtitle: ${track.name}	Altyazı yüklenemedi: ${track.name}

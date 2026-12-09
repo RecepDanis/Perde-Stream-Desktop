@@ -92,7 +92,7 @@ fun StudioSliderControl(
             ) {
                 StudioStepperButton(
                     icon = Icons.Default.Remove,
-                    contentDescription = "Decrease $label",
+                    contentDescription = "$label azalt",
                     enabled = value > valueRange.start,
                     onClick = { onValueChange((value - step).coerceIn(valueRange)) },
                 )

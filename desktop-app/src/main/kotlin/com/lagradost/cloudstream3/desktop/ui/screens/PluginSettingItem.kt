@@ -161,7 +161,7 @@ fun PluginSettingItem(
                                 DesktopIconButton(onClick = { showSelectDialog = false }) {
                                     Icon(
                                         imageVector = Icons.Default.Close,
-                                        contentDescription = "Close",
+                                        contentDescription = "Kapat",
                                         tint = MaterialTheme.colorScheme.onSurfaceVariant,
                                     )
                                 }
@@ -469,7 +469,7 @@ fun PluginSettingItem(
                                                 DesktopIconButton(onClick = { showProviderDialog = false }) {
                                                     Icon(
                                                         imageVector = Icons.Default.Close,
-                                                        contentDescription = "Close",
+                                                        contentDescription = "Kapat",
                                                         tint = MaterialTheme.colorScheme.onSurfaceVariant,
                                                     )
                                                 }
@@ -635,7 +635,7 @@ fun PluginSettingItem(
                                         DesktopIconButton(onClick = { showPassword = !showPassword }) {
                                             Icon(
                                                 imageVector = if (showPassword) Icons.Default.VisibilityOff else Icons.Default.Visibility,
-                                                contentDescription = if (showPassword) "Hide" else "Show",
+                                                contentDescription = if (showPassword) "Gizle" else "Göster",
                                                 tint = MaterialTheme.colorScheme.onSurfaceVariant,
                                             )
                                         }

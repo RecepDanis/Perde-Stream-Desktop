@@ -1027,7 +1027,7 @@ private fun TrackerProgressSection(
             val isMovieWatched = entry.editProgress >= 1
             DrawerSectionHeader(title = "Movie Progress") {
                 DesktopBadgePill(
-                    text = if (isMovieWatched) "Watched" else "Unwatched",
+                    text = if (isMovieWatched) "İzlendi" else "İzlenmedi",
                     containerColor = if (isMovieWatched) brandColor.copy(alpha = 0.16f) else Color.White.copy(alpha = 0.06f),
                     contentColor = if (isMovieWatched) brandColor else theme.TextMuted,
                     fontWeight = FontWeight.Bold,
@@ -1250,12 +1250,12 @@ private fun TrackerRatingSection(
                         ) {
                             Icon(
                                 imageVector = if (entry.isFavourite) Icons.Default.Favorite else Icons.Default.FavoriteBorder,
-                                contentDescription = "Favorite",
+                                contentDescription = "Favori",
                                 tint = if (entry.isFavourite) StatusRose else theme.TextMuted,
                                 modifier = Modifier.size(13.dp),
                             )
                             Text(
-                                text = if (entry.isFavourite) "Favorited" else "Favorite",
+                                text = if (entry.isFavourite) "Favorited" else "Favori",
                                 style = MaterialTheme.typography.labelSmall,
                                 color = if (entry.isFavourite) StatusRose else theme.TextMuted,
                             )
@@ -2065,11 +2065,11 @@ private fun formatTrackerProgressLabel(entry: DetailsTrackerEntryState, isMovie:
     entry.boundEntry != null -> {
         if (isMovie) {
             entry.remoteStatus?.status?.takeIf { it != UnifiedWatchStatus.NONE }?.label
-                ?: if (entry.editProgress >= 1) "Watched" else "Linked"
+                ?: if (entry.editProgress >= 1) "İzlendi" else "Linked"
         } else {
             val prog = entry.remoteStatus?.progress ?: entry.editProgress
             val tot = entry.remoteStatus?.totalEpisodes ?: entry.boundEntry.expectedTotalEpisodes?.toInt()
-            if (tot != null && tot > 0) "$prog/$tot" else "Ep $prog"
+            if (tot != null && tot > 0) "$prog/$tot" else "Bölüm $prog"
         }
     }
     entry.searchResults.isNotEmpty() -> "Match Found"

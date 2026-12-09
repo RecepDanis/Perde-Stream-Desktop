@@ -69,7 +69,7 @@ fun SeasonSelectionDialog(
                 ) {
                     Icon(
                         Icons.Default.Close,
-                        contentDescription = "Close",
+                        contentDescription = "Kapat",
                         tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f),
                         modifier = Modifier.size(20.dp),
                     )
@@ -85,7 +85,7 @@ fun SeasonSelectionDialog(
                 items(seasons, key = { it }) { season ->
                     val isSelected = season == selectedSeason
                     val meta = enrichedSeasonsMetadata.find { it.seasonNumber == season }
-                    val seasonName = if (season == 0) "Specials" else "Season $season"
+                    val seasonName = if (season == 0) "Özel bölümler" else "Season $season"
                     val customSubtitle = meta?.name?.takeIf { it.isNotBlank() && it != seasonName && !it.equals("Season $season", ignoreCase = true) }
                     val epCount = allEpisodesList.count { it.season == season || (it.season == null && season == 1) }
 

@@ -31,7 +31,7 @@ fun TopBarOverlay(
             onClick = onBackClick,
             modifier = Modifier.align(Alignment.CenterStart),
         ) {
-            Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back", tint = Color.White)
+            Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Geri", tint = Color.White)
         }
 
         // Centered Titles

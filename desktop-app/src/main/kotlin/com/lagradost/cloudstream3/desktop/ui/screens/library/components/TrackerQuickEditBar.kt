@@ -178,7 +178,7 @@ fun TrackerQuickEditBar(
                         ) {
                             Icon(Icons.Default.Check, contentDescription = null, tint = if (isMovieWatched) brandColor else theme.TextMuted, modifier = Modifier.size(15.dp))
                             Text(
-                                text = if (isMovieWatched) "Watched" else "Unwatched",
+                                text = if (isMovieWatched) "İzlendi" else "İzlenmedi",
                                 style = MaterialTheme.typography.labelMedium,
                                 fontWeight = FontWeight.SemiBold,
                                 color = if (isMovieWatched) brandColor else theme.TextPrimary,
@@ -251,7 +251,7 @@ fun TrackerQuickEditBar(
                     ) {
                         Icon(
                             imageVector = if (quickEdit.isFavourite) Icons.Default.Favorite else Icons.Default.FavoriteBorder,
-                            contentDescription = "Favorite",
+                            contentDescription = "Favori",
                             tint = if (quickEdit.isFavourite) Color(0xFFFB7185) else theme.TextPrimary,
                             modifier = Modifier.size(16.dp),
                         )

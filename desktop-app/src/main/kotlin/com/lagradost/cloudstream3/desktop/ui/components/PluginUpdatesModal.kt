@@ -300,7 +300,7 @@ fun PluginUpdatesModal(
                         } else {
                             Icon(
                                 Icons.Default.Refresh,
-                                contentDescription = "Refresh",
+                                contentDescription = "Yenile",
                                 modifier = Modifier.size(16.dp),
                             )
                             Spacer(modifier = Modifier.width(8.dp))
@@ -315,7 +315,7 @@ fun PluginUpdatesModal(
                         ) {
                             Icon(
                                 Icons.Default.DoneAll,
-                                contentDescription = "Mark Read",
+                                contentDescription = "Okundu say",
                                 modifier = Modifier.size(16.dp),
                             )
                             Spacer(modifier = Modifier.width(6.dp))
@@ -329,7 +329,7 @@ fun PluginUpdatesModal(
                     ) {
                         Icon(
                             Icons.Default.Close,
-                            contentDescription = "Close",
+                            contentDescription = "Kapat",
                             tint = MaterialTheme.colorScheme.onSurfaceVariant,
                             modifier = Modifier.size(22.dp),
                         )
@@ -377,7 +377,7 @@ fun PluginUpdatesModal(
                             )
                             if (searchQuery.isNotEmpty()) {
                                 DesktopIconButton(onClick = { searchQuery = "" }, modifier = Modifier.size(24.dp)) {
-                                    Icon(Icons.Default.Clear, contentDescription = "Clear", modifier = Modifier.size(16.dp))
+                                    Icon(Icons.Default.Clear, contentDescription = "Temizle", modifier = Modifier.size(16.dp))
                                 }
                             }
                         }

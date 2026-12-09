@@ -158,9 +158,9 @@ fun DetailsCastSection(
                     ) {
                         val hasMultipleSeasons = availableSeasons.size > 1
                         val castTitle = if (hasMultipleSeasons && activeSeasonActors != null && selectedSeason != null) {
-                            if (selectedSeason == 0) "Specials Cast & Characters" else "Season $selectedSeason Cast & Characters"
+                            if (selectedSeason == 0) "Specials Cast & Characters" else "$selectedSeason. sezon oyuncuları"
                         } else {
-                            "Cast & Crew"
+                            "Oyuncular ve Ekip"
                         }
                         Text(
                             text = castTitle,
@@ -188,7 +188,7 @@ fun DetailsCastSection(
                                         horizontalArrangement = Arrangement.spacedBy(4.dp),
                                     ) {
                                         Text(
-                                            text = if (selectedSeason != null) "Season $selectedSeason" else "All Seasons",
+                                            text = if (selectedSeason != null) "$selectedSeason. sezon" else "Tüm sezonlar",
                                             style = MaterialTheme.typography.labelMedium,
                                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                                         )
@@ -213,7 +213,7 @@ fun DetailsCastSection(
                                     )
                                     availableSeasons.forEach { s ->
                                         DesktopDropdownMenuItem(
-                                            text = { Text(if (s == 0) "Specials" else "Season $s") },
+                                            text = { Text(if (s == 0) "Özel bölümler" else "$s. sezon") },
                                             onClick = {
                                                 seasonMenuExpanded = false
                                                 onSeasonChange(s)
@@ -281,7 +281,7 @@ fun DetailsCastSection(
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         Text(
-                            text = if (writers.isNotEmpty()) "Directors & Creators" else "Directors",
+                            text = if (writers.isNotEmpty()) "Yönetmenler ve yaratıcılar" else "Yönetmenler",
                             style = if (isCompact) MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold) else MaterialTheme.typography.titleMedium,
                             fontWeight = FontWeight.Bold,
                             color = MaterialTheme.colorScheme.onSurface,
@@ -324,7 +324,7 @@ private fun CompactActorCard(
     val actorName = actor.actor.name
     val actorRole = actor.roleString
     val roleStr = when {
-        actor.voiceActor?.name?.isNotBlank() == true -> "Voice: ${actor.voiceActor?.name}"
+        actor.voiceActor?.name?.isNotBlank() == true -> "Ses: ${actor.voiceActor?.name}"
         !actorRole.isNullOrBlank() && !actorRole.equals("Director", ignoreCase = true) && !actorRole.equals("Creator", ignoreCase = true) -> {
             formatCharacterOrVoiceRole(actorRole)
         }
@@ -620,7 +620,7 @@ internal fun formatCastSecondaryRole(
 ): String? = when {
     !subName.isNullOrBlank() -> {
         if (!isInverted) {
-            "Voice: $subName"
+            "Seslendiren: $subName"
         } else {
             formatCharacterOrVoiceRole(subName)
         }
@@ -634,7 +634,7 @@ private fun formatCharacterOrVoiceRole(rawRole: String): String {
     return when {
         VOICE_SUFFIX_REGEX.containsMatchIn(raw) -> {
             val cleanChar = raw.replace(VOICE_SUFFIX_REGEX, "").trim()
-            if (cleanChar.isNotEmpty()) "Voice of $cleanChar" else "Voice"
+            if (cleanChar.isNotEmpty()) "Voice of $cleanChar" else "Ses"
         }
         raw.startsWith("as ", ignoreCase = true) || raw.contains(" • ") -> raw
         else -> "as $raw"

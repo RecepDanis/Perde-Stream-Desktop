@@ -142,7 +142,7 @@ internal fun WatchHistoryContextMenuActions(
         } else if (progress > 0f && progress < 0.9f) {
             "Resume playing"
         } else {
-            "Play"
+            "Oynat"
         },
         icon = Icons.Default.PlayArrow,
         onClick = {
@@ -367,7 +367,7 @@ internal fun EpisodeContextMenuActions(
         )
     } else {
         ActionMenuItem(
-            text = if (progress > 0f && progress < 0.9f) "Resume episode" else "Play episode",
+            text = if (progress > 0f && progress < 0.9f) "Bölüme devam et" else "Bölümü oynat",
             icon = Icons.Default.PlayArrow,
             onClick = {
                 state.dismiss()

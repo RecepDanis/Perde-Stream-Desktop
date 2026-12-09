@@ -44,7 +44,7 @@ fun SettingsPlayerHubScreen(
         hwdec == "auto-safe" -> "Auto-Safe GPU"
         hwdec == "auto-copy" -> "Auto-Copy GPU"
         hwdec == "no" -> "Software CPU"
-        else -> "Hardware Accel"
+        else -> "Donanım hızlandırma"
     }
 
     val audioNorm = uiState.booleanSettings[PlayerConfig.PREF_AUDIO_NORMALIZATION] ?: false
@@ -58,8 +58,8 @@ fun SettingsPlayerHubScreen(
     val skipEnabled = uiState.booleanSettings[PlayerConfig.PREF_ENABLE_SKIP_INTERVALS] ?: true
     val autoSkipIntro = uiState.booleanSettings[PlayerConfig.PREF_AUTO_SKIP_INTRO] ?: false
     val autoPlayBadge = when {
-        autoPlay && autoSkipIntro -> "Auto-Play & Skip"
-        autoPlay -> "Auto-Play Active"
+        autoPlay && autoSkipIntro -> "Otomatik oynatma ve atlama"
+        autoPlay -> "Otomatik oynatma açık"
         skipEnabled -> "AniSkip Ready"
         else -> "Manual Selection"
     }
@@ -165,7 +165,7 @@ fun SettingsPlayerRenderingScreen(viewModel: SettingsViewModel) {
                 options = listOf(
                     "d3d11" to "Direct3D 11 (Recommended / Fast)",
                     "opengl" to "OpenGL (Fallback for older GPUs)",
-                    "auto" to "Auto (System Negotiated)",
+                    "auto" to "Otomatik (sistem seçer)",
                 ),
                 uiState = uiState,
                 onEvent = viewModel::onEvent,
@@ -427,7 +427,7 @@ fun SettingsPlayerRenderingScreen(viewModel: SettingsViewModel) {
                     "bestvideo[height<=?1080]+bestaudio/best" to "1080p (Full HD)",
                     "bestvideo[height<=?720]+bestaudio/best" to "720p (HD)",
                     "bestvideo[height<=?480]+bestaudio/best" to "480p (SD)",
-                    "best" to "Highest Available",
+                    "best" to "En yüksek",
                 ),
                 uiState = uiState,
                 onEvent = viewModel::onEvent,

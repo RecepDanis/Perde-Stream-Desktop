@@ -181,7 +181,7 @@ fun ExploreSpotlightSearchModal(
                     ) {
                         Icon(
                             imageVector = Icons.Default.Close,
-                            contentDescription = "Dismiss",
+                            contentDescription = "Kapat",
                             tint = Color.White.copy(alpha = 0.8f),
                             modifier = Modifier.size(14.dp),
                         )

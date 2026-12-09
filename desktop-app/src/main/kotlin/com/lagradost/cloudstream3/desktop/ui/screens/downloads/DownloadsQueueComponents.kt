@@ -175,11 +175,11 @@ internal fun ActiveDownloadRow(
         Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
             if (task.status == DownloadStatus.DOWNLOADING) {
                 com.lagradost.cloudstream3.desktop.ui.components.DesktopIconButton(onClick = { onPause(task.id) }) {
-                    Icon(Icons.Default.Pause, contentDescription = "Pause")
+                    Icon(Icons.Default.Pause, contentDescription = "Duraklat")
                 }
             } else if (task.status == DownloadStatus.PAUSED || task.status == DownloadStatus.FAILED) {
                 com.lagradost.cloudstream3.desktop.ui.components.DesktopIconButton(onClick = { onResume(task.id) }) {
-                    Icon(Icons.Default.PlayArrow, contentDescription = "Resume")
+                    Icon(Icons.Default.PlayArrow, contentDescription = "Devam et")
                 }
             }
 

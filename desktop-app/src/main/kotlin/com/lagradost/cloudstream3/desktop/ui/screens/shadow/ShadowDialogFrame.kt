@@ -82,7 +82,7 @@ fun ShadowDialogFrame(shadow: ShadowDialog, version: Int) {
                         ) {
                             Icon(
                                 imageVector = Icons.Default.Close,
-                                contentDescription = "Close",
+                                contentDescription = "Kapat",
                                 tint = MaterialTheme.colorScheme.onSurfaceVariant,
                                 modifier = Modifier.size(18.dp),
                             )
@@ -139,7 +139,7 @@ internal fun FragmentBody(shadow: ShadowDialog, fragment: androidx.fragment.app.
             ) {
                 Icon(
                     imageVector = Icons.Default.Close,
-                    contentDescription = "Close",
+                    contentDescription = "Kapat",
                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.size(18.dp),
                 )
@@ -198,7 +198,7 @@ internal fun PlatformDialogBody(shadow: ShadowDialog, dialog: android.app.Dialog
             ) {
                 Icon(
                     imageVector = Icons.Default.Close,
-                    contentDescription = "Close",
+                    contentDescription = "Kapat",
                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.size(18.dp),
                 )

@@ -250,7 +250,7 @@ class PlayerState {
 
     fun seekTo(positionMs: Long) {
         if (!_isSeekable.value) {
-            showToast("Stream does not support seeking")
+            showToast("Bu yayında sarma yapılamıyor")
             return
         }
         lastSeekTime = System.currentTimeMillis()
@@ -282,7 +282,7 @@ class PlayerState {
 
     fun seekBy(offsetMs: Long) {
         if (!_isSeekable.value) {
-            showToast("Stream does not support seeking")
+            showToast("Bu yayında sarma yapılamıyor")
             return
         }
         lastSeekTime = System.currentTimeMillis()
@@ -387,7 +387,7 @@ class PlayerState {
         val dur = _durationMs.value
         val safeTarget = if (dur > 0) kotlin.math.min(target, dur - 1000L) else target
         seekTo(safeTarget)
-        showToast("Skipped ${interval.label}")
+        showToast("Atlandı: ${interval.label}")
     }
 
     fun loadSkipIntervals(
@@ -917,7 +917,7 @@ class PlayerState {
 
                 if (cleanPath == null || !java.io.File(cleanPath).exists() || java.io.File(cleanPath).length() == 0L) {
                     com.lagradost.common.logging.AppLogger.w("PlayerState", "Failed to extract lazy subtitle: ${track.name}")
-                    showToast("Failed to load subtitle: ${track.name}")
+                    showToast("Altyazı yüklenemedi: ${track.name}")
                     return@launch
                 }
 
@@ -931,10 +931,10 @@ class PlayerState {
 
                 val proxyState = com.lagradost.player.impl.proxy.LocalStreamProxyState
                 proxyState.lazySubtitleTracks.value = proxyState.lazySubtitleTracks.value.filter { t -> t.url != track.url }
-                showToast("Loaded subtitle: $safeName")
+                showToast("Altyazı yüklendi: $safeName")
             } catch (e: Exception) {
                 com.lagradost.common.logging.AppLogger.e("PlayerState", "Failed to load lazy subtitle: ${e.message}", e)
-                showToast("Failed to load subtitle: ${track.name}")
+                showToast("Altyazı yüklenemedi: ${track.name}")
             }
         }
     }
@@ -977,7 +977,7 @@ class PlayerState {
                 if (results.isNotEmpty()) {
                     val payloads = results.mapNotNull { map ->
                         val dataUrl = map["data"] as? String ?: return@mapNotNull null
-                        val rawNameRaw = map["name"] as? String ?: "Subtitle"
+                        val rawNameRaw = map["name"] as? String ?: "Altyazı"
                         if (season == null && episode == null && year != null) {
                             val foundYear = Regex("""\b(19\d{2}|20\d{2})\b""").find(rawNameRaw)?.value?.toIntOrNull()
                             if (foundYear != null && kotlin.math.abs(foundYear - year) > 1) {

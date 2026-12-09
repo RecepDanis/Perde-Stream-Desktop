@@ -49,12 +49,12 @@ object PlayerErrorDiagnostics {
         return when {
             reason.contains("403", ignoreCase = true) -> "403 Forbidden"
             reason.contains("404", ignoreCase = true) -> "404 Not Found"
-            reason.contains("timed out", ignoreCase = true) || reason.contains("timeout", ignoreCase = true) -> "Connection Timed Out"
-            reason.contains("refused", ignoreCase = true) -> "Connection Refused"
-            reason.contains("encrypted", ignoreCase = true) || reason.contains("cenc", ignoreCase = true) || reason.contains("drm", ignoreCase = true) -> "Encrypted Stream (DRM)"
-            reason.contains("device reset", ignoreCase = true) || reason.contains("dxgi", ignoreCase = true) -> "Hardware Decoder Error"
+            reason.contains("timed out", ignoreCase = true) || reason.contains("timeout", ignoreCase = true) -> "Bağlantı zaman aşımı"
+            reason.contains("refused", ignoreCase = true) -> "Bağlantı reddedildi"
+            reason.contains("encrypted", ignoreCase = true) || reason.contains("cenc", ignoreCase = true) || reason.contains("drm", ignoreCase = true) -> "Şifreli yayın (DRM)"
+            reason.contains("device reset", ignoreCase = true) || reason.contains("dxgi", ignoreCase = true) -> "Donanım çözücü hatası"
             reason.isNotBlank() -> reason.take(30)
-            else -> "Playback Error"
+            else -> "Oynatma hatası"
         }
     }
 
@@ -69,13 +69,13 @@ object PlayerErrorDiagnostics {
         val totalCandidates = links.size
         return buildString {
             appendLine("=== Playback Diagnostics Report ===")
-            appendLine("Title: $showName $epNum".trim())
-            appendLine("Provider: $providerName")
+            appendLine("Başlık: $showName $epNum".trim())
+            appendLine("Kaynak: $providerName")
             appendLine("Total Sources Discovered: $totalCandidates")
             appendLine("Terminal Reason: $reason")
             appendLine("Failed Candidates Breakdown:")
             links.forEachIndexed { i, link ->
-                val failure = failedLinks[link.url] ?: "Skipped"
+                val failure = failedLinks[link.url] ?: "Atlandı"
                 val host = try {
                     URI(link.url).host ?: "unknown-host"
                 } catch (_: Throwable) {
@@ -94,9 +94,9 @@ object PlayerErrorDiagnostics {
     ): String {
         return buildString {
             appendLine("=== Scrape Exception ===")
-            appendLine("Provider: $providerName")
+            appendLine("Kaynak: $providerName")
             appendLine("Message: ${ex?.message ?: "Unknown error"}")
-            if (ex != null) appendLine("Type: ${ex.javaClass.simpleName}")
+            if (ex != null) appendLine("Tür: ${ex.javaClass.simpleName}")
             appendLine("Timestamp: ${Instant.now()}")
         }
     }

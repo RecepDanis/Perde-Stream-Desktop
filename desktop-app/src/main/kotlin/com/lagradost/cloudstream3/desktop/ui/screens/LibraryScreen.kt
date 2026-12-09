@@ -126,7 +126,7 @@ fun ComposeLibraryScreen(
                         },
                         label = {
                             Text(
-                                text = if (uiState.bookmarks.isNotEmpty()) "Local Bookmarks (${uiState.bookmarks.size})" else "Local Bookmarks",
+                                text = if (uiState.bookmarks.isNotEmpty()) "Yer imleri (${uiState.bookmarks.size})" else "Yer imleri",
                                 fontWeight = if (currentSection == LibrarySection.LocalBookmarks) FontWeight.SemiBold else FontWeight.Medium,
                             )
                         },

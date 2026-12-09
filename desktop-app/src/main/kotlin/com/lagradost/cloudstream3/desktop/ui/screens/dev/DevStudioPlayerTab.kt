@@ -92,9 +92,9 @@ internal fun PlayerDiagnosticsTabContent(
                     if (diag.isBuffering) {
                         "Buffering..."
                     } else if (diag.isPaused) {
-                        "Paused"
+                        "Ara verildi"
                     } else {
-                        "Playing"
+                        "Oynatılıyor"
                     },
                 )
                 InspectorField("Position", "${diag.positionMs / 1000}s / ${diag.durationMs / 1000}s")
@@ -108,9 +108,9 @@ internal fun PlayerDiagnosticsTabContent(
                 title = "Video & Decoder",
                 modifier = Modifier.weight(1f),
             ) {
-                InspectorField("Resolution", diag.resolution.ifBlank { "N/A" })
-                InspectorField("Video Codec", diag.videoCodec.ifBlank { "N/A" })
-                InspectorField("HW Decoder", diag.hwdec.ifBlank { "Auto / CPU" })
+                InspectorField("Çözünürlük", diag.resolution.ifBlank { "N/A" })
+                InspectorField("Video kodeği", diag.videoCodec.ifBlank { "N/A" })
+                InspectorField("Donanım çözücü", diag.hwdec.ifBlank { "Auto / CPU" })
                 InspectorField("FPS / Dropped", "${"%.1f".format(diag.fps)} fps • ${diag.droppedFrames} dropped")
                 InspectorField("Bitrate", if (diag.videoBitrate > 0) "${diag.videoBitrate / 1000} kbps" else "N/A")
             }
@@ -124,8 +124,8 @@ internal fun PlayerDiagnosticsTabContent(
                 title = "Audio & Track Stream",
                 modifier = Modifier.weight(1f),
             ) {
-                InspectorField("Audio Codec", diag.audioCodec.ifBlank { "N/A" })
-                InspectorField("Audio Bitrate", if (diag.audioBitrate > 0) "${diag.audioBitrate / 1000} kbps" else "N/A")
+                InspectorField("Ses kodeği", diag.audioCodec.ifBlank { "N/A" })
+                InspectorField("Ses bit hızı", if (diag.audioBitrate > 0) "${diag.audioBitrate / 1000} kbps" else "N/A")
                 InspectorField("Subtitles Loaded", "${diag.subtitleTracksCount} tracks")
                 InspectorField("Audio Tracks Loaded", "${diag.audioTracksCount} tracks")
                 InspectorField("Qualities Loaded", "${diag.videoTracksCount} variants")

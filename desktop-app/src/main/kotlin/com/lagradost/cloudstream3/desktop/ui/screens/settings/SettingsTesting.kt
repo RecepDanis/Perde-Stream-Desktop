@@ -94,6 +94,15 @@ fun SettingsTesting(
                 }
             }
 
+            run {
+                val perdeDurum by com.lagradost.cloudstream3.desktop.perde.Perde.durum.collectAsState()
+                DesktopButton(
+                    onClick = { com.lagradost.cloudstream3.desktop.perde.Perde.testEtVeTemizle() },
+                    enabled = perdeDurum == null && !testState.isRunning,
+                    colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error),
+                ) { Text(perdeDurum ?: "Test et, çalışmayanları sil") }
+            }
+
             // Cancel button — only visible while batch running
             if (testState.isRunning) {
                 DesktopOutlinedButton(
@@ -189,9 +198,9 @@ fun SettingsTesting(
                         contentAlignment = Alignment.Center,
                     ) {
                         Text(
-                            text = if (testState.filter == ProviderTestFilter.PASSED) "No passed providers yet."
-                                else if (testState.filter == ProviderTestFilter.FAILED) "No failed providers!"
-                                else "No providers available to test.",
+                            text = if (testState.filter == ProviderTestFilter.PASSED) "Henüz çalışan kaynak yok."
+                                else if (testState.filter == ProviderTestFilter.FAILED) "Çalışmayan kaynak yok!"
+                                else "Test edilecek kaynak yok.",
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             style = MaterialTheme.typography.bodyMedium,
                         )
@@ -243,7 +252,7 @@ fun SettingsTesting(
                                             color = MaterialTheme.colorScheme.primary,
                                         )
                                     result != null && result.success ->
-                                        Icon(Icons.Default.CheckCircle, contentDescription = "Passed", tint = Color(0xFF4CAF50))
+                                        Icon(Icons.Default.CheckCircle, contentDescription = "Çalışıyor", tint = Color(0xFF4CAF50))
                                     result != null && !result.success ->
                                         Icon(Icons.Default.Error, contentDescription = "Failed", tint = Color(0xFFF44336))
                                     else ->
@@ -257,7 +266,7 @@ fun SettingsTesting(
                                 ) {
                                     Icon(
                                         imageVector = if (result != null) Icons.Default.Refresh else Icons.Default.PlayArrow,
-                                        contentDescription = "Test ${api.name}",
+                                        contentDescription = "${api.name} test et",
                                         modifier = Modifier.size(18.dp),
                                         tint = if (!isThisProviderTesting && !testState.isRunning) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.4f),
                                     )

@@ -40,7 +40,7 @@ data class PosterEditorUiState(
                     episodeId = "preview_ep_$idx",
                     position = 1800L * (idx + 1),
                     duration = 3600L,
-                    episodeName = if (item.type == TvType.TvSeries) "Episode ${idx + 1}" else null,
+                    episodeName = if (item.type == TvType.TvSeries) "Bölüm ${idx + 1}" else null,
                     episodeDescription = "Preview in-progress stream playback progress indicator.",
                 )
             }
@@ -178,7 +178,7 @@ class PosterEditorViewModel(
     companion object {
         private val placeholderApi = object : MainAPI() {
             override var mainUrl = ""
-            override var name = "Preview"
+            override var name = "Önizleme"
             override val hasMainPage = true
         }
 

@@ -1159,7 +1159,7 @@ internal fun computeLocalBookmarkProgress(allHistory: List<WatchHistory>): Map<S
         val label = when {
             latest.season != null && latest.episode != null -> "S${latest.season} E${latest.episode}"
             latest.episode != null -> "Ep ${latest.episode}"
-            completed -> "Watched"
+            completed -> "İzlendi"
             fraction != null -> "${(fraction * 100f).toInt()}%"
             else -> "In Progress"
         }

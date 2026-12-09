@@ -185,7 +185,7 @@ internal fun HomeSimpleProviderGrid(
                             val isHybrid = DesktopTorrentEngine.isHybridTorrentProvider(provider)
                             Spacer(modifier = Modifier.width(6.dp))
                             DesktopBadgePill(
-                                text = if (isHybrid) "⚡ Hybrid" else "⚡ Torrent",
+                                text = if (isHybrid) "⚡ Karma" else "⚡ Torrent",
                                 containerColor = (if (isHybrid) Color(0xFF2563EB) else Color(0xFFF59E0B)).copy(alpha = 0.2f),
                                 contentColor = if (isHybrid) Color(0xFF60A5FA) else Color(0xFFF59E0B),
                                 shape = RoundedCornerShape(4.dp),
@@ -206,7 +206,7 @@ internal fun HomeSimpleProviderGrid(
                 }) {
                     Icon(
                         Icons.Default.Tune,
-                        contentDescription = "Customize Catalogs",
+                        contentDescription = "Katalogları düzenle",
                         tint = if (!isActive && provider.mainPage.isEmpty()) {
                             MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.35f)
                         } else if (isActive) {

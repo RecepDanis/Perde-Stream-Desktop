@@ -156,7 +156,7 @@ fun UniversalUpdateDialog() {
                     ) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.OpenInNew,
-                            contentDescription = "View on GitHub",
+                            contentDescription = "GitHub'da aç",
                             modifier = Modifier.size(15.dp),
                         )
                         Spacer(modifier = Modifier.width(6.dp))
@@ -188,7 +188,7 @@ fun UniversalUpdateDialog() {
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
                             Text(
-                                if (PlatformPaths.isPortable) "Downloading Portable Package..." else "Downloading Setup Installer...",
+                                if (PlatformPaths.isPortable) "Taşınabilir paket indiriliyor..." else "Kurulum dosyası indiriliyor...",
                                 style = MaterialTheme.typography.titleSmall,
                                 fontWeight = FontWeight.Bold,
                                 color = MaterialTheme.colorScheme.primary,
@@ -250,7 +250,7 @@ fun UniversalUpdateDialog() {
                         Column {
                             val isPortable = PlatformPaths.isPortable
                             Text(
-                                if (isPortable) "Portable Update Downloaded" else "Installer Downloaded & Ready",
+                                if (isPortable) "Taşınabilir güncelleme indirildi" else "Kurulum dosyası hazır",
                                 style = MaterialTheme.typography.titleSmall,
                                 fontWeight = FontWeight.Bold,
                                 color = MaterialTheme.colorScheme.onSurface,
@@ -259,7 +259,7 @@ fun UniversalUpdateDialog() {
                                 if (isPortable) {
                                     "The updated portable ZIP is ready. Extract its contents over your portable directory; your local 'CloudStreamData/' folder will remain preserved."
                                 } else {
-                                    "CloudStream will close automatically so the installer can update your files without interruption."
+                                    "Kurulum dosyaları güncelleyebilsin diye uygulama kendiliğinden kapanacak."
                                 },
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -293,7 +293,7 @@ fun UniversalUpdateDialog() {
                                 color = MaterialTheme.colorScheme.error,
                             )
                             Text(
-                                appTask.errorMessage ?: "Network connection interrupted. You can retry or download directly from GitHub.",
+                                appTask.errorMessage ?: "Bağlantı kesildi. Tekrar dene ya da GitHub'dan indir.",
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onErrorContainer,
                             )
@@ -303,7 +303,7 @@ fun UniversalUpdateDialog() {
             }
 
             // Body / Changelog Section
-            val changelogText = activeUpdate.releaseNotes ?: "No release notes provided."
+            val changelogText = activeUpdate.releaseNotes ?: "Sürüm notu yok."
             val lines = changelogText.lines()
 
             Column(
@@ -506,9 +506,9 @@ fun UniversalUpdateDialog() {
                             DesktopButton(onClick = { UnifiedUpdateManager.installUpdate(activeUpdate) }) {
                                 Text(
                                     when (activeUpdate.type) {
-                                        UpdateType.APP_CLIENT -> "Download Update"
-                                        UpdateType.TORRENT_ENGINE -> "Update Engine Now"
-                                        UpdateType.STREAM_RESOLVER -> "Update Resolver Now"
+                                        UpdateType.APP_CLIENT -> "Güncellemeyi indir"
+                                        UpdateType.TORRENT_ENGINE -> "Şimdi güncelle"
+                                        UpdateType.STREAM_RESOLVER -> "Çözümleyiciyi şimdi güncelle"
                                     },
                                 )
                             }

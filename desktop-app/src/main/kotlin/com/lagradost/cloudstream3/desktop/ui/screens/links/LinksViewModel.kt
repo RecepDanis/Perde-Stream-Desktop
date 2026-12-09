@@ -142,7 +142,7 @@ class LinksViewModel : BaseMviViewModel<LinksUiState, LinksUiEvent, LinksUiEffec
                 links = emptyList(),
                 subtitles = emptyList(),
                 isScraping = true,
-                statusText = "Finding streams for you...",
+                statusText = "Bağlantılar aranıyor...",
                 selectedSource = null,
             )
         }
@@ -262,7 +262,7 @@ class LinksViewModel : BaseMviViewModel<LinksUiState, LinksUiEvent, LinksUiEffec
                         flusherJob.cancel()
                         flushBatch()
                         val finalLinks = uiState.value.links
-                        val finalText = if (finalLinks.isEmpty()) "No streams found for this title." else "Ready — ${finalLinks.size} stream${if (finalLinks.size == 1) "" else "s"} available."
+                        val finalText = if (finalLinks.isEmpty()) "Bu içerik için bağlantı bulunamadı." else "Ready — ${finalLinks.size} stream${if (finalLinks.size == 1) "" else "s"} available."
                         if (finalLinks.isNotEmpty()) {
                             com.lagradost.cloudstream3.desktop.ui.screens.player.LinkCache.set(cacheKeys, finalLinks, uiState.value.subtitles)
                         }
@@ -313,15 +313,15 @@ class LinksViewModel : BaseMviViewModel<LinksUiState, LinksUiEvent, LinksUiEffec
                     val result = scrapeResult
                     val finalText = when {
                         result == null -> {
-                            if (finalLinks.isEmpty()) "Search stopped." else "Ready — ${finalLinks.size} stream${if (finalLinks.size == 1) "" else "s"} available."
+                            if (finalLinks.isEmpty()) "Arama durduruldu." else "Ready — ${finalLinks.size} stream${if (finalLinks.size == 1) "" else "s"} available."
                         }
                         result.isSuccess -> {
-                            if (finalLinks.isEmpty()) "No streams found for this title." else "Ready — ${finalLinks.size} stream${if (finalLinks.size == 1) "" else "s"} available."
+                            if (finalLinks.isEmpty()) "Bu içerik için bağlantı bulunamadı." else "Ready — ${finalLinks.size} stream${if (finalLinks.size == 1) "" else "s"} available."
                         }
                         else -> {
                             val ex = result.exceptionOrNull()
                             if (ex is kotlinx.coroutines.CancellationException) {
-                                if (finalLinks.isEmpty()) "Search stopped." else "Ready — ${finalLinks.size} stream${if (finalLinks.size == 1) "" else "s"} available."
+                                if (finalLinks.isEmpty()) "Arama durduruldu." else "Ready — ${finalLinks.size} stream${if (finalLinks.size == 1) "" else "s"} available."
                             } else if (finalLinks.isNotEmpty()) {
                                 "Ready — ${finalLinks.size} stream${if (finalLinks.size == 1) "" else "s"} available."
                             } else {
@@ -342,7 +342,7 @@ class LinksViewModel : BaseMviViewModel<LinksUiState, LinksUiEvent, LinksUiEffec
 
     private fun cancelScrape() {
         val count = uiState.value.links.size
-        val text = if (count > 0) "Ready — $count stream${if (count == 1) "" else "s"} available." else "Search stopped."
+        val text = if (count > 0) "Ready — $count stream${if (count == 1) "" else "s"} available." else "Arama durduruldu."
         updateState { copy(isScraping = false, statusText = text) }
         scrapeJob?.cancel()
     }
@@ -378,7 +378,7 @@ class LinksViewModel : BaseMviViewModel<LinksUiState, LinksUiEvent, LinksUiEffec
 
         val validation = com.lagradost.player.impl.PlayerLinkHandler.validate(link, displayTitle)
         if (validation.isFailure) {
-            updateState { copy(statusText = validation.exceptionOrNull()?.message ?: "Invalid stream") }
+            updateState { copy(statusText = validation.exceptionOrNull()?.message ?: "Geçersiz bağlantı") }
             return
         }
 
@@ -396,7 +396,7 @@ class LinksViewModel : BaseMviViewModel<LinksUiState, LinksUiEvent, LinksUiEffec
             state.preferredPlayer
         }
 
-        updateState { copy(statusText = "Launching ${effectivePlayer.uppercase()}...") }
+        updateState { copy(statusText = "${effectivePlayer.uppercase()} açılıyor...") }
 
         val isLive = loadResponse?.type == com.lagradost.cloudstream3.TvType.Live
         val startSec = if (isLive) 0L else com.lagradost.player.impl.PlayerLinkHandler.resumeStartSeconds(history.position, history.duration)
@@ -425,7 +425,7 @@ class LinksViewModel : BaseMviViewModel<LinksUiState, LinksUiEvent, LinksUiEffec
                 hasMultipleSeasons = event.hasMultipleSeasons,
             )
             sendEffect(LinksUiEffect.LaunchEmbeddedPlayer(launchData))
-            updateState { copy(statusText = "Playing in embedded player: ${link.name}") }
+            updateState { copy(statusText = "Oynatılıyor: ${link.name}") }
         }
     }
 }

@@ -62,7 +62,7 @@ fun CrashRecoveryDialog() {
                     modifier = Modifier.size(24.dp),
                 )
                 Text(
-                    text = if (quarantinedFile != null) "Database Recovery Triggered" else "Previous Session Ended Unexpectedly",
+                    text = if (quarantinedFile != null) "Veritabanı kurtarma başlatıldı" else "Previous Session Ended Unexpectedly",
                     fontWeight = FontWeight.Bold,
                     fontSize = 18.sp,
                 )
@@ -161,7 +161,7 @@ fun CrashRecoveryDialog() {
                     Text(
                         when {
                             copyingLogs -> "Copying…"
-                            recoveringCrash -> "Copy Crash Report"
+                            recoveringCrash -> "Çökme raporunu kopyala"
                             else -> "Copy Diagnostics"
                         },
                     )

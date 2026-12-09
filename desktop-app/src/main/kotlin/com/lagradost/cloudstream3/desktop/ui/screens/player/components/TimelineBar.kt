@@ -110,7 +110,7 @@ fun TimelineBar(
                 DesktopIconButton(onClick = { playerState.seekBy(10000L) }) {
                     Icon(
                         imageVector = Icons.Default.Forward10,
-                        contentDescription = "Forward 10s",
+                        contentDescription = "10 sn ileri",
                         tint = Color.White,
                         modifier = Modifier.size(24.dp),
                     )
@@ -124,7 +124,7 @@ fun TimelineBar(
                 }) {
                     Icon(
                         imageVector = if (volume == 0f) Icons.AutoMirrored.Filled.VolumeOff else Icons.AutoMirrored.Filled.VolumeUp,
-                        contentDescription = "Volume",
+                        contentDescription = "Ses",
                         tint = Color.White,
                         modifier = Modifier.size(24.dp),
                     )
@@ -137,7 +137,7 @@ fun TimelineBar(
             // Right Side Controls (Cloud/Sources, Episodes, Settings, Fullscreen)
             Row(verticalAlignment = Alignment.CenterVertically) {
                 DesktopIconButton(onClick = onSourcesClick) {
-                    Icon(Icons.Default.Cloud, contentDescription = "Sources", tint = Color.White, modifier = Modifier.size(24.dp))
+                    Icon(Icons.Default.Cloud, contentDescription = "Kaynaklar", tint = Color.White, modifier = Modifier.size(24.dp))
                 }
 
                 DesktopIconButton(onClick = onEpisodesClick) {

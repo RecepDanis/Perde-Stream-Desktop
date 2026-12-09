@@ -93,7 +93,7 @@ fun SettingsPostersBadgesScreen(onNavigateToSubScreen: (SettingsSubScreen) -> Un
                         spacing = 8.dp,
                     ) {
                         DesktopBadgePill(
-                            text = if (cleanModeEnabled) "Active" else "Custom",
+                            text = if (cleanModeEnabled) "Etkin" else "Custom",
                             containerColor = if (cleanModeEnabled) MaterialTheme.colorScheme.primary.copy(alpha = 0.15f) else MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.2f),
                             contentColor = if (cleanModeEnabled) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
                             fontWeight = FontWeight.Bold,

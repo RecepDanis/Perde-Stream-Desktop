@@ -75,7 +75,7 @@ fun SourcesOverlay(
             // Close button
             Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
                 DesktopIconButton(onClick = onClose) {
-                    Icon(Icons.Default.Close, contentDescription = "Close", tint = Color.White)
+                    Icon(Icons.Default.Close, contentDescription = "Kapat", tint = Color.White)
                 }
             }
 

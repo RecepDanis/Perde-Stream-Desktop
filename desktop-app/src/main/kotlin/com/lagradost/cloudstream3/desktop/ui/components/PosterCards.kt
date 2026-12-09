@@ -404,7 +404,7 @@ fun PosterCard(
                         ) {
                             Icon(
                                 imageVector = Icons.Default.PlayArrow,
-                                contentDescription = "Play",
+                                contentDescription = "Oynat",
                                 tint = Color.White,
                                 modifier = Modifier.size(32.dp).padding(start = 2.dp),
                             )

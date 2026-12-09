@@ -126,13 +126,13 @@ fun ContextMenuOverlay() {
             }
         } else if (state.menuType == ContextMenuType.EPISODE && curEpisode != null) {
             val ep = curEpisode
-            if (ep.season != null && ep.episode != null) "S${ep.season} E${ep.episode}" else ep.episode?.let { "Episode $it" } ?: ""
+            if (ep.season != null && ep.episode != null) "S${ep.season} E${ep.episode}" else ep.episode?.let { "Bölüm $it" } ?: ""
         } else if (state.menuType == ContextMenuType.WATCH_HISTORY && curWatchHistory != null) {
             val wh = curWatchHistory
             val ep = wh.episode
             val s = wh.season
             val epName = wh.episodeName
-            val epPrefix = if (s != null && ep != null) "S$s E$ep" else ep?.let { "Episode $it" }
+            val epPrefix = if (s != null && ep != null) "S$s E$ep" else ep?.let { "Bölüm $it" }
             if (epPrefix != null && !epName.isNullOrBlank()) {
                 "$epPrefix • $epName"
             } else if (epPrefix != null) {
@@ -162,7 +162,7 @@ fun ContextMenuOverlay() {
                 TvType.AnimeMovie -> "Anime Movie"
                 TvType.Cartoon -> "Cartoon"
                 TvType.Documentary -> "Documentary"
-                TvType.Live -> "Live Stream"
+                TvType.Live -> "Canlı yayın"
                 TvType.NSFW -> "18+"
                 else -> null
             }

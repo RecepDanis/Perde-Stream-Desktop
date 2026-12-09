@@ -114,9 +114,9 @@ fun SettingsThemeWallpaperScreen() {
                 horizontalArrangement = Arrangement.spacedBy(12.dp),
             ) {
                 val modes = listOf(
-                    Triple(ThemeMode.DARK, "Dark Mode", "Comfortable dark canvas for everyday viewing"),
+                    Triple(ThemeMode.DARK, "Koyu tema", "Comfortable dark canvas for everyday viewing"),
                     Triple(ThemeMode.AMOLED, "Pure AMOLED", "100% pitch black canvas for true OLED contrast"),
-                    Triple(ThemeMode.LIGHT, "Light Mode", "Crisp, bright daytime contrast and palette"),
+                    Triple(ThemeMode.LIGHT, "Açık tema", "Crisp, bright daytime contrast and palette"),
                 )
                 modes.forEach { (mode, title, desc) ->
                     val isSelected = currentThemeMode == mode
@@ -158,7 +158,7 @@ fun SettingsThemeWallpaperScreen() {
                                 if (isSelected) {
                                     Icon(
                                         Icons.Default.CheckCircle,
-                                        contentDescription = "Selected",
+                                        contentDescription = "Seçili",
                                         tint = MaterialTheme.colorScheme.primary,
                                         modifier = Modifier.size(18.dp),
                                     )
@@ -923,7 +923,7 @@ private fun ThemePresetCard(
                         overflow = TextOverflow.Ellipsis,
                     )
                     Text(
-                        text = if (preset.isLightMode) "Light Mode" else "Dark Mode",
+                        text = if (preset.isLightMode) "Açık tema" else "Koyu tema",
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         fontSize = 10.sp,
@@ -932,7 +932,7 @@ private fun ThemePresetCard(
                 if (isSelected) {
                     Icon(
                         imageVector = Icons.Default.CheckCircle,
-                        contentDescription = "Active",
+                        contentDescription = "Etkin",
                         tint = MaterialTheme.colorScheme.primary,
                         modifier = Modifier.size(18.dp),
                     )

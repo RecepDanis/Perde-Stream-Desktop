@@ -169,7 +169,7 @@ fun InstalledTab(
                         modifier = Modifier.height(40.dp),
                         contentPadding = PaddingValues(horizontal = 12.dp, vertical = 0.dp),
                     ) {
-                        Text(if (allVisibleSelected) "Clear" else "Select All (${filteredInstalledPlugins.size})")
+                        Text(if (allVisibleSelected) "Temizle" else "Hepsini seç (${filteredInstalledPlugins.size})")
                     }
                 }
 
@@ -185,7 +185,7 @@ fun InstalledTab(
                         contentPadding = PaddingValues(horizontal = 12.dp, vertical = 0.dp),
                         colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error),
                     ) {
-                        Text(if (uiState.isUninstalling) "Uninstalling..." else "Uninstall (${selectedPlugins.size})")
+                        Text(if (uiState.isUninstalling) "Kaldırılıyor..." else "Kaldır (${selectedPlugins.size})")
                     }
                 }
             },
@@ -237,7 +237,7 @@ fun InstalledTab(
                 ExtensionEmptyStateCard(
                     icon = Icons.Outlined.FolderOpen,
                     title = "Eşleşen eklenti yok",
-                    description = "No installed plugins matched \"$searchQuery\".",
+                    description = "'$searchQuery' ile eşleşen kurulu eklenti yok.",
                     actionLabel = "Aramayı temizle",
                     onAction = { searchQuery = "" },
                 )
@@ -273,7 +273,7 @@ fun InstalledTab(
                         iconUrl = finalIcon,
                         isInstalled = true,
                         installStatus = if (hasFailed) {
-                            "Failed (Click to Retry)"
+                            "Başarısız (yeniden denemek için tıkla)"
                         } else {
                             "Installed"
                         },

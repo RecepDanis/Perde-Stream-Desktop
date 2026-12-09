@@ -78,7 +78,7 @@ fun PausedDetailsOverlay(
                         .data(logoUrl)
                         .size(1600, 800)
                         .build(),
-                    contentDescription = "Show Logo",
+                    contentDescription = "Logoyu göster",
                     modifier = Modifier.heightIn(max = 140.dp).fillMaxWidth(0.8f),
                     contentScale = androidx.compose.ui.layout.ContentScale.Fit,
                     alignment = Alignment.CenterStart,

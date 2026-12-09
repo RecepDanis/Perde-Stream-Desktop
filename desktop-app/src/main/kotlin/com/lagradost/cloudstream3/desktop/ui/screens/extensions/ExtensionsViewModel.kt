@@ -137,13 +137,13 @@ class ExtensionsViewModel(
                 if (!addedRepos.isNullOrEmpty()) {
                     val repoNames = addedRepos.take(2).joinToString { it.name } + if (addedRepos.size > 2) " and ${addedRepos.size - 2} more" else ""
                     val allPlugins = getAvailablePlugins.get()
-                    updateState { copy(plugins = allPlugins, statusText = "Added ${addedRepos.size} repository(s): $repoNames.") }
+                    updateState { copy(plugins = allPlugins, statusText = "${addedRepos.size} depo eklendi: $repoNames.") }
                     refreshInstalled()
                 } else {
-                    updateState { copy(statusText = "Failed to load repository. Check the URL and try again.") }
+                    updateState { copy(statusText = "Depo yüklenemedi. Adresi kontrol edip tekrar dene.") }
                 }
             } catch (e: Throwable) {
-                updateState { copy(statusText = "Error: ${e.message}") }
+                updateState { copy(statusText = "Hata: ${e.message}") }
             }
         }
     }
@@ -159,7 +159,7 @@ class ExtensionsViewModel(
     private fun removeRepositories(urls: List<String>) {
         if (urls.isEmpty()) return
         viewModelScope.launch(Dispatchers.IO) {
-            updateState { copy(isFetching = true, statusText = "Removing ${urls.size} repositories...") }
+            updateState { copy(isFetching = true, statusText = "${urls.size} depo kaldırılıyor...") }
             try {
                 val removedCount = DesktopRepositoryManager.removeRepositories(urls)
                 refreshInstalled()
@@ -177,7 +177,7 @@ class ExtensionsViewModel(
                 throw e
             } catch (e: Throwable) {
                 val reason = e.message ?: e.javaClass.simpleName
-                updateState { copy(statusText = "Error removing repositories: $reason") }
+                updateState { copy(statusText = "Depolar kaldırılırken hata: $reason") }
                 com.lagradost.cloudstream3.desktop.ui.components.AppToastManager.showError("Depolar kaldırılamadı: $reason")
             } finally {
                 updateState { copy(isFetching = false) }
@@ -189,19 +189,19 @@ class ExtensionsViewModel(
         if (urls.isEmpty()) return
         syncJob?.cancel()
         syncJob = viewModelScope.launch(Dispatchers.IO) {
-            updateState { copy(isSyncing = true, isFetching = true, statusText = "Refreshing ${urls.size} selected repositories...") }
+            updateState { copy(isSyncing = true, isFetching = true, statusText = "Seçili ${urls.size} depo yenileniyor...") }
             try {
                 val count = DesktopRepositoryManager.syncRepositories(urls) { done, total ->
                     val currentPlugins = getAvailablePlugins.get()
                     updateState {
                         copy(
                             plugins = currentPlugins,
-                            statusText = "Refreshing selected repositories ($done/$total)...",
+                            statusText = "Seçili depolar yenileniyor ($done/$total)...",
                         )
                     }
                 }
                 val allPlugins = getAvailablePlugins.get()
-                updateState { copy(plugins = allPlugins, statusText = "Refreshed ${urls.size} repositories ($count plugins indexed).") }
+                updateState { copy(plugins = allPlugins, statusText = "${urls.size} depo yenilendi ($count eklenti).") }
                 com.lagradost.cloudstream3.desktop.ui.components.AppToastManager.showSuccess(
                     "Synced ${urls.size} repositor${if (urls.size == 1) "y" else "ies"} ($count plugins).",
                 )
@@ -209,7 +209,7 @@ class ExtensionsViewModel(
                 throw e
             } catch (e: Throwable) {
                 val reason = com.lagradost.cloudstream3.desktop.repo.ExtensionRetryUtils.formatFailureReason(e)
-                updateState { copy(statusText = "Error refreshing: $reason") }
+                updateState { copy(statusText = "Yenileme hatası: $reason") }
                 com.lagradost.cloudstream3.desktop.ui.components.AppToastManager.showError("Depolar eşitlenemedi: $reason")
             } finally {
                 updateState { copy(isSyncing = false, isFetching = false) }
@@ -220,7 +220,7 @@ class ExtensionsViewModel(
     private fun syncAllRepos() {
         syncJob?.cancel()
         syncJob = viewModelScope.launch(Dispatchers.IO) {
-            updateState { copy(isSyncing = true, isFetching = true, statusText = "Refreshing repositories...") }
+            updateState { copy(isSyncing = true, isFetching = true, statusText = "Depolar yenileniyor...") }
             com.lagradost.cloudstream3.desktop.ui.components.AppToastManager.showInfo("Depolarda güncelleme aranıyor...")
             try {
                 syncPluginRepositories.await { done, total ->
@@ -228,18 +228,18 @@ class ExtensionsViewModel(
                     updateState {
                         copy(
                             plugins = currentPlugins,
-                            statusText = "Refreshing repositories ($done/$total)...",
+                            statusText = "Depolar yenileniyor ($done/$total)...",
                         )
                     }
                 }
                 val allPlugins = getAvailablePlugins.get()
-                updateState { copy(plugins = allPlugins, statusText = "Refresh completed successfully.") }
+                updateState { copy(plugins = allPlugins, statusText = "Yenileme tamamlandı.") }
                 com.lagradost.cloudstream3.desktop.ui.components.AppToastManager.showSuccess("Depolar eşitlendi.")
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Throwable) {
                 val reason = com.lagradost.cloudstream3.desktop.repo.ExtensionRetryUtils.formatFailureReason(e)
-                updateState { copy(statusText = "Error refreshing: $reason") }
+                updateState { copy(statusText = "Yenileme hatası: $reason") }
                 com.lagradost.cloudstream3.desktop.ui.components.AppToastManager.showError("Depo güncellemesi denetlenemedi: $reason")
             } finally {
                 updateState { copy(isSyncing = false, isFetching = false) }
@@ -253,7 +253,7 @@ class ExtensionsViewModel(
 
     private fun fetchPlugins() {
         syncJob?.cancel()
-        updateState { copy(isFetching = true, statusText = "Fetching plugins from repositories...") }
+        updateState { copy(isFetching = true, statusText = "Depolardan eklentiler getiriliyor...") }
         syncJob = viewModelScope.launch(Dispatchers.IO) {
             try {
                 syncPluginRepositories.await { done, total ->
@@ -261,7 +261,7 @@ class ExtensionsViewModel(
                     updateState {
                         copy(
                             plugins = currentPlugins,
-                            statusText = "Fetching repositories ($done/$total)...",
+                            statusText = "Depolar getiriliyor ($done/$total)...",
                         )
                     }
                 }
@@ -269,7 +269,7 @@ class ExtensionsViewModel(
                 val text = "${getPluginRepositories.get().size} depodan ${allPlugins.size} eklenti alındı."
                 updateState { copy(plugins = allPlugins, statusText = text) }
             } catch (e: Throwable) {
-                updateState { copy(statusText = "Error: ${e.message}") }
+                updateState { copy(statusText = "Hata: ${e.message}") }
             } finally {
                 updateState { copy(isFetching = false) }
             }
@@ -373,7 +373,7 @@ class ExtensionsViewModel(
                 copy(
                     installingPlugins = installingPlugins + allKeys,
                     batchInstallProgress = if (showBatchProgress) 0 to queue.size else batchInstallProgress,
-                    statusText = if (showBatchProgress) "Installing 0/${queue.size} extensions..." else statusText,
+                    statusText = if (showBatchProgress) "Kuruluyor 0/${queue.size} eklenti..." else statusText,
                 )
             }
 
@@ -407,7 +407,7 @@ class ExtensionsViewModel(
                                     updateState {
                                         copy(
                                             batchInstallProgress = done to queue.size,
-                                            statusText = "Downloaded $done/${queue.size} extensions...",
+                                            statusText = "İndirildi $done/${queue.size} eklenti...",
                                         )
                                     }
                                 }
@@ -431,7 +431,7 @@ class ExtensionsViewModel(
                 for ((repoName, plugin, casResult) in downloadedResults) {
                     if (casResult == null) {
                         downloadFailedCount++
-                        singleErrorMessage = "Failed to download '${plugin.name}': Network or server error"
+                        singleErrorMessage = "'${plugin.name}' indirilemedi: ağ ya da sunucu hatası"
                         continue
                     }
 
@@ -445,9 +445,9 @@ class ExtensionsViewModel(
                         }
                         if (queue.size == 1) {
                             singleSuccessMessage = if (casResult.reusedExistingBlob) {
-                                "Enabled '${plugin.name}' (v${casResult.entry.version}) for '$profileName' (reused cached extension)"
+                                "'${plugin.name}' (v${casResult.entry.version}) etkinleştirildi"
                             } else {
-                                "Installed '${plugin.name}' (v${plugin.version}) for '$profileName'"
+                                "'${plugin.name}' (v${plugin.version}) kuruldu"
                             }
                         }
                     } catch (e: com.lagradost.runtime.security.RequiresPermissionException) {
@@ -460,12 +460,12 @@ class ExtensionsViewModel(
                             internalNames = listOf(plugin.internalName),
                         )
                         com.lagradost.common.logging.AppLogger.e("Security notice installing plugin", e)
-                        val reason = e.message ?: "Suspicious bytecode or unverified class access detected."
+                        val reason = e.message ?: "Şüpheli kod ya da doğrulanmamış sınıf erişimi bulundu."
                         flaggedBypass.add(Triple(repoName, plugin, reason))
                     } catch (e: Throwable) {
                         loadFailedCount++
                         com.lagradost.common.logging.AppLogger.e("Error loading plugin", e)
-                        singleErrorMessage = "Failed to install '${plugin.name}': ${e.message ?: e.javaClass.simpleName}"
+                        singleErrorMessage = "'${plugin.name}' kurulamadı: ${e.message ?: e.javaClass.simpleName}"
                     }
                 }
 
@@ -748,9 +748,9 @@ class ExtensionsViewModel(
                 loadInstalledPlugin(casResult.jarFile, bypassSecurity = false)
                 com.lagradost.cloudstream3.desktop.ui.components.AppToastManager.showSuccess(
                     if (casResult.reusedExistingBlob) {
-                        "Enabled '${casResult.entry.name}' (reused cached binary)"
+                        "'${casResult.entry.name}' etkinleştirildi"
                     } else {
-                        "Imported '${casResult.entry.name}'"
+                        "'${casResult.entry.name}' içe aktarıldı"
                     },
                 )
             } catch (e: Exception) {
@@ -796,8 +796,8 @@ class ExtensionsViewModel(
         viewModelScope.launch(Dispatchers.IO) {
             val result = com.lagradost.cloudstream3.desktop.stremio.StremioAddonManager.addAddon(url)
             val status = result.fold(
-                onSuccess = { true to "Installed '${it.name}' successfully!" },
-                onFailure = { false to (it.message ?: "Failed to install addon") },
+                onSuccess = { true to "'${it.name}' kuruldu!" },
+                onFailure = { false to (it.message ?: "Eklenti kurulamadı") },
             )
             updateState { copy(isInstallingStremioAddon = false, stremioAddonStatus = status) }
         }

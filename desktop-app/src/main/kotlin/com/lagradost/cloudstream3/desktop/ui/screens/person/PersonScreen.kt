@@ -365,7 +365,7 @@ private fun PersonHeroSidebar(
                     val age = calculateAge(detail.birthday, detail.deathday)
                     if (age != null) {
                         val isDeceased = !detail.deathday.isNullOrBlank()
-                        val ageLabel = if (isDeceased) "Age at Death" else "Age"
+                        val ageLabel = if (isDeceased) "Öldüğünde yaşı" else "Yaş"
                         val ageValue = "$age years old"
                         DetailRow(label = ageLabel, value = ageValue)
                     }
@@ -380,7 +380,7 @@ private fun PersonHeroSidebar(
 
                     DetailRow(
                         label = "Yapımlar",
-                        value = "${detail.movieCredits.size} Movies • ${detail.tvCredits.size} TV Shows",
+                        value = "${detail.movieCredits.size} film • ${detail.tvCredits.size} dizi",
                     )
                 }
             }

@@ -120,14 +120,14 @@ fun DockItemsList(
             }
             com.lagradost.cloudstream3.desktop.ui.theme.DockItemKey.LIBRARY -> {
                 DockItem(
-                    icon = PremiumIcons.Library,
-                    label = com.lagradost.cloudstream3.desktop.utils.DesktopStrings.LIBRARY,
-                    selected = currentTitle == "Library",
+                    icon = PremiumIcons.Explore,
+                    label = "Keşfet",
+                    selected = false,
                     isHorizontal = isHorizontal,
                     indicatorAtTop = indicatorAtTop,
                     isRight = isRight,
                     isExpanded = isExpanded,
-                    onClick = { onNavigate(com.lagradost.cloudstream3.desktop.ui.navigation.Config.Library) },
+                    onClick = { com.lagradost.cloudstream3.desktop.perde.Perde.kesfet(); if (currentTitle != "Home") onNavigate(com.lagradost.cloudstream3.desktop.ui.navigation.Config.Home) },
                 )
             }
             com.lagradost.cloudstream3.desktop.ui.theme.DockItemKey.DOWNLOADS -> {
@@ -161,7 +161,7 @@ fun DockItemsList(
             com.lagradost.cloudstream3.desktop.ui.theme.DockItemKey.EXTENSIONS -> {
                 DockItem(
                     icon = PremiumIcons.Extensions,
-                    label = "Extensions",
+                    label = "Eklentiler",
                     selected = currentTitle == "Extensions",
                     isHorizontal = isHorizontal,
                     indicatorAtTop = indicatorAtTop,
@@ -703,7 +703,7 @@ fun DockProfileAvatar(
                         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(5.dp)) {
                             Box(modifier = Modifier.size(6.dp).clip(CircleShape).background(Color(0xFF4CAF50)))
                             Text(
-                                text = if (activeProfile.isKids) "Kids Profile • Active" else "Active Profile",
+                                text = if (activeProfile.isKids) "Çocuk profili • Etkin" else "Etkin profil",
                                 style = MaterialTheme.typography.labelSmall,
                                 color = MaterialTheme.colorScheme.primary,
                                 fontWeight = FontWeight.SemiBold,
@@ -779,7 +779,7 @@ fun DockProfileAvatar(
                             if (profile.hasPin) {
                                 Icon(
                                     imageVector = androidx.compose.material.icons.Icons.Default.Lock,
-                                    contentDescription = "PIN Protected",
+                                    contentDescription = "PIN korumalı",
                                     tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f),
                                     modifier = Modifier.size(16.dp),
                                 )

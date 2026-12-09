@@ -242,7 +242,7 @@ internal fun HomeCatalogCustomizationView(
                             enabled = index > 0,
                             modifier = Modifier.size(28.dp),
                         ) {
-                            Icon(Icons.Default.ArrowUpward, contentDescription = "Move Up", modifier = Modifier.size(16.dp))
+                            Icon(Icons.Default.ArrowUpward, contentDescription = "Yukarı taşı", modifier = Modifier.size(16.dp))
                         }
                         com.lagradost.cloudstream3.desktop.ui.components.DesktopIconButton(
                             onClick = { onMoveCatalog(index, index + 1) },

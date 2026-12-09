@@ -116,7 +116,7 @@ fun FloatingEpisodeCard(
         if (activeEpisode != null) {
             val sNum = activeEpisode.season ?: activeHistory?.season ?: 1
             val epNum = activeEpisode.episode ?: activeHistory?.episode ?: 1
-            val epTitle = activeEpisode.name?.takeIf { it.isNotBlank() } ?: "Episode $epNum"
+            val epTitle = activeEpisode.name?.takeIf { it.isNotBlank() } ?: "Bölüm $epNum"
             val isSeries = response is TvSeriesLoadResponse || (activeEpisode.season != null)
 
             Column(
@@ -125,7 +125,7 @@ fun FloatingEpisodeCard(
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 DesktopBadgePill(
-                    text = if (isSeries) "SEASON $sNum • EPISODE $epNum" else "SPECIAL",
+                    text = if (isSeries) "SEZON $sNum • BÖLÜM $epNum" else "SPECIAL",
                     containerColor = Color.White.copy(alpha = 0.12f),
                     contentColor = Color.White.copy(alpha = 0.90f),
                     border = BorderStroke(1.dp, Color.White.copy(alpha = 0.20f)),

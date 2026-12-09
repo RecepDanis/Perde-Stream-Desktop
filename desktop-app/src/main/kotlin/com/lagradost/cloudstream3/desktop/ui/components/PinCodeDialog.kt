@@ -160,13 +160,13 @@ fun PinCodeDialog(
                             )
                             err -> Icon(
                                 Icons.Default.Lock,
-                                contentDescription = "Locked",
+                                contentDescription = "Kilitli",
                                 tint = MaterialTheme.colorScheme.error,
                                 modifier = Modifier.size(26.dp),
                             )
                             else -> Icon(
                                 Icons.Default.Lock,
-                                contentDescription = "Locked",
+                                contentDescription = "Kilitli",
                                 tint = MaterialTheme.colorScheme.primary,
                                 modifier = Modifier.size(26.dp),
                             )
@@ -175,7 +175,7 @@ fun PinCodeDialog(
                 }
 
                 Text(
-                    text = if (isSuccess) "PIN Accepted" else "Enter Profile PIN",
+                    text = if (isSuccess) "PIN kabul edildi" else "Enter Profile PIN",
                     style = MaterialTheme.typography.titleLarge,
                     fontWeight = FontWeight.Bold,
                     color = if (isSuccess) Color(0xFF4CAF50) else MaterialTheme.colorScheme.onSurface,

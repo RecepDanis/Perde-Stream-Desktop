@@ -53,7 +53,7 @@ fun LibraryActionBar(
     val searchPlaceholder = if (activeTracker != null) {
         "Search ${activeTracker.displayName}..."
     } else {
-        "Search local bookmarks..."
+        "Yer imlerinde ara..."
     }
 
     if (isCompact) {
@@ -102,7 +102,7 @@ fun LibraryActionBar(
                                 Spacer(Modifier.width(4.dp))
                             }
                             Text(
-                                uiState.selectedProvider ?: "All Extensions",
+                                uiState.selectedProvider ?: "Tüm eklentiler",
                                 maxLines = 1,
                                 fontSize = 12.sp,
                                 overflow = TextOverflow.Ellipsis,
@@ -178,7 +178,7 @@ fun LibraryActionBar(
                     ) {
                         Icon(Icons.Default.FilterList, contentDescription = null, modifier = Modifier.size(16.dp))
                         Spacer(Modifier.width(6.dp))
-                        Text(uiState.selectedProvider ?: "All Extensions", maxLines = 1)
+                        Text(uiState.selectedProvider ?: "Tüm eklentiler", maxLines = 1)
                         Icon(Icons.Default.ArrowDropDown, contentDescription = null)
                     }
                     ProviderFilterMenu(
@@ -245,7 +245,7 @@ private fun LibrarySearchField(
         trailingIcon = if (query.isNotEmpty()) {
             {
                 DesktopIconButton(onClick = { onSearch("") }, modifier = Modifier.size(28.dp)) {
-                    Icon(Icons.Default.Close, contentDescription = "Clear", modifier = Modifier.size(16.dp))
+                    Icon(Icons.Default.Close, contentDescription = "Temizle", modifier = Modifier.size(16.dp))
                 }
             }
         } else null,

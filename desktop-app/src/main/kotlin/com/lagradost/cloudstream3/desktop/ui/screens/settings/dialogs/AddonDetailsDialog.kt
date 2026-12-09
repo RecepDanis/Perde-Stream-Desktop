@@ -167,7 +167,7 @@ fun AddonDetailsDialog(
                         ) {
                             Icon(imageVector = Icons.Default.ContentCopy, contentDescription = null, modifier = Modifier.size(16.dp))
                             Spacer(Modifier.width(6.dp))
-                            Text(if (copiedToast) "Copied!" else "Copy URL")
+                            Text(if (copiedToast) "Kopyalandı!" else "Copy URL")
                         }
 
                         DesktopOutlinedButton(

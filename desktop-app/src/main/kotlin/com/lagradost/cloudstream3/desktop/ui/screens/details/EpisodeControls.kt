@@ -45,7 +45,7 @@ fun SeasonSelectorButton(
             )
             Icon(
                 Icons.Default.ArrowDropDown,
-                contentDescription = "Select Season",
+                contentDescription = "Sezon seç",
                 tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.75f),
                 modifier = Modifier.size(20.dp),
             )

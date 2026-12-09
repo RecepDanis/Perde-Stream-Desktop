@@ -104,7 +104,7 @@ fun ExploreProviderDialog(
                 modifier = Modifier.align(Alignment.TopEnd).padding(12.dp)
                     .background(theme.SurfaceElevated.copy(alpha = 0.95f), CircleShape),
             ) {
-                Icon(Icons.Default.Close, contentDescription = "Close", tint = theme.TextPrimary)
+                Icon(Icons.Default.Close, contentDescription = "Kapat", tint = theme.TextPrimary)
             }
         }
     }

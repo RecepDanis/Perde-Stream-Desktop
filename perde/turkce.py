@@ -10,9 +10,16 @@ BASE = os.path.join(ROOT, 'desktop-app', 'src', 'main', 'kotlin', 'com', 'lagrad
 NAV = {'Home', 'Search', 'Library', 'Extensions', 'Settings', 'Watch History', 'Explore & Catalogs', 'Manga', 'Downloads'}
 NAMES = ('text|title|label|subtitle|description|placeholder|message|confirmText|dismissText|buttonText|header|tooltip|hint'
          '|subtitleText|desc|summary|badge|emptyText|caption|body|heading|confirmLabel|actionLabel|sectionTitle')
-CTX = r'\bText\(\s*(?:text\s*=\s*)?|\b(?:' + NAMES + r')\s*=\s*|\bshow(?:Success|Error|Info)\(\s*'
+CTX = r'\bText\(\s*(?:text\s*=\s*)?|\b(?:' + NAMES + r')\s*=\s*|\bshow(?:Success|Error|Info|Warning)\(\s*|\bupdateProgress\(\s*[\d.]+f\s*,\s*'
 ENUM = r'^\s*[A-Z][A-Z0-9_]*\(\s*'
 ENUM_FILES = ('ComposeSettingsScreen.kt',)
+# Geniş çeviri: bu klasörlerdeki her dizge (karşılaştırılmıyor, kaydedilmiyorsa) çevrilir.
+GENIS = ('ui' + os.sep + 'screens', 'ui' + os.sep + 'components', 'explore' + os.sep + 'ui')
+GENIS_HARIC = ('AppearanceEnums.kt', 'DesktopStrings.kt')
+LIT = re.compile(r'"((?:[^"\\\n]|\\.)*)"')
+ONCE_KARSI = re.compile(r'(==|!=|equals\(|startsWith\(|endsWith\(|contains\(|setOf\(|listOf\(|mapOf\(|Key\(|key\s*=|route\s*=|\bid\s*=|tag\s*=|\bin\s+|getString\(|putString\(|Regex\(|\bcase\b)\s*$')
+SONRA_KARSI = re.compile(r'^\s*(->|==|!=|\.equals|\bto\b|,\s*ignoreCase)')
+SATIR_HARIC = re.compile(r'(getKey|setKey|DataStore|AppLogger|println|Log\.|const val|@\w+\(|logger)')
 DESKTOP_STRINGS = {
     'Home': 'Ana Sayfa', 'Search': 'Ara', 'Library': 'Kütüphane', 'Extensions': 'Eklentiler', 'Settings': 'Ayarlar',
     'No Providers Found': 'Kaynak bulunamadı',
@@ -43,6 +50,31 @@ def main():
                 return m.group(0)  # ekran adı olarak karşılaştırılıyor olabilir
         return m.group(1) + '"' + pairs[m.group(2)] + '"'
 
+    # Bir yerde karşılaştırılan/kaydedilen dizgeler hiçbir dosyada geniş modda çevrilmez.
+    karsi = set()
+    for d, _, fs in os.walk(BASE):
+        for f in fs:
+            if f.endswith('.kt'):
+                for line in open(os.path.join(d, f), encoding='utf-8'):
+                    for m in LIT.finditer(line):
+                        if ONCE_KARSI.search(line[:m.start()]) or SONRA_KARSI.match(line[m.end():]) or SATIR_HARIC.search(line):
+                            karsi.add(m.group(1))
+
+    def genis(s):
+        out = []
+        for line in s.splitlines(keepends=True):
+            if SATIR_HARIC.search(line) or re.match(ENUM, line):
+                out.append(line); continue
+            def r(m):
+                k = m.group(1)
+                if k not in pairs or k in karsi or k in NAV:
+                    return m.group(0)
+                if ONCE_KARSI.search(line[:m.start()]) or SONRA_KARSI.match(line[m.end():]):
+                    return m.group(0)
+                return '"' + pairs[k] + '"'
+            out.append(LIT.sub(r, line))
+        return ''.join(out)
+
     n = files = 0
     for d, _, fs in os.walk(BASE):
         for f in fs:
@@ -56,6 +88,8 @@ def main():
                     t = re.sub(r'(const val [A-Z_]+ = )"' + re.escape(en) + '"', lambda m: m.group(1) + '"' + tr + '"', t)
             else:
                 t = (rx_enum if f in ENUM_FILES else rx).sub(rep, s)
+                if f not in GENIS_HARIC and any(g in d for g in GENIS):
+                    t = genis(t)
             if t != s:
                 n += sum(1 for a, b in zip(s.splitlines(), t.splitlines()) if a != b)
                 files += 1

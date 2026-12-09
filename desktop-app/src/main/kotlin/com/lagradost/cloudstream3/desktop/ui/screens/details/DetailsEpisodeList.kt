@@ -127,9 +127,9 @@ private fun computeEpisodeReleaseStatus(rawDate: String): EpisodeReleaseStatus {
 
     val badgeText = when {
         isFuture && daysUntil != null && daysUntil > 1 -> "Airs in $daysUntil days"
-        isFuture && daysUntil == 1L -> "Airs tomorrow"
+        isFuture && daysUntil == 1L -> "Yarın yayında"
         isToday -> "Airs today"
-        isFuture && formattedOut != null -> "Airs $formattedOut"
+        isFuture && formattedOut != null -> "Yayın: $formattedOut"
         isFuture -> "Unreleased"
         else -> null
     }

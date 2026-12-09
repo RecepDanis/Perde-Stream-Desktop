@@ -196,7 +196,7 @@ fun DetailsEpisodeCompactHeader(
                 if (seasons.size <= 1) {
                     val singleSeason = seasons.firstOrNull() ?: 1
                     Text(
-                        text = if (singleSeason == 0) "Specials" else "Season $singleSeason",
+                        text = if (singleSeason == 0) "Özel bölümler" else "Season $singleSeason",
                         style = MaterialTheme.typography.titleMedium.copy(fontSize = 16.sp),
                         fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.onSurface,
@@ -211,7 +211,7 @@ fun DetailsEpisodeCompactHeader(
                     ) {
                         items(seasons, key = { it }) { season ->
                             val isSelected = effectiveSeason == season
-                            val seasonName = if (season == 0) "Specials" else "Season $season"
+                            val seasonName = if (season == 0) "Özel bölümler" else "Season $season"
 
                             DesktopFilterChip(
                                 text = seasonName,
@@ -222,7 +222,7 @@ fun DetailsEpisodeCompactHeader(
                         }
                     }
                 } else {
-                    val currentSeasonName = if (effectiveSeason == 0) "Specials" else "Season $effectiveSeason"
+                    val currentSeasonName = if (effectiveSeason == 0) "Özel bölümler" else "Season $effectiveSeason"
                     SeasonSelectorButton(
                         seasonName = currentSeasonName,
                         onClick = onShowSeasonModal,
@@ -235,7 +235,7 @@ fun DetailsEpisodeCompactHeader(
             val isSearchActive = isSearchExpanded || searchQuery.isNotEmpty()
             DesktopIconButton(
                 icon = Icons.Default.Search,
-                contentDescription = if (isSearchActive) "Close episode search" else "Find episode",
+                contentDescription = if (isSearchActive) "Bölüm aramasını kapat" else "Find episode",
                 onClick = {
                     if (isSearchActive) {
                         onSearchQueryChange("")
@@ -271,7 +271,7 @@ fun DetailsEpisodeCompactHeader(
                     0 -> "Current: Carousel (Click for Grid)"
                     1 -> "Current: Grid (Click for List)"
                     2 -> "Current: List (Click for Carousel)"
-                    else -> "Toggle Episode View"
+                    else -> "Bölüm görünümünü değiştir"
                 },
                 onClick = {
                     val nextMode = (currentMode + 1) % 3
@@ -430,7 +430,7 @@ private fun EpisodeSearchInputPill(
             ) {
                 Icon(
                     imageVector = Icons.Default.Close,
-                    contentDescription = if (query.isNotEmpty()) "Clear episode search" else "Close episode search",
+                    contentDescription = if (query.isNotEmpty()) "Bölüm aramasını temizle" else "Bölüm aramasını kapat",
                     tint = Color.White.copy(alpha = 0.68f),
                     modifier = Modifier.size(15.dp),
                 )
@@ -446,9 +446,9 @@ internal fun resolveSeasonWatchBadgeText(
     isCompact: Boolean,
 ): String {
     return when {
-        isSeasonWatched -> if (isCompact) "✓ Watched" else "✓ Season Watched"
+        isSeasonWatched -> if (isCompact) "✓ İzlendi" else "✓ Season Watched"
         releasedCount < totalCount -> "Mark Watched ($releasedCount/$totalCount)"
-        else -> if (isCompact) "Mark Watched" else "Mark Season Watched"
+        else -> if (isCompact) "İzlendi say" else "Mark Season Watched"
     }
 }
 
@@ -574,7 +574,7 @@ fun DetailsEpisodeDesktopHeader(
                 if (seasons.size == 1) {
                     val singleSeason = seasons.first()
                     Text(
-                        text = if (singleSeason == 0) "Specials" else "Season $singleSeason",
+                        text = if (singleSeason == 0) "Özel bölümler" else "Season $singleSeason",
                         style = MaterialTheme.typography.titleMedium.copy(fontSize = 18.sp),
                         fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.onSurface,
@@ -590,7 +590,7 @@ fun DetailsEpisodeDesktopHeader(
                     ) {
                         items(seasons, key = { it }) { season ->
                             val isSelected = effectiveSeason == season
-                            val seasonName = if (season == 0) "Specials" else "Season $season"
+                            val seasonName = if (season == 0) "Özel bölümler" else "Season $season"
 
                             DesktopFilterChip(
                                 text = seasonName,
@@ -601,7 +601,7 @@ fun DetailsEpisodeDesktopHeader(
                         }
                     }
                 } else {
-                    val currentSeasonName = if (effectiveSeason == 0) "Specials" else "Season $effectiveSeason"
+                    val currentSeasonName = if (effectiveSeason == 0) "Özel bölümler" else "Season $effectiveSeason"
                     SeasonSelectorButton(
                         seasonName = currentSeasonName,
                         onClick = onShowSeasonModal,
@@ -664,7 +664,7 @@ fun DetailsEpisodeDesktopHeader(
             )
 
             DesktopFilterChip(
-                text = if (isSortAscending) "Sort ▼" else "Sort ▲",
+                text = if (isSortAscending) "Sırala ▼" else "Sırala ▲",
                 isSelected = false,
                 onClick = onToggleSort,
                 minWidth = 70.dp,
@@ -706,7 +706,7 @@ fun DetailsEpisodeDesktopHeader(
                     0 -> "Current: Carousel (Click for Grid)"
                     1 -> "Current: Grid (Click for List)"
                     2 -> "Current: List (Click for Carousel)"
-                    else -> "Toggle Episode View"
+                    else -> "Bölüm görünümünü değiştir"
                 },
                 onClick = {
                     val nextMode = (currentMode + 1) % 3

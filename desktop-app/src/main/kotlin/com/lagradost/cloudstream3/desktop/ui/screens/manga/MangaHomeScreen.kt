@@ -342,7 +342,7 @@ fun MangaHomeScreen(
                             icon = Icons.Default.Search,
                             title = "No Bookmarks Match \"$trimmedBookmarkQuery\"",
                             subtitle = "No saved manga matched that filter in this profile.",
-                            actionLabel = if (activeSource != null) "Search \"$trimmedBookmarkQuery\" on ${activeSource.name}" else "Clear Filter",
+                            actionLabel = if (activeSource != null) "Search \"$trimmedBookmarkQuery\" on ${activeSource.name}" else "Süzgeci temizle",
                             onAction = {
                                 if (activeSource != null) {
                                     focusManager.clearFocus()
@@ -351,7 +351,7 @@ fun MangaHomeScreen(
                                     viewModel.onEvent(MangaHomeUiEvent.OnSearchQueryChanged(""))
                                 }
                             },
-                            secondaryActionLabel = if (activeSource != null) "Clear Filter" else null,
+                            secondaryActionLabel = if (activeSource != null) "Süzgeci temizle" else null,
                             onSecondaryAction = if (activeSource != null) {
                                 { viewModel.onEvent(MangaHomeUiEvent.OnSearchQueryChanged("")) }
                             } else {
@@ -777,7 +777,7 @@ fun MangaHomeScreen(
                             }
                         },
                         secondaryActionLabel = when {
-                            state.browseMode == MangaBrowseMode.SEARCH && activeFilterCount > 0 -> "Reset Filters"
+                            state.browseMode == MangaBrowseMode.SEARCH && activeFilterCount > 0 -> "Süzgeçleri sıfırla"
                             state.browseMode == MangaBrowseMode.SEARCH && hasSourceFilters -> "Back to Discover"
                             else -> null
                         },
@@ -1455,7 +1455,7 @@ private fun MangaFloatingHeaderControls(
                             if (state.searchQuery.isNotEmpty() || state.browseMode == MangaBrowseMode.SEARCH) {
                                 Icon(
                                     imageVector = Icons.Default.Clear,
-                                    contentDescription = "Clear search",
+                                    contentDescription = "Aramayı temizle",
                                     tint = theme.TextMuted,
                                     modifier = Modifier
                                         .size(15.dp)

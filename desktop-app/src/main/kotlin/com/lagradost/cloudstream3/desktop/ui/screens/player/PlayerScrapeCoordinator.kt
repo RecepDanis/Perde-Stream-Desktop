@@ -642,7 +642,7 @@ class PlayerScrapeCoordinator(
                     } else {
                         copy(
                             phase = PlayerPhase.Exhausted(
-                                reason = "No streams discovered.",
+                                reason = "Yayın bulunamadı.",
                                 failedLinks = emptyMap(),
                                 diagnostics = "Provider '${provider.name}' returned 0 streams for this title/episode.",
                             ),

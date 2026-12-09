@@ -79,7 +79,7 @@ internal fun CloudstreamRepoDetailScreen(
             show = true,
             onDismissRequest = { showRemoveRepoConfirm = false },
             title = { Text("Depoyu kaldır") },
-            text = { Text("Remove \"${repo.name}\" (${repo.url}) from your saved repositories?") },
+            text = { Text("'${repo.name}' (${repo.url}) deposu kaldırılsın mı?") },
             confirmButton = {
                 DesktopTextButton(
                     onClick = {
@@ -140,12 +140,12 @@ internal fun CloudstreamRepoDetailScreen(
         repoName = repo.name,
         repoUrl = repo.url,
         itemCount = repoPlugins.size,
-        itemCountLabel = if (repoPlugins.size == 1) "Plugin" else "Plugins",
+        itemCountLabel = if (repoPlugins.size == 1) "Eklenti" else "Plugins",
         searchQuery = repoSearchQuery,
         onSearchQueryChange = { repoSearchQuery = it },
-        searchPlaceholder = "Search plugins inside ${repo.name}...",
-        copyLabel = "Copy JSON URL",
-        copiedLabel = "Copied!",
+        searchPlaceholder = "${repo.name} içinde eklenti ara...",
+        copyLabel = "JSON adresini kopyala",
+        copiedLabel = "Kopyalandı!",
         onCopyUrl = {
             val installUrl = com.lagradost.cloudstream3.desktop.repo.DesktopRepositoryManager.getPluginsJsonUrl(repo.url)
             val selection = java.awt.datatransfer.StringSelection(installUrl)
@@ -176,7 +176,7 @@ internal fun CloudstreamRepoDetailScreen(
                     contentAlignment = Alignment.Center,
                 ) {
                     Text(
-                        text = if (showOnlyUninstalled) "Not Installed ✓" else "Not Installed",
+                        text = if (showOnlyUninstalled) "Kurulu değil ✓" else "Kurulu değil",
                         fontSize = 12.sp,
                         fontWeight = FontWeight.SemiBold,
                         color = if (showOnlyUninstalled) MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.onSurfaceVariant,
@@ -206,7 +206,7 @@ internal fun CloudstreamRepoDetailScreen(
                     contentPadding = PaddingValues(horizontal = 12.dp, vertical = 0.dp),
                 ) {
                     Text(
-                        text = if (allVisibleSelected) "Unselect All" else "Select All (${repoPlugins.size})",
+                        text = if (allVisibleSelected) "Seçimi kaldır" else "Hepsini seç (${repoPlugins.size})",
                         fontSize = 12.sp,
                         fontWeight = FontWeight.SemiBold,
                     )
@@ -250,7 +250,7 @@ internal fun CloudstreamRepoDetailScreen(
                     contentPadding = PaddingValues(horizontal = 14.dp, vertical = 0.dp),
                 ) {
                     Text(
-                        text = if (prog != null) "Installing ${prog.first}/${prog.second}..." else "Install (${selectedUninstalled.size})",
+                        text = if (prog != null) "Kuruluyor ${prog.first}/${prog.second}..." else "Kur (${selectedUninstalled.size})",
                         fontSize = 12.sp,
                         fontWeight = FontWeight.Bold,
                     )
@@ -276,11 +276,11 @@ internal fun CloudstreamRepoDetailScreen(
                 icon = Icons.Outlined.FolderOpen,
                 title = "Eklenti bulunamadı",
                 description = if (repoSearchQuery.isBlank() && !showOnlyUninstalled) {
-                    "This repository currently has no listed plugins."
+                    "Bu depoda eklenti yok."
                 } else {
-                    "No plugins matched your current filters in ${repo.name}."
+                    "${repo.name} içinde filtreye uyan eklenti yok."
                 },
-                actionLabel = if (repoSearchQuery.isNotBlank() || showOnlyUninstalled) "Clear Filters" else null,
+                actionLabel = if (repoSearchQuery.isNotBlank() || showOnlyUninstalled) "Süzgeçleri temizle" else null,
                 onAction = if (repoSearchQuery.isNotBlank() || showOnlyUninstalled) {
                     {
                         repoSearchQuery = ""
@@ -307,7 +307,7 @@ internal fun CloudstreamRepoDetailScreen(
                         uiState.installingPlugins.contains(plugin.internalName)
                     val installStatus = when {
                         isInstalled -> "Installed"
-                        isInstalling -> "Installing..."
+                        isInstalling -> "Kuruluyor..."
                         else -> ""
                     }
 
@@ -450,7 +450,7 @@ fun RepositoriesTab(
             show = true,
             onDismissRequest = { pendingRemoveRepo = null },
             title = { Text("Depoyu kaldır") },
-            text = { Text("Remove \"${target.name}\" (${target.url}) from your saved repositories?") },
+            text = { Text("'${target.name}' (${target.url}) deposu kaldırılsın mı?") },
             confirmButton = {
                 DesktopTextButton(
                     onClick = {
@@ -536,7 +536,7 @@ fun RepositoriesTab(
                             contentPadding = PaddingValues(horizontal = 12.dp, vertical = 0.dp),
                         ) {
                             Text(
-                                text = if (allVisibleSelected) "Unselect All" else "Select All (${filteredRepos.size})",
+                                text = if (allVisibleSelected) "Seçimi kaldır" else "Hepsini seç (${filteredRepos.size})",
                                 fontSize = 12.sp,
                                 fontWeight = FontWeight.SemiBold,
                             )
@@ -619,7 +619,7 @@ fun RepositoriesTab(
                 ExtensionEmptyStateCard(
                     icon = Icons.Outlined.FolderOpen,
                     title = "Eşleşen depo yok",
-                    description = "No repositories matched \"$repoFilterQuery\".",
+                    description = "'$repoFilterQuery' ile eşleşen depo yok.",
                     actionLabel = "Süzgeci temizle",
                     onAction = { repoFilterQuery = "" },
                     modifier = Modifier.weight(1f),

@@ -130,25 +130,25 @@ fun DetailsPlayButton(
             "Unavailable on ${provider.name}"
         } else if (latestHistory != null && !isLatestCompleted && latestHistory.position > 0) {
             if (targetEp?.season == 0 && targetEp.episode != null) {
-                "Resume Special E${targetEp.episode}"
+                "Özel bölüme devam et B${targetEp.episode}"
             } else if (targetEp?.season != null && targetEp.episode != null) {
                 "Resume S${targetEp.season} E${targetEp.episode}"
             } else if (targetEp?.episode != null) {
-                "Resume E${targetEp.episode}"
+                "Devam et B${targetEp.episode}"
             } else {
-                "Resume"
+                "Devam et"
             }
         } else {
             if (targetEp?.season != null && targetEp.episode != null) {
                 if (targetEp.season == 0) {
-                    "Play Special E${targetEp.episode}"
+                    "Özel bölümü oynat B${targetEp.episode}"
                 } else {
                     "Play S${targetEp.season} E${targetEp.episode}"
                 }
             } else if (targetEp?.episode != null) {
-                "Play E${targetEp.episode}"
+                "Oynat B${targetEp.episode}"
             } else {
-                "Play"
+                "Oynat"
             }
         }
     }
@@ -193,7 +193,7 @@ fun DetailsPlayButton(
         HeroPrimaryCtaButton(
             text = if (isUnavailable && isNarrow) "Unavailable" else finalButtonText,
             icon = if (isUnavailable) Icons.Default.CloudOff else Icons.Default.PlayArrow,
-            contentDescription = if (isUnavailable) "Unavailable" else "Play",
+            contentDescription = if (isUnavailable) "Unavailable" else "Oynat",
             isUnavailable = isUnavailable,
             shape = shape,
             contentPadding = PaddingValues(horizontal = if (isNarrow) 20.dp else 36.dp),
@@ -309,7 +309,7 @@ fun DetailsDownloadButton(
             ) {
                 Icon(
                     PremiumIcons.Downloads,
-                    contentDescription = "Download",
+                    contentDescription = "İndir",
                     tint = Color.White,
                     modifier = Modifier.size(22.dp),
                 )

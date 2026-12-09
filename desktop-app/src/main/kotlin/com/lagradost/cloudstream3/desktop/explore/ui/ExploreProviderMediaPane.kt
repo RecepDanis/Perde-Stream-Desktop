@@ -352,9 +352,9 @@ private fun ExploreProviderAddonSection(
                     ) {
                         Text(
                             text = when (type) {
-                                StremioAddonType.STREAMING -> "Streams"
-                                StremioAddonType.SUBTITLES -> "Subtitles"
-                                StremioAddonType.METADATA -> "Metadata"
+                                StremioAddonType.STREAMING -> "Yayınlar"
+                                StremioAddonType.SUBTITLES -> "Altyazılar"
+                                StremioAddonType.METADATA -> "Bilgiler"
                                 StremioAddonType.ALL -> "All"
                                 else -> type.label
                             },
@@ -473,8 +473,8 @@ private fun ExploreProviderAddonSection(
                                     Text(
                                         text = when {
                                             addon.providesStreams -> "Stream"
-                                            addon.providesSubtitles -> "Subtitles"
-                                            addon.providesMetadata -> "Metadata"
+                                            addon.providesSubtitles -> "Altyazılar"
+                                            addon.providesMetadata -> "Bilgiler"
                                             addon.providesCatalogs -> "Catalog"
                                             else -> "Addon"
                                         },

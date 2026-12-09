@@ -39,7 +39,7 @@ fun SettingsPlayerAudioScreen(viewModel: SettingsViewModel) {
                     options = listOf(
                         "Low" to "Low (Subtle Compression)",
                         "Medium" to "Medium (Balanced)",
-                        "Aggressive" to "Aggressive (Night Mode)",
+                        "Aggressive" to "Güçlü (gece modu)",
                     ),
                     uiState = uiState,
                     onEvent = viewModel::onEvent,
@@ -54,9 +54,9 @@ fun SettingsPlayerAudioScreen(viewModel: SettingsViewModel) {
                 label = "Ekolayzer profili",
                 subtitle = "Sese ekolayzer eğrisi uygula",
                 options = listOf(
-                    "Flat" to "Flat (Neutral / Default)",
-                    "Bass Boost" to "Bass Boost (Deep Lows)",
-                    "Vocal Boost" to "Vocal Boost (Clear Dialogue)",
+                    "Flat" to "Düz (varsayılan)",
+                    "Bass Boost" to "Bas güçlendirme",
+                    "Vocal Boost" to "Konuşma güçlendirme (net diyalog)",
                     "Cinematic" to "Cinematic (V-Shape)",
                 ),
                 uiState = uiState,

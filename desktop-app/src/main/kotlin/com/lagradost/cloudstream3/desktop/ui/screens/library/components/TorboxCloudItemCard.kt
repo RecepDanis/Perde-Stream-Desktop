@@ -446,7 +446,7 @@ internal fun TorboxCloudItemCard(
                     ) {
                         Icon(
                             Icons.Default.Delete,
-                            contentDescription = "Delete",
+                            contentDescription = "Sil",
                             modifier = Modifier.size(16.dp),
                             tint = MaterialTheme.colorScheme.error.copy(alpha = 0.75f),
                         )
@@ -479,7 +479,7 @@ internal fun TorboxCloudItemCard(
                                 } else {
                                     Icon(Icons.Default.PlayArrow, contentDescription = null, modifier = Modifier.size(14.dp))
                                     Spacer(Modifier.width(4.dp))
-                                    val epText = if (latestHistory.episode != null) "Resume Ep ${latestHistory.episode}" else "Resume"
+                                    val epText = if (latestHistory.episode != null) "Resume Ep ${latestHistory.episode}" else "Devam et"
                                     Text(epText, style = MaterialTheme.typography.labelSmall)
                                 }
                             }
@@ -521,10 +521,10 @@ internal fun TorboxCloudItemCard(
                                 Spacer(Modifier.width(4.dp))
                                 Text(
                                     text = when {
-                                        isResumeSingle -> "Resume"
+                                        isResumeSingle -> "Devam et"
                                         isPending -> "Pending"
                                         isDownloading -> "Stream"
-                                        else -> "Play"
+                                        else -> "Oynat"
                                     },
                                     style = MaterialTheme.typography.labelSmall,
                                 )

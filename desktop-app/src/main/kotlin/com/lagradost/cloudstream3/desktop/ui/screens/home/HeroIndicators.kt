@@ -348,7 +348,7 @@ internal fun HeroStepControlsPill(
             ) {
                 Icon(
                     imageVector = Icons.Default.ChevronLeft,
-                    contentDescription = "Previous spotlight item",
+                    contentDescription = "Önceki öne çıkan",
                     tint = fgColor,
                     modifier = Modifier.size(16.dp),
                 )
@@ -359,7 +359,7 @@ internal fun HeroStepControlsPill(
             ) {
                 Icon(
                     imageVector = Icons.Default.ChevronRight,
-                    contentDescription = "Next spotlight item",
+                    contentDescription = "Sonraki öne çıkan",
                     tint = fgColor,
                     modifier = Modifier.size(16.dp),
                 )

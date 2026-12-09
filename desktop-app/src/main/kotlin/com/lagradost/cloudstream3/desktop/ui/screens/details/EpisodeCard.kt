@@ -125,7 +125,7 @@ fun EpisodeCard(
         val hasCachedLinks = com.lagradost.cloudstream3.desktop.ui.screens.player.LinkCache.get(ep.data) != null
         if (isEpisodeLocked && !hasCachedLinks) {
             if (releaseStatus.isMissingFromProvider) {
-                val msg = releaseStatus.statusBadgeText ?: "Episode is not available on ${currentProvider.name}."
+                val msg = releaseStatus.statusBadgeText ?: "Bu bölüm ${currentProvider.name} kaynağında yok."
                 com.lagradost.cloudstream3.desktop.ui.components.AppToastManager.showWarning(msg)
             } else {
                 val dateText = releaseStatus.formattedDate ?: releaseStatus.statusBadgeText ?: "a future date"
@@ -497,7 +497,7 @@ fun EpisodeCard(
                         ) {
                             Icon(
                                 Icons.Default.Check,
-                                contentDescription = "Watched",
+                                contentDescription = "İzlendi",
                                 tint = MaterialTheme.colorScheme.onPrimary,
                                 modifier = Modifier.size(if (isNarrow) 13.dp else 16.dp),
                             )
@@ -516,7 +516,7 @@ fun EpisodeCard(
                             ) {
                                 Icon(
                                     Icons.Default.Lock,
-                                    contentDescription = "Locked",
+                                    contentDescription = "Kilitli",
                                     tint = Color(0xFFFFB74D),
                                     modifier = Modifier.size(if (isNarrow) 9.dp else 11.dp),
                                 )
@@ -547,7 +547,7 @@ fun EpisodeCard(
                 // Row 0: Episode Code Badge (e.g. S4 • EPISODE 1)
                 val epNum = ep.episode
                 val epText = if (epNum != null) {
-                    if (ep.season != null) "S${ep.season} • EPISODE $epNum" else "EPISODE $epNum"
+                    if (ep.season != null) "S${ep.season} • BÖLÜM $epNum" else "BÖLÜM $epNum"
                 } else {
                     "EPISODE"
                 }
@@ -564,7 +564,7 @@ fun EpisodeCard(
 
                 // Row 1: Full-Width Episode Title
                 Text(
-                    text = if (shouldHideSpoilers) "Episode title hidden" else finalTitle,
+                    text = if (shouldHideSpoilers) "Bölüm adı gizli" else finalTitle,
                     style = MaterialTheme.typography.titleMedium.copy(
                         fontSize = if (isNarrow) 16.sp else 19.5.sp,
                         lineHeight = if (isNarrow) 20.sp else 24.sp,
@@ -581,10 +581,10 @@ fun EpisodeCard(
                 // Row 2: Synopsis / Plot
                 Text(
                     text = when {
-                        shouldHideSpoilers -> "Description hidden."
+                        shouldHideSpoilers -> "Açıklama gizli."
                         hasDesc -> cleanDesc
-                        runTimeStr != null -> "Runtime: $runTimeStr"
-                        else -> "No description available."
+                        runTimeStr != null -> "Süre: $runTimeStr"
+                        else -> "Açıklama yok."
                     },
                     style = MaterialTheme.typography.bodySmall.copy(
                         fontSize = if (isNarrow) 12.5.sp else 14.5.sp,

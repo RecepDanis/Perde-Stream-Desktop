@@ -565,8 +565,8 @@ fun StreamLinkCard(
                     // Copy Stream URL
                     StreamActionIconButton(
                         icon = Icons.Default.ContentCopy,
-                        contentDescription = "Copy Stream URL",
-                        tooltipText = "Copy Stream URL",
+                        contentDescription = "Yayın adresini kopyala",
+                        tooltipText = "Yayın adresini kopyala",
                         enabled = !isBusy,
                         onClick = onCopy,
                     )
@@ -585,8 +585,8 @@ fun StreamLinkCard(
                     // Play Button
                     StreamActionIconButton(
                         icon = Icons.Default.PlayArrow,
-                        contentDescription = "Play Stream",
-                        tooltipText = "Play Stream",
+                        contentDescription = "Yayını oynat",
+                        tooltipText = "Yayını oynat",
                         enabled = !isBusy,
                         onClick = onPlay,
                         isPrimary = true,

@@ -158,7 +158,7 @@ fun P2pTorrentDisclaimerDialog(
                 modifier = Modifier.height(44.dp),
             ) {
                 Text(
-                    text = if (isSettingsContext) "Keep Disabled" else "Cancel",
+                    text = if (isSettingsContext) "Kapalı kalsın" else "Cancel",
                     fontSize = 14.sp,
                 )
             }

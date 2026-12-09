@@ -26,7 +26,7 @@ fun SettingsDeveloper(
 
     data class TabData(val title: String, val icon: androidx.compose.ui.graphics.vector.ImageVector)
     val tabs = listOf(
-        TabData("Provider Testing", Icons.Default.Build),
+        TabData("Eklentileri test et", Icons.Default.Build),
         TabData("Network Diagnostics", Icons.Default.NetworkCheck),
         TabData("Logcat", Icons.AutoMirrored.Filled.List),
     )

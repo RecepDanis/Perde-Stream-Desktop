@@ -194,9 +194,9 @@ fun BrowseTab(
                         contentPadding = PaddingValues(horizontal = 12.dp),
                     ) {
                         val repoLabel = when {
-                            selectedRepos.isEmpty() -> "Repo: All"
+                            selectedRepos.isEmpty() -> "Depo: hepsi"
                             selectedRepos.size == 1 -> selectedRepos.first().take(14) + if (selectedRepos.first().length > 14) "…" else ""
-                            else -> "${selectedRepos.size} Repos"
+                            else -> "${selectedRepos.size} depo"
                         }
                         Text(repoLabel, fontSize = 12.sp, fontWeight = FontWeight.Medium, maxLines = 1, overflow = TextOverflow.Ellipsis)
                         Spacer(Modifier.width(4.dp))
@@ -269,7 +269,7 @@ fun BrowseTab(
                         ),
                     ) {
                         Text(
-                            text = if (showOnlyUninstalled) "Not Installed ✓" else "Not Installed",
+                            text = if (showOnlyUninstalled) "Kurulu değil ✓" else "Kurulu değil",
                             color = if (showOnlyUninstalled) MaterialTheme.colorScheme.onSecondaryContainer else MaterialTheme.colorScheme.onSurfaceVariant,
                             fontSize = 11.sp,
                             fontWeight = if (showOnlyUninstalled) FontWeight.Bold else FontWeight.Medium,
@@ -359,7 +359,7 @@ fun BrowseTab(
                         contentPadding = PaddingValues(horizontal = 12.dp, vertical = 0.dp),
                     ) {
                         Text(
-                            text = if (allVisibleSelected) "Unselect All" else "Select All (${filteredPlugins.size})",
+                            text = if (allVisibleSelected) "Seçimi kaldır" else "Hepsini seç (${filteredPlugins.size})",
                             fontSize = 12.sp,
                             fontWeight = FontWeight.SemiBold,
                         )
@@ -385,7 +385,7 @@ fun BrowseTab(
                             contentPadding = PaddingValues(horizontal = 14.dp, vertical = 0.dp),
                         ) {
                             Text(
-                                text = if (prog != null) "Installing ${prog.first}/${prog.second}..." else "Install (${selectedUninstalledItems.size})",
+                                text = if (prog != null) "Kuruluyor ${prog.first}/${prog.second}..." else "Kur (${selectedUninstalledItems.size})",
                                 fontSize = 12.sp,
                                 fontWeight = FontWeight.Bold,
                             )
@@ -579,7 +579,7 @@ fun BrowseTab(
                             uiState.installingPlugins.contains(plugin.internalName)
                         val installStatus = when {
                             isPluginInstalled -> "Installed"
-                            isInstalling -> "Installing..."
+                            isInstalling -> "Kuruluyor..."
                             else -> ""
                         }
                         val selectionKey = "$repoName:${plugin.internalName}"

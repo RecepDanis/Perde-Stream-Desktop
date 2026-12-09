@@ -291,7 +291,7 @@ internal fun DetailsMetadata(
                                     TvType.Live -> "Live"
                                     TvType.Documentary -> "Documentary"
                                     TvType.Cartoon -> "Cartoon"
-                                    TvType.AsianDrama -> "Asian Drama"
+                                    TvType.AsianDrama -> "Asya dizisi"
                                     else -> data.type.name
                                 }
                                 if (typeStr.isNotBlank()) {
@@ -389,7 +389,7 @@ internal fun DetailsMetadata(
                                     val toggleInteraction = remember { MutableInteractionSource() }
                                     val toggleShape = RoundedCornerShape(6.dp)
                                     Text(
-                                        text = if (plotExpanded) "Show less" else "Show more",
+                                        text = if (plotExpanded) "Daha az göster" else "Daha fazla göster",
                                         color = Color.White,
                                         fontSize = 14.sp,
                                         fontWeight = FontWeight.SemiBold,
@@ -499,9 +499,9 @@ internal fun DetailsMetadata(
                                     Icon(
                                         imageVector = Icons.Default.MoreVert,
                                         contentDescription = when {
-                                            isActionsExpanded -> "Hide secondary actions"
-                                            showTrackerPills -> "Show more actions & tracking"
-                                            else -> "Show more actions"
+                                            isActionsExpanded -> "Diğer seçenekleri gizle"
+                                            showTrackerPills -> "Diğer seçenekler"
+                                            else -> "Diğer seçenekler"
                                         },
                                         tint = Color.White,
                                         modifier = Modifier

@@ -331,7 +331,7 @@ fun SettingsAbout() {
                 val copied = if (savedCrash) copyLastCrashReportToClipboard() else copyDiagnosticLogsToClipboard()
                 if (copied) {
                     AppToastManager.showSuccess(
-                        if (savedCrash) "Crash report copied to clipboard" else "Diagnostic logs copied to clipboard",
+                        if (savedCrash) "Çökme raporu panoya kopyalandı" else "Tanılama kayıtları panoya kopyalandı",
                     )
                 } else {
                     AppToastManager.showError(
@@ -357,7 +357,7 @@ fun SettingsAbout() {
         verticalArrangement = Arrangement.spacedBy(22.dp),
     ) {
         // 1. Hero Identity
-        Column(modifier = Modifier.fillMaxWidth().highlightAndScrollIfRequested("About")) {
+        Column(modifier = Modifier.fillMaxWidth().highlightAndScrollIfRequested("Hakkında")) {
             AboutSectionHeader(title = "Perde Stream Desktop hakkında")
             AboutThemedSurface {
                 Row(
@@ -375,7 +375,7 @@ fun SettingsAbout() {
                     ) {
                         Image(
                             painter = painterResource("app_icon.png"),
-                            contentDescription = "CloudStream Desktop Logo",
+                            contentDescription = "Perde Stream Desktop logosu",
                             contentScale = ContentScale.Crop,
                             modifier = Modifier.fillMaxSize(),
                         )
@@ -444,7 +444,7 @@ fun SettingsAbout() {
                         badgeContentColor = MaterialTheme.colorScheme.onErrorContainer,
                         badgeBorderColor = MaterialTheme.colorScheme.error.copy(alpha = 0.35f),
                         description = "Temel alınan masaüstü uygulamasının kaynak kodu, sürümleri ve hata kayıtları.",
-                        footerNote = "Report desktop bugs & view releases here",
+                        footerNote = "Hata bildirimi ve sürümler",
                         ctaLabel = "Open Desktop GitHub",
                         ctaColor = MaterialTheme.colorScheme.primary,
                         cardBorderColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.4f),
@@ -575,19 +575,19 @@ fun SettingsAbout() {
                         icon = if (copiedDiagnostics) Icons.Default.Check else Icons.Default.Info,
                         title = "Sistem özetini kopyala",
                         subtitle = "Uygulama sürümü, işletim sistemi, Java ve depo",
-                        trailingLabel = if (copiedDiagnostics) "Copied" else "Copy",
+                        trailingLabel = if (copiedDiagnostics) "Kopyalandı" else "Kopyala",
                         onClick = {
                             val summary = buildString {
                                 appendLine("CloudStream Desktop Diagnostic Report")
                                 appendLine("Version: ${AppConfig.APP_VERSION}")
                                 appendLine("OS: ${System.getProperty("os.name")} (${System.getProperty("os.arch")})")
                                 appendLine("Java Runtime: ${System.getProperty("java.version")} (${System.getProperty("java.vendor")})")
-                                appendLine("Repository: $desktopRepoUrl")
+                                appendLine("Depo: $desktopRepoUrl")
                             }
                             copyText(
                                 text = summary,
-                                successMessage = "System summary copied to clipboard",
-                                failureMessage = "Failed to copy system summary",
+                                successMessage = "Sistem özeti panoya kopyalandı",
+                                failureMessage = "Sistem özeti kopyalanamadı",
                             ) {
                                 copiedDiagnostics = true
                             }
@@ -597,21 +597,21 @@ fun SettingsAbout() {
                         icon = Icons.Default.Description,
                         title = "Tüm tanılama kayıtlarını kopyala",
                         subtitle = "Son uygulama kayıtları",
-                        trailingLabel = if (copyingLogs) "Working..." else "Copy",
+                        trailingLabel = if (copyingLogs) "Çalışıyor..." else "Kopyala",
                         onClick = { copyLogs(savedCrash = false) },
                     ),
                     AboutDiagnosticSpec(
                         icon = Icons.Default.BugReport,
                         title = "Son çökme raporunu kopyala",
                         subtitle = "Kişisel bilgisi silinmiş çökme raporu ve önceki oturum kayıtları",
-                        trailingLabel = if (copyingLogs) "Working..." else "Copy",
+                        trailingLabel = if (copyingLogs) "Çalışıyor..." else "Kopyala",
                         onClick = { copyLogs(savedCrash = true) },
                     ),
                     AboutDiagnosticSpec(
                         icon = Icons.Default.FolderOpen,
                         title = "Kayıt klasörünü aç",
                         subtitle = "app.log ve çökme raporlarının klasörünü aç",
-                        trailingLabel = "Open",
+                        trailingLabel = "Aç",
                         onClick = {
                             if (openingFolder) return@AboutDiagnosticSpec
                             openingFolder = true
@@ -746,7 +746,7 @@ fun SettingsAbout() {
                                 Box(contentAlignment = Alignment.Center) {
                                     Icon(
                                         imageVector = Icons.Default.Gavel,
-                                        contentDescription = "Legal Notice",
+                                        contentDescription = "Yasal uyarı",
                                         tint = MaterialTheme.colorScheme.primary,
                                         modifier = Modifier.size(20.dp),
                                     )
@@ -815,7 +815,7 @@ fun SettingsAbout() {
                                     modifier = Modifier.size(14.dp),
                                 )
                                 Spacer(modifier = Modifier.width(6.dp))
-                                Text(if (copiedLegal) "Copied" else "Copy Document", fontSize = 12.sp)
+                                Text(if (copiedLegal) "Kopyalandı" else "Copy Document", fontSize = 12.sp)
                             }
                         }
                     }

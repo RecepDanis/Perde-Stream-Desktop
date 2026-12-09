@@ -69,7 +69,7 @@ fun SettingsAdvancedClonedSites(
                 DesktopIconButton(onClick = {
                     viewModel.onEvent(SettingsUiEvent.RemoveClonedSite(site))
                 }) {
-                    Icon(Icons.Default.Delete, contentDescription = "Delete", tint = MaterialTheme.colorScheme.error)
+                    Icon(Icons.Default.Delete, contentDescription = "Sil", tint = MaterialTheme.colorScheme.error)
                 }
             }
             HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f))

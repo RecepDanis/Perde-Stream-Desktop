@@ -695,7 +695,7 @@ fun SettingsNavigationRow(
         }
         Icon(
             imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
-            contentDescription = "Navigate to $title",
+            contentDescription = "$title sayfasına git",
             tint = MaterialTheme.colorScheme.onSurfaceVariant,
         )
     }
@@ -798,7 +798,7 @@ fun SettingsHubCard(
 
                 Icon(
                     imageVector = Icons.AutoMirrored.Filled.ArrowForward,
-                    contentDescription = "Open",
+                    contentDescription = "Aç",
                     tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
                     modifier = Modifier.size(20.dp),
                 )

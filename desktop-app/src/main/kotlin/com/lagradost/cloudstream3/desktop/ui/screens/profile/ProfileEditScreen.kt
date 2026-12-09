@@ -141,10 +141,10 @@ fun ProfileEditScreen(
         CloudstreamAlertDialog(
             show = true,
             onDismissRequest = { viewModel.onEvent(ProfileEditUiEvent.DismissDelete) },
-            title = { Text("Delete Profile?") },
+            title = { Text("Profil silinsin mi?") },
             text = {
                 Text(
-                    "Are you sure you want to delete profile '${uiState.originalName}'? Its watch history and bookmarks will be permanently removed.",
+                    "'${uiState.originalName}' profili silinsin mi? İzleme geçmişi ve yer imleri kalıcı olarak silinir.",
                 )
             },
             confirmButton = {
@@ -167,7 +167,7 @@ fun ProfileEditScreen(
         CloudstreamAlertDialog(
             show = true,
             onDismissRequest = { showCreditsDialog = false },
-            title = { Text("Avatar Credits & Licenses") },
+            title = { Text("Avatar lisansları") },
             text = {
                 Text(
                     text = "Live avatars via DiceBear v9 (MIT).\n\n" +
@@ -309,19 +309,19 @@ private fun ProfileEditorHeader(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(14.dp),
     ) {
-        DesktopBackButton(onClick = onBack, contentDescription = "Back")
+        DesktopBackButton(onClick = onBack, contentDescription = "Geri")
         Column {
             Text(
-                text = if (isCreating) "Create Profile" else "Edit Profile",
+                text = if (isCreating) "Profil oluştur" else "Profili düzenle",
                 style = MaterialTheme.typography.headlineSmall,
                 fontWeight = FontWeight.ExtraBold,
                 color = theme.TextPrimary,
             )
             Text(
                 text = if (isCreating) {
-                    "Set up profile identity, artwork, and access lock."
+                    "Profil adı, resmi ve kilidi."
                 } else {
-                    "Customize profile name, avatar artwork, and security lock."
+                    "Profil adı, resmi ve kilidi."
                 },
                 style = MaterialTheme.typography.bodySmall,
                 color = theme.TextMuted,
@@ -378,7 +378,7 @@ private fun ProfileIdentityAndAccessPanel(
     ) {
         Profile(
             id = state.editingProfileId ?: -1,
-            name = state.name.ifBlank { "Profile" },
+            name = state.name.ifBlank { "Profil" },
             avatarColorIndex = state.selectedColorIndex,
             customAvatarPath = state.effectiveCustomAvatarSource,
             pinCode = state.pinCode.takeIf { state.hasPin },
@@ -456,7 +456,7 @@ private fun ProfileIdentityAndAccessPanel(
                         }
 
                         Text(
-                            text = state.name.ifBlank { "Profile Name" },
+                            text = state.name.ifBlank { "Profil adı" },
                             style = MaterialTheme.typography.titleMedium,
                             fontWeight = FontWeight.Bold,
                             color = if (state.name.isBlank()) theme.TextMuted else theme.TextPrimary,
@@ -482,7 +482,7 @@ private fun ProfileIdentityAndAccessPanel(
                     OutlinedTextField(
                         value = state.name,
                         onValueChange = { onEvent(ProfileEditUiEvent.NameChanged(it)) },
-                        label = { Text("Profile Name") },
+                        label = { Text("Profil adı") },
                         supportingText = {
                             Text(
                                 "${state.name.length}/16",
@@ -506,21 +506,21 @@ private fun ProfileIdentityAndAccessPanel(
 
                     ProfileToggleRow(
                         title = "Çocuk profili",
-                        subtitle = "Family and animation highlights.",
+                        subtitle = "Aile ve animasyon içerikleri öne çıkar.",
                         checked = state.isKids,
                         onCheckedChange = { onEvent(ProfileEditUiEvent.ToggleKids(it)) },
                     )
 
                     ProfileToggleRow(
-                        title = "Auto Sign-In on Launch",
-                        subtitle = "Skip switcher when opening the app.",
+                        title = "Açılışta otomatik giriş",
+                        subtitle = "Açılışta profil seçimini atla.",
                         checked = state.autoSignIn,
                         onCheckedChange = { onEvent(ProfileEditUiEvent.ToggleAutoSignIn(it)) },
                     )
 
                     ProfileToggleRow(
-                        title = "Profile PIN Lock",
-                        subtitle = "Require a 4–6 digit PIN to enter.",
+                        title = "Profil PIN kilidi",
+                        subtitle = "Girişte 4–6 haneli PIN iste.",
                         checked = state.hasPin,
                         onCheckedChange = { onEvent(ProfileEditUiEvent.TogglePin(it)) },
                         leadingIcon = {
@@ -571,7 +571,7 @@ private fun ProfileIdentityAndAccessPanel(
                                         modifier = Modifier.size(18.dp),
                                     )
                                     Text(
-                                        text = "PINs cannot be recovered or reset if forgotten.",
+                                        text = "PIN unutulursa kurtarılamaz.",
                                         style = MaterialTheme.typography.bodySmall,
                                         color = MaterialTheme.colorScheme.onErrorContainer,
                                         fontWeight = FontWeight.Medium,
@@ -629,7 +629,7 @@ private fun ProfileIdentityAndAccessPanel(
                             }
                         } else {
                             Text(
-                                text = if (state.isCreating) "Create Profile" else "Save Profile",
+                                text = if (state.isCreating) "Profil oluştur" else "Profili kaydet",
                                 fontWeight = FontWeight.Bold,
                                 maxLines = 1,
                             )
@@ -648,7 +648,7 @@ private fun ProfileIdentityAndAccessPanel(
                     ) {
                         Icon(Icons.Default.DeleteOutline, contentDescription = null, modifier = Modifier.size(16.dp))
                         Spacer(Modifier.width(8.dp))
-                        Text("Delete Profile", fontWeight = FontWeight.SemiBold, maxLines = 1)
+                        Text("Profili sil", fontWeight = FontWeight.SemiBold, maxLines = 1)
                     }
                 }
             }
@@ -695,16 +695,16 @@ private fun ProfileArtworkStudioPanel(
             ) {
                 Column(modifier = Modifier.weight(1f).padding(end = 12.dp)) {
                     Text(
-                        text = "Avatar & Artwork",
+                        text = "Avatar ve resim",
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.Bold,
                         color = theme.TextPrimary,
                     )
                     Text(
                         text = when (state.avatarMode) {
-                            0 -> "Pick a color palette for your profile initial."
-                            1 -> "Use a local image, animated GIF, or remote image URL."
-                            else -> "Scroll to browse styles, choose a background, and select an avatar."
+                            0 -> "Profil harfin için bir renk seç."
+                            1 -> "Bilgisayarından resim, GIF ya da resim adresi kullan."
+                            else -> "Stillere göz at, arka plan ve avatar seç."
                         },
                         style = MaterialTheme.typography.bodySmall,
                         color = theme.TextMuted,
@@ -760,19 +760,19 @@ private fun SegmentedAvatarModeBar(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             SegmentedModePill(
-                label = "Gradients",
+                label = "Renkler",
                 icon = Icons.Default.Palette,
                 selected = selectedMode == 0,
                 onClick = { onModeSelected(0) },
             )
             SegmentedModePill(
-                label = "Image / GIF",
+                label = "Resim / GIF",
                 icon = Icons.Default.Image,
                 selected = selectedMode == 1,
                 onClick = { onModeSelected(1) },
             )
             SegmentedModePill(
-                label = "Avatars",
+                label = "Avatarlar",
                 icon = Icons.Default.AutoAwesome,
                 selected = selectedMode == 2,
                 onClick = { onModeSelected(2) },
@@ -847,7 +847,7 @@ private fun GradientsArtworkSection(
         verticalArrangement = Arrangement.spacedBy(18.dp),
     ) {
         Text(
-            text = "Color Palette",
+            text = "Renk paleti",
             style = MaterialTheme.typography.labelLarge,
             fontWeight = FontWeight.SemiBold,
             color = theme.TextPrimary,
@@ -903,7 +903,7 @@ private fun GradientsArtworkSection(
             modifier = Modifier.fillMaxWidth(),
         ) {
             Text(
-                text = "Gradient mode displays your profile's first letter on the selected color gradient.",
+                text = "Seçilen renkte profil adının ilk harfi gösterilir.",
                 style = MaterialTheme.typography.bodySmall,
                 color = theme.TextMuted,
                 modifier = Modifier.padding(14.dp),
@@ -925,13 +925,13 @@ private fun CustomImageArtworkSection(
         OutlinedTextField(
             value = state.customAvatarPath,
             onValueChange = { onEvent(ProfileEditUiEvent.CustomAvatarChanged(it)) },
-            label = { Text("Image or Animated GIF URL / Local Path") },
+            label = { Text("Resim ya da GIF adresi / dosya yolu") },
             placeholder = { Text("https://example.com/avatar.gif") },
             singleLine = true,
             trailingIcon = {
                 if (state.customAvatarPath.isNotEmpty()) {
                     DesktopIconButton(onClick = { onEvent(ProfileEditUiEvent.CustomAvatarChanged("")) }) {
-                        Icon(Icons.Default.Clear, contentDescription = "Clear")
+                        Icon(Icons.Default.Clear, contentDescription = "Temizle")
                     }
                 }
             },
@@ -945,7 +945,7 @@ private fun CustomImageArtworkSection(
             DesktopOutlinedButton(
                 onClick = {
                     val pickedFile = NativeFileDialog.open(
-                        title = "Choose Avatar Image / GIF",
+                        title = "Avatar resmi / GIF seç",
                         allowedExtensions = listOf(".png", ".jpg", ".jpeg", ".webp", ".gif"),
                         category = NativeFileDialog.Category.WALLPAPER,
                     )
@@ -958,7 +958,7 @@ private fun CustomImageArtworkSection(
             ) {
                 Icon(Icons.Default.FolderOpen, contentDescription = null, modifier = Modifier.size(18.dp))
                 Spacer(Modifier.width(8.dp))
-                Text("Browse Local Image / GIF", maxLines = 1)
+                Text("Bilgisayardan resim / GIF seç", maxLines = 1)
             }
 
             if (state.customAvatarPath.isNotEmpty()) {
@@ -975,7 +975,7 @@ private fun CustomImageArtworkSection(
                 ) {
                     Icon(Icons.Default.Crop, contentDescription = null, modifier = Modifier.size(16.dp))
                     Spacer(Modifier.width(6.dp))
-                    Text("Crop & Adjust")
+                    Text("Kırp ve ayarla")
                 }
             }
         }
@@ -987,7 +987,7 @@ private fun CustomImageArtworkSection(
             modifier = Modifier.fillMaxWidth(),
         ) {
             Text(
-                text = "Supports static PNG, JPG, WebP, and animated GIF files. Remote URLs are cached locally as PNG/GIF when you save.",
+                text = "PNG, JPG, WebP ve GIF desteklenir. Adresler kaydedince bilgisayara alınır.",
                 style = MaterialTheme.typography.bodySmall,
                 color = theme.TextMuted,
                 modifier = Modifier.padding(14.dp),
@@ -1059,7 +1059,7 @@ private fun AvatarGalleryStudio(
                     ) {
                         item(key = DiceBearCatalog.FEATURED_FILTER_ID) {
                             StyleRailItem(
-                                label = "Curated Mix",
+                                label = "Karışık",
                                 isSelected = state.galleryFilterId == DiceBearCatalog.FEATURED_FILTER_ID,
                                 onClick = {
                                     onEvent(ProfileEditUiEvent.GalleryFilterSelected(DiceBearCatalog.FEATURED_FILTER_ID))
@@ -1099,7 +1099,7 @@ private fun AvatarGalleryStudio(
                 horizontalArrangement = Arrangement.SpaceBetween,
             ) {
                 val activeLabel = if (state.galleryFilterId == DiceBearCatalog.FEATURED_FILTER_ID) {
-                    "Curated Mix"
+                    "Karışık"
                 } else {
                     DiceBearCatalog.styleLabel(state.galleryFilterId)
                 }
@@ -1174,7 +1174,7 @@ private fun AvatarGalleryStudio(
                                 ) {
                                     Icon(Icons.Default.Add, contentDescription = null, modifier = Modifier.size(15.dp))
                                     Spacer(Modifier.width(6.dp))
-                                    Text("Load 20 more", style = MaterialTheme.typography.labelMedium)
+                                    Text("20 tane daha", style = MaterialTheme.typography.labelMedium)
                                 }
 
                                 Spacer(Modifier.width(10.dp))
@@ -1186,7 +1186,7 @@ private fun AvatarGalleryStudio(
                                 ) {
                                     Icon(Icons.Default.Refresh, contentDescription = null, modifier = Modifier.size(15.dp))
                                     Spacer(Modifier.width(5.dp))
-                                    Text("Fresh set", style = MaterialTheme.typography.labelMedium)
+                                    Text("Yenile", style = MaterialTheme.typography.labelMedium)
                                 }
                             }
                         }
@@ -1209,13 +1209,13 @@ private fun AvatarGalleryStudio(
                 OutlinedTextField(
                     value = state.generatedSeed,
                     onValueChange = { onEvent(ProfileEditUiEvent.GeneratedSeedChanged(it)) },
-                    label = { Text("Custom word or phrase") },
-                    placeholder = { Text("Type any word to generate an avatar") },
+                    label = { Text("Özel kelime") },
+                    placeholder = { Text("Avatar için bir kelime yaz") },
                     singleLine = true,
                     trailingIcon = {
                         if (state.generatedSeed.isNotEmpty()) {
                             DesktopIconButton(onClick = { onEvent(ProfileEditUiEvent.GeneratedSeedChanged("")) }) {
-                                Icon(Icons.Default.Clear, contentDescription = "Clear")
+                                Icon(Icons.Default.Clear, contentDescription = "Temizle")
                             }
                         }
                     },
@@ -1240,7 +1240,7 @@ private fun AvatarGalleryStudio(
                         Icon(Icons.Default.Edit, contentDescription = null, modifier = Modifier.size(14.dp))
                         Spacer(Modifier.width(5.dp))
                         Text(
-                            text = if (showCustomWord) "Hide custom word" else "Custom word",
+                            text = if (showCustomWord) "Özel kelimeyi gizle" else "Özel kelime",
                             style = MaterialTheme.typography.labelMedium,
                         )
                     }
@@ -1264,7 +1264,7 @@ private fun AvatarGalleryStudio(
                     ) {
                         Icon(Icons.Default.Crop, contentDescription = null, modifier = Modifier.size(15.dp))
                         Spacer(Modifier.width(6.dp))
-                        Text("Crop & Adjust", style = MaterialTheme.typography.labelMedium)
+                        Text("Kırp ve ayarla", style = MaterialTheme.typography.labelMedium)
                     }
                 }
             }

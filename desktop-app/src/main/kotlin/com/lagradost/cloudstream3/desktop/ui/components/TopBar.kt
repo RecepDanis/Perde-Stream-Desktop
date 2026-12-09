@@ -305,7 +305,6 @@ fun TopBar(
                 ) {
                     TopBarDownloadPill()
 
-                    TopBarDiscordButton()
 
                     TopBarNotificationCenter()
 
@@ -648,7 +647,7 @@ private fun TopBarProfilePill(
                         Spacer(Modifier.width(4.dp))
                         Icon(
                             Icons.Default.KeyboardArrowDown,
-                            contentDescription = "Switch Profile",
+                            contentDescription = "Profil değiştir",
                             modifier = Modifier.size(18.dp),
                             tint = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
@@ -698,7 +697,7 @@ private fun TopBarProfilePill(
                         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(5.dp)) {
                             Box(modifier = Modifier.size(6.dp).clip(CircleShape).background(Color(0xFF4CAF50)))
                             Text(
-                                text = if (activeProfile.isKids) "Kids Profile • Active" else "Active Profile",
+                                text = if (activeProfile.isKids) "Çocuk profili • Etkin" else "Etkin profil",
                                 style = MaterialTheme.typography.labelSmall,
                                 color = MaterialTheme.colorScheme.primary,
                                 fontWeight = FontWeight.SemiBold,
@@ -767,7 +766,7 @@ private fun TopBarProfilePill(
                             if (profile.hasPin) {
                                 Icon(
                                     Icons.Default.Lock,
-                                    contentDescription = "PIN Protected",
+                                    contentDescription = "PIN korumalı",
                                     modifier = Modifier.size(14.dp),
                                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
                                 )

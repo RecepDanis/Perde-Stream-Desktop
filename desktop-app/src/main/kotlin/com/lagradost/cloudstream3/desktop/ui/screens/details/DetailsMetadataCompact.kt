@@ -139,7 +139,7 @@ internal fun DetailsMetadataCompact(
             TvType.Live -> "Live"
             TvType.Documentary -> "Documentary"
             TvType.Cartoon -> "Cartoon"
-            TvType.AsianDrama -> "Asian Drama"
+            TvType.AsianDrama -> "Asya dizisi"
             else -> data.type.name
         }
         if (typeStr.isNotBlank()) metaItems.add(typeStr)
@@ -217,7 +217,7 @@ internal fun DetailsMetadataCompact(
                 heroAction(Modifier.fillMaxWidth())
             }
             val theme = LocalDesktopTheme.current
-            val libraryTooltip = if (isInLibrary) "Change Library Status" else "Add to Library"
+            val libraryTooltip = if (isInLibrary) "Change Library Status" else "Kütüphaneye ekle"
             TooltipArea(
                 tooltip = {
                     Surface(
@@ -276,7 +276,7 @@ internal fun DetailsMetadataCompact(
                     } else Box(contentAlignment = Alignment.Center, modifier = Modifier.fillMaxSize()) {
                         Icon(
                             imageVector = compactLibraryIcon,
-                            contentDescription = "Add to Library",
+                            contentDescription = "Kütüphaneye ekle",
                             tint = Color.White,
                             modifier = Modifier.size(20.dp),
                         )
@@ -321,7 +321,7 @@ internal fun DetailsMetadataCompact(
                         Box(contentAlignment = Alignment.Center, modifier = Modifier.fillMaxSize()) {
                             Icon(
                                 imageVector = Icons.Default.Public,
-                                contentDescription = "Open in Browser (${provider.name})",
+                                contentDescription = "Tarayıcıda aç (${provider.name})",
                                 tint = Color.White,
                                 modifier = Modifier.size(20.dp),
                             )
@@ -364,7 +364,7 @@ internal fun DetailsMetadataCompact(
             onDismissRequest = { isEditingStatus = false },
             title = {
                 Text(
-                    text = if (currentBookmark != null) "Library Status" else "Add to Library",
+                    text = if (currentBookmark != null) "Kütüphane durumu" else "Kütüphaneye ekle",
                     fontWeight = FontWeight.Bold,
                     fontSize = 18.sp,
                 )

@@ -249,7 +249,7 @@ internal fun ExtensionSearchToolbar(
 
                     Icon(
                         imageVector = Icons.Default.Clear,
-                        contentDescription = "Clear",
+                        contentDescription = "Temizle",
                         tint = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier
                             .size(16.dp)
@@ -384,7 +384,7 @@ internal fun ExtensionUrlInstallBar(
                     if (url.isNotEmpty()) {
                         Icon(
                             imageVector = Icons.Default.Clear,
-                            contentDescription = "Clear",
+                            contentDescription = "Temizle",
                             tint = MaterialTheme.colorScheme.onSurfaceVariant,
                             modifier = Modifier
                                 .size(18.dp)
@@ -589,7 +589,7 @@ internal fun ExtensionRepoDetailScaffold(
                     modifier = Modifier.height(38.dp),
                     contentPadding = PaddingValues(horizontal = 12.dp),
                 ) {
-                    Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back", modifier = Modifier.size(16.dp))
+                    Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Geri", modifier = Modifier.size(16.dp))
                     Spacer(Modifier.width(6.dp))
                     Text(
                         "Tüm depolar",
@@ -1056,7 +1056,7 @@ internal fun RepoDirectoryCard(
                 ) {
                     Icon(
                         Icons.Default.ContentCopy,
-                        contentDescription = "Copy repository URL",
+                        contentDescription = "Depo adresini kopyala",
                         modifier = Modifier.size(16.dp),
                         tint = if (cardCopied) Color(0xFF81C784) else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
                     )
@@ -1067,7 +1067,7 @@ internal fun RepoDirectoryCard(
                 ) {
                     Icon(
                         Icons.Default.Delete,
-                        contentDescription = "Remove repository",
+                        contentDescription = "Depoyu kaldır",
                         modifier = Modifier.size(16.dp),
                         tint = MaterialTheme.colorScheme.error.copy(alpha = 0.75f),
                     )
@@ -1110,7 +1110,7 @@ internal fun ExtensionSelectionActionBar(
     allSelected: Boolean,
     onToggleSelectAll: () -> Unit,
     onClearSelection: () -> Unit,
-    selectAllLabel: String = "Select All ($totalCount)",
+    selectAllLabel: String = "Hepsini seç ($totalCount)",
     modifier: Modifier = Modifier,
     leadingContent: @Composable RowScope.() -> Unit = {},
     actions: @Composable RowScope.() -> Unit = {},
@@ -1133,7 +1133,7 @@ internal fun ExtensionSelectionActionBar(
                     contentPadding = PaddingValues(horizontal = 12.dp, vertical = 0.dp),
                 ) {
                     Text(
-                        text = if (allSelected) "Unselect All" else selectAllLabel,
+                        text = if (allSelected) "Seçimi kaldır" else selectAllLabel,
                         fontSize = 12.sp,
                         fontWeight = FontWeight.SemiBold,
                     )

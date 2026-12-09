@@ -140,7 +140,7 @@ fun ExploreCustomizeDialog(
                     ) {
                         Icon(
                             imageVector = Icons.Default.Close,
-                            contentDescription = "Close",
+                            contentDescription = "Kapat",
                             tint = theme.TextMuted,
                             modifier = Modifier.size(20.dp),
                         )
@@ -290,7 +290,7 @@ fun ExploreCustomizeDialog(
                                         ) {
                                             Icon(
                                                 imageVector = Icons.Default.KeyboardArrowUp,
-                                                contentDescription = "Move Up",
+                                                contentDescription = "Yukarı taşı",
                                                 tint = if (index > 0) theme.TextPrimary else theme.TextMuted.copy(alpha = 0.3f),
                                                 modifier = Modifier.size(20.dp),
                                             )

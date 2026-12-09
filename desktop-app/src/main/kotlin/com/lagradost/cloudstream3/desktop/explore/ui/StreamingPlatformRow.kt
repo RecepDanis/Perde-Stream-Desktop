@@ -182,7 +182,7 @@ fun StreamingPlatformRow(
         }
     }
 
-    // "View All" Modal Grid Dialog (Unified CloudstreamCustomDialog)
+    // "Tümünü gör" Modal Grid Dialog (Unified CloudstreamCustomDialog)
     if (isViewAllDialogOpen) {
         CloudstreamCustomDialog(
             show = true,
@@ -223,7 +223,7 @@ fun StreamingPlatformRow(
                     ) {
                         Icon(
                             imageVector = Icons.Default.Close,
-                            contentDescription = "Close",
+                            contentDescription = "Kapat",
                             tint = theme.TextMuted,
                         )
                     }

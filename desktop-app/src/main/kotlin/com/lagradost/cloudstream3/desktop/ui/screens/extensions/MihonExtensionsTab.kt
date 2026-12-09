@@ -580,7 +580,7 @@ private fun MihonBrowseSubTab(
                         contentPadding = PaddingValues(horizontal = 12.dp),
                     ) {
                         Text(
-                            state.selectedLangFilter?.uppercase()?.let { "Lang: $it" } ?: "Lang: All",
+                            state.selectedLangFilter?.uppercase()?.let { "Lang: $it" } ?: "Dil: hepsi",
                             fontSize = 12.sp,
                             fontWeight = FontWeight.Medium,
                         )
@@ -619,7 +619,7 @@ private fun MihonBrowseSubTab(
                         modifier = Modifier.height(44.dp),
                         contentPadding = PaddingValues(horizontal = 12.dp),
                     ) {
-                        val repoLabel = state.selectedRepoFilter?.let { repoNameByUrl[it] ?: "Repo" } ?: "Repo: All"
+                        val repoLabel = state.selectedRepoFilter?.let { repoNameByUrl[it] ?: "Repo" } ?: "Depo: hepsi"
                         Text(repoLabel, fontSize = 12.sp, fontWeight = FontWeight.Medium, maxLines = 1, overflow = TextOverflow.Ellipsis)
                         Spacer(Modifier.width(4.dp))
                         Icon(Icons.Default.ArrowDropDown, contentDescription = null, modifier = Modifier.size(16.dp))
@@ -677,7 +677,7 @@ private fun MihonBrowseSubTab(
                 } else {
                     "No extensions matched your current search query or filters."
                 },
-                actionLabel = if (noRepos) "Add Repository" else "Clear Search",
+                actionLabel = if (noRepos) "Add Repository" else "Aramayı temizle",
                 actionIcon = if (noRepos) Icons.AutoMirrored.Filled.ArrowForward else null,
                 onAction = if (noRepos) {
                     onNavigateToRepos
@@ -711,7 +711,7 @@ private fun MihonBrowseSubTab(
                             tvTypes = sourceChips,
                             iconUrl = ext.iconUrl ?: installed?.iconUrl,
                             isInstalled = installed != null,
-                            installStatus = if (installed != null) "Installed" else "Not Installed",
+                            installStatus = if (installed != null) "Installed" else "Kurulu değil",
                             isInstalling = ext.pkgName in state.busyPkgNames,
                             onInstallClick = {
                                 viewModel.onEvent(MihonExtensionsUiEvent.OnInstallCatalogExtension(ext))
@@ -804,7 +804,7 @@ private fun MihonRepositoriesSubTab(
                     } else {
                         "No extensions matched \"$repoSearchQuery\" in $displayRepoName."
                     },
-                    actionLabel = if (repoSearchQuery.isNotBlank()) "Clear Search" else null,
+                    actionLabel = if (repoSearchQuery.isNotBlank()) "Aramayı temizle" else null,
                     onAction = if (repoSearchQuery.isNotBlank()) {
                         { repoSearchQuery = "" }
                     } else {
@@ -830,7 +830,7 @@ private fun MihonRepositoriesSubTab(
                             },
                             iconUrl = ext.iconUrl ?: installed?.iconUrl,
                             isInstalled = installed != null,
-                            installStatus = if (installed != null) "Installed" else "Not Installed",
+                            installStatus = if (installed != null) "Installed" else "Kurulu değil",
                             isInstalling = ext.pkgName in state.busyPkgNames,
                             onInstallClick = {
                                 viewModel.onEvent(MihonExtensionsUiEvent.OnInstallCatalogExtension(ext))
@@ -876,7 +876,7 @@ private fun MihonRepositoriesSubTab(
                 url = state.repoUrlInput,
                 onUrlChange = { viewModel.onEvent(MihonExtensionsUiEvent.OnRepoUrlInputChanged(it)) },
                 placeholder = "Paste Mihon repository index URL (index.min.json or index.pb)...",
-                buttonLabel = "Add Repo",
+                buttonLabel = "Depo ekle",
                 buttonIcon = Icons.Default.Add,
                 isSubmitting = state.isAddingRepo,
                 onSubmit = {

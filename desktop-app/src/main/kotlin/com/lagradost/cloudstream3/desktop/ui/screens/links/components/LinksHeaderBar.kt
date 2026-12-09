@@ -60,11 +60,11 @@ fun LinksHeaderBar(
                     }?.name
                 }
                 val epSubtitle = if (history.season != null && history.episode != null) {
-                    if (!epTitle.isNullOrBlank()) "Season ${history.season} • Episode ${history.episode}: $epTitle"
-                    else "Season ${history.season} • Episode ${history.episode}"
+                    if (!epTitle.isNullOrBlank()) "${history.season}. sezon • ${history.episode}. bölüm: $epTitle"
+                    else "${history.season}. sezon • ${history.episode}. bölüm"
                 } else if (history.episode != null) {
-                    if (!epTitle.isNullOrBlank()) "Episode ${history.episode}: $epTitle"
-                    else "Episode ${history.episode}"
+                    if (!epTitle.isNullOrBlank()) "Bölüm ${history.episode}: $epTitle"
+                    else "Bölüm ${history.episode}"
                 } else {
                     "Movie"
                 }
@@ -107,7 +107,7 @@ fun LinksHeaderBar(
             ) {
                 Icon(
                     Icons.Default.Refresh,
-                    contentDescription = "Refresh Streams",
+                    contentDescription = "Yayınları yenile",
                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.size(18.dp),
                 )
@@ -121,7 +121,7 @@ fun LinksHeaderBar(
             ) {
                 Icon(
                     Icons.Default.Close,
-                    contentDescription = "Close",
+                    contentDescription = "Kapat",
                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.size(18.dp),
                 )

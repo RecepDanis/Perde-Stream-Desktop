@@ -64,7 +64,7 @@ fun DownloadSettingsDialog(
                 }
 
                 com.lagradost.cloudstream3.desktop.ui.components.DesktopIconButton(onClick = onDismiss) {
-                    Icon(Icons.Default.Close, contentDescription = "Close")
+                    Icon(Icons.Default.Close, contentDescription = "Kapat")
                 }
             }
 

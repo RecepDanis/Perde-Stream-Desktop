@@ -364,12 +364,12 @@ fun main(args: Array<String> = emptyArray()) {
                     val startupJob = launch(Dispatchers.IO) {
                         try {
                             kotlinx.coroutines.withTimeout(60_000L) {
-                                AppReadyState.updateProgress(0.15f, "Initializing runtime...")
+                                AppReadyState.updateProgress(0.15f, "Başlatılıyor...")
                                 val proxyJob = async { runCatching { initProxy() } }
 
                                 // Strict dependency: Security (DataStore, Conscrypt) must init first
                                 runCatching { initSecurity() }.onFailure { AppLogger.e("Security init failure", it) }
-                                AppReadyState.updateProgress(0.35f, "Loading storage & security...")
+                                AppReadyState.updateProgress(0.35f, "Depolama ve güvenlik yükleniyor...")
 
                                 // Pre-warm sandboxed AppContainer worker concurrently with network & providers
                                 val sandboxWarmupJob = async {
@@ -387,7 +387,7 @@ fun main(args: Array<String> = emptyArray()) {
                                 // Active extension checks & initialization require initialized network/DNS first
                                 val networkJob = async {
                                     runCatching { initNetwork() }.onFailure { AppLogger.e("Network init failure", it) }
-                                    AppReadyState.updateProgress(0.60f, "Connecting network...")
+                                    AppReadyState.updateProgress(0.60f, "Ağa bağlanılıyor...")
                                 }
                                 val pluginsJob = async {
                                     providersJob.await()
@@ -395,7 +395,7 @@ fun main(args: Array<String> = emptyArray()) {
                                     apiJob.await()
                                     networkJob.await()
                                     sandboxWarmupJob.await()
-                                    AppReadyState.updateProgress(0.75f, "Checking active extension updates...")
+                                    AppReadyState.updateProgress(0.75f, "Eklenti güncellemeleri denetleniyor...")
                                     runCatching { initPlugins() }.onFailure { AppLogger.e("Plugin init failure", it) }
                                 }
 
@@ -403,7 +403,7 @@ fun main(args: Array<String> = emptyArray()) {
                                 networkJob.await()
                                 pluginsJob.await()
                                 proxyJob.await()
-                                AppReadyState.updateProgress(0.95f, "Finalizing UI...")
+                                AppReadyState.updateProgress(0.95f, "Arayüz hazırlanıyor...")
                             }
                         } catch (e: kotlinx.coroutines.TimeoutCancellationException) {
                             AppLogger.w("Application startup timed out after 60s grace period; unveiling UI directly without engaging Safe Mode.")
@@ -456,10 +456,10 @@ fun main(args: Array<String> = emptyArray()) {
                                 }
                             }
 
-                            kotlinx.coroutines.delay(40_000L)
+                            kotlinx.coroutines.delay(8_000L)
 
                             if (initiallyOnline && !com.lagradost.cloudstream3.desktop.init.SafeModeState.isSafeMode.value) {
-                                launchAutoUpdater()
+                                launchAutoUpdater(force = true)
                                 com.lagradost.cloudstream3.desktop.updates.UnifiedUpdateManager.checkAllUpdates()
                                 com.lagradost.cloudstream3.desktop.AppUpdater.checkForUpdates()
                             }

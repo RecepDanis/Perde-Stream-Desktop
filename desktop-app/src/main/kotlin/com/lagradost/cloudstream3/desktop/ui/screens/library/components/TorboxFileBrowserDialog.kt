@@ -87,7 +87,7 @@ internal fun TorboxFileBrowserDialog(
                 }
 
                 com.lagradost.cloudstream3.desktop.ui.components.DesktopIconButton(onClick = onDismissRequest) {
-                    Icon(Icons.Default.Close, contentDescription = "Close")
+                    Icon(Icons.Default.Close, contentDescription = "Kapat")
                 }
             }
 
@@ -297,8 +297,8 @@ internal fun TorboxFileBrowserDialog(
                                     Spacer(Modifier.width(6.dp))
                                     val btnLabel = when {
                                         isEpCompleted -> "Replay"
-                                        fileRatio > 0f -> "Resume"
-                                        else -> "Play"
+                                        fileRatio > 0f -> "Devam et"
+                                        else -> "Oynat"
                                     }
                                     Text(btnLabel, style = MaterialTheme.typography.labelMedium)
                                 }

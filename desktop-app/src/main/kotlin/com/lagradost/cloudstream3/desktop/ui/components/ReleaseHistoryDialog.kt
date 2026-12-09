@@ -118,14 +118,14 @@ fun ReleaseHistoryDialog(
                     ) {
                         Icon(
                             imageVector = Icons.Default.Refresh,
-                            contentDescription = "Refresh releases",
+                            contentDescription = "Sürümleri yenile",
                         )
                     }
 
                     DesktopIconButton(onClick = onDismissRequest) {
                         Icon(
                             imageVector = Icons.Default.Close,
-                            contentDescription = "Close",
+                            contentDescription = "Kapat",
                         )
                     }
                 }
@@ -294,7 +294,7 @@ fun ReleaseHistoryDialog(
                                         ) {
                                             Icon(
                                                 imageVector = Icons.AutoMirrored.Filled.OpenInNew,
-                                                contentDescription = "View on GitHub",
+                                                contentDescription = "GitHub'da aç",
                                                 modifier = Modifier.size(18.dp),
                                                 tint = MaterialTheme.colorScheme.onSurfaceVariant,
                                             )

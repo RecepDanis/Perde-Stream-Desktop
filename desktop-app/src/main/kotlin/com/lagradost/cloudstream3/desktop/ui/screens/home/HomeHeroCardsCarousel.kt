@@ -438,7 +438,7 @@ fun HomeHeroCardsCarousel(
                 ) {
                     HeroCarouselChevronButton(
                         icon = Icons.Default.ChevronLeft,
-                        contentDescription = "Previous Slide",
+                        contentDescription = "Önceki",
                         isHovered = isLeftHovered,
                         interactionSource = leftInteractionSource,
                         chevronAlpha = chevronAlpha,
@@ -452,7 +452,7 @@ fun HomeHeroCardsCarousel(
 
                     HeroCarouselChevronButton(
                         icon = Icons.Default.ChevronRight,
-                        contentDescription = "Next Slide",
+                        contentDescription = "Sonraki",
                         isHovered = isRightHovered,
                         interactionSource = rightInteractionSource,
                         chevronAlpha = chevronAlpha,

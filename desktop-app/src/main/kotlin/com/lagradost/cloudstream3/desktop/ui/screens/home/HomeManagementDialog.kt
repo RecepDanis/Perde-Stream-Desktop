@@ -101,9 +101,9 @@ fun HomeManagementDialog(
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
                         text = if (catalogProvider != null) {
-                            "Customize ${catalogProvider?.name}"
+                            "${catalogProvider?.name} ayarları"
                         } else if (isAdvancedMode) {
-                            "Manage Home Screen Feed"
+                            "Ana sayfa içeriği"
                         } else {
                             "Select Provider"
                         },
@@ -114,11 +114,11 @@ fun HomeManagementDialog(
                     Spacer(modifier = Modifier.height(8.dp))
                     Text(
                         text = if (catalogProvider != null) {
-                            "Enable, disable, and drag to reorder catalogs."
+                            "Katalogları aç, kapat, sürükleyip sırala."
                         } else if (isAdvancedMode) {
-                            "Mix, reorder, and customize multiple providers."
+                            "Birden çok kaynağı karıştır ve sırala."
                         } else {
-                            "Choose a provider to display on your Home Screen."
+                            "Ana sayfada gösterilecek kaynağı seç."
                         },
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -167,7 +167,7 @@ fun HomeManagementDialog(
                     TvType.Movie to "Movies",
                     TvType.TvSeries to "Series",
                     TvType.Anime to "Anime",
-                    TvType.Documentary to "Docs",
+                    TvType.Documentary to "Belgeseller",
                     TvType.Live to "Live",
                 )
                 CategoryFilterChips(
@@ -263,7 +263,7 @@ fun HomeManagementDialog(
             showTorrentDisclaimer = false
             pendingTorrentProviderKey = null
             pendingTorrentProviderName = null
-            AppToastManager.showWarning("P2P is disabled. Enable it to use torrent providers.")
+            AppToastManager.showWarning("P2P kapalı. Torrent kaynakları için aç.")
         },
         onConfirm = {
             showTorrentDisclaimer = false
@@ -271,7 +271,7 @@ fun HomeManagementDialog(
             coroutineScope.launch(Dispatchers.IO) {
                 DesktopDataStore.setKey(DesktopDataStore.PREF_P2P_ENABLED, true)
             }
-            AppToastManager.showSuccess("P2P Torrent Streaming enabled")
+            AppToastManager.showSuccess("P2P torrent yayını açıldı")
             if (key != null) {
                 if (isAdvancedMode) {
                     onToggleProviderActive(key, true)
@@ -296,7 +296,7 @@ fun HomeManagementDialog(
         text = {
             Text(
                 "The provider '${pendingTorrentProviderName ?: "Selected"}' contains both direct streaming and torrent scrapers.\n\n" +
-                    "TorrServer is currently disabled. Would you like to enable P2P to use all sources, or continue with direct streams only (torrents will be auto-skipped in real time)?",
+                    "TorrServer kapalı. Tüm kaynaklar için P2P açılsın mı, yoksa yalnızca doğrudan yayınlarla mı devam edilsin (torrentler atlanır)?",
             )
         },
         confirmButton = {
@@ -307,7 +307,7 @@ fun HomeManagementDialog(
                     coroutineScope.launch(Dispatchers.IO) {
                         DesktopDataStore.setKey(DesktopDataStore.PREF_P2P_ENABLED, true)
                     }
-                    AppToastManager.showSuccess("P2P Torrent Streaming enabled")
+                    AppToastManager.showSuccess("P2P torrent yayını açıldı")
                     if (key != null) {
                         if (isAdvancedMode) {
                             onToggleProviderActive(key, true)

@@ -709,7 +709,7 @@ class DetailsTrackerCoordinator(
                     isSaving = false,
                     isFavourite = if (ok) nextFav else isFavourite,
                     feedbackMessage = if (ok) {
-                        if (nextFav) "Added to ${trackerProvider.descriptor.displayName} favorites" else "Removed from favorites"
+                        if (nextFav) "Added to ${trackerProvider.descriptor.displayName} favorites" else "Favorilerden çıkarıldı"
                     } else {
                         "Could not update favorite status."
                     },

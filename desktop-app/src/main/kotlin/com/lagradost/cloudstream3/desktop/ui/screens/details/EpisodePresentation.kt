@@ -96,7 +96,7 @@ fun formatEpisodeTrackerSyncedLabel(
     compact: Boolean = false,
 ): String = when {
     compact && badge.watchStatus == UnifiedWatchStatus.COMPLETED -> "Completed"
-    compact -> "Watched"
+    compact -> "İzlendi"
     badge.watchStatus == UnifiedWatchStatus.COMPLETED -> "Completed in ${badge.displayName}"
     else -> "Watched in ${badge.displayName}"
 }
@@ -220,7 +220,7 @@ fun EpisodeRatingSelectorBar(
                     modifier = Modifier.size(16.dp),
                 )
                 Text(
-                    text = if (selectedScoreTen > 0) "Your Rating • $selectedScoreTen/10" else "Rate This Episode",
+                    text = if (selectedScoreTen > 0) "Your Rating • $selectedScoreTen/10" else "Bölümü puanla",
                     style = MaterialTheme.typography.labelMedium,
                     fontWeight = FontWeight.Bold,
                     color = theme.TextPrimary,
@@ -479,7 +479,7 @@ fun EpisodeTrackerWatchedFooter(
                             shadowElevation = 6.dp,
                         ) {
                             Text(
-                                text = if (ratingTen != null) "Your episode rating: $ratingTen/10 (saved locally)" else "Rate this episode (saved locally)",
+                                text = if (ratingTen != null) "Your episode rating: $ratingTen/10 (saved locally)" else "Bölümü puanla",
                                 modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
                                 style = MaterialTheme.typography.labelSmall,
                                 color = Color.White,
@@ -512,7 +512,7 @@ fun EpisodeTrackerWatchedFooter(
                             modifier = Modifier.size(14.dp),
                         )
                         Text(
-                            text = if (ratingTen != null) "$ratingTen/10" else "Not rated",
+                            text = if (ratingTen != null) "$ratingTen/10" else "Puanlanmadı",
                             style = MaterialTheme.typography.labelMedium.copy(
                                 fontSize = 12.sp,
                                 fontWeight = if (isRated) FontWeight.Bold else FontWeight.SemiBold,
@@ -632,7 +632,7 @@ fun EpisodeTrackerSyncPillsRow(
                         }
                         val label = when {
                             badge.isSyncing && compactLabels -> "..."
-                            badge.isSyncing -> "Syncing..."
+                            badge.isSyncing -> "Eşitleniyor..."
                             compactLabels -> "+E${badge.effectiveEpisode}"
                             else -> "Track E${badge.effectiveEpisode}"
                         }

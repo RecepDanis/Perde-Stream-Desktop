@@ -56,7 +56,7 @@ fun DetailsLibraryStatusDialog(
         onDismissRequest = onDismissRequest,
         title = {
             Text(
-                text = if (currentBookmark != null) "Library Status" else "Add to Library",
+                text = if (currentBookmark != null) "Kütüphane durumu" else "Kütüphaneye ekle",
                 fontWeight = FontWeight.Bold,
                 fontSize = 18.sp,
             )
@@ -204,7 +204,7 @@ fun DetailsHeroLibraryButton(
     } else {
         Icons.Outlined.BookmarkAdd
     }
-    val tooltipText = if (isInLibrary) "Change Library Status" else "Add to Library"
+    val tooltipText = if (isInLibrary) "Change Library Status" else "Kütüphaneye ekle"
     HeroActionTooltip(tooltipText = tooltipText) {
         com.lagradost.cloudstream3.desktop.ui.components.HeroSecondaryButton(
             onClick = onEditStatus,
@@ -252,7 +252,7 @@ fun DetailsHeroLibraryButton(
                 ) {
                     Icon(
                         imageVector = libraryIcon,
-                        contentDescription = "Add to Library",
+                        contentDescription = "Kütüphaneye ekle",
                         tint = Color.White,
                         modifier = Modifier.size(if (isButtonsNarrow) 22.dp else 26.dp),
                     )
@@ -278,7 +278,7 @@ fun DetailsHeroWebButton(
         }
     } ?: return
 
-    HeroActionTooltip(tooltipText = "Open source page in browser") {
+    HeroActionTooltip(tooltipText = "Kaynak sayfasını tarayıcıda aç") {
         com.lagradost.cloudstream3.desktop.ui.components.HeroSecondaryButton(
             onClick = { ExternalLinkHandler.launchSystemBrowser(fullWebUrl) },
             modifier = modifier.size(if (isButtonsNarrow) 44.dp else 52.dp),
@@ -286,7 +286,7 @@ fun DetailsHeroWebButton(
             Box(contentAlignment = Alignment.Center, modifier = Modifier.fillMaxSize()) {
                 Icon(
                     imageVector = Icons.Default.Public,
-                    contentDescription = "Open in Browser (${provider.name})",
+                    contentDescription = "Tarayıcıda aç (${provider.name})",
                     tint = Color.White,
                     modifier = Modifier.size(if (isButtonsNarrow) 18.dp else 20.dp),
                 )
@@ -389,7 +389,7 @@ fun DetailsTrackersHeroCluster(
                         if (statusLabel != null) "$tag · $statusLabel" else firstBound.descriptor.displayName
                     }
                     total != null && total > 0 -> "$tag $prog/$total"
-                    prog > 0 -> "$tag Ep $prog"
+                    prog > 0 -> "$tag Bölüm $prog"
                     else -> firstBound.descriptor.displayName
                 }
             }
@@ -432,12 +432,12 @@ fun DetailsTrackersHeroCluster(
             val prog = remote?.progress ?: entry.editProgress
             val statusLabel = remote?.status?.takeIf { it != com.lagradost.cloudstream3.desktop.tracking.UnifiedWatchStatus.NONE }?.label
             val progText = if (isMovie) {
-                statusLabel ?: if (prog >= 1) "Watched" else "Unwatched"
+                statusLabel ?: if (prog >= 1) "İzlendi" else "İzlenmedi"
             } else if (total != null && total > 0) {
                 val base = "$prog/$total"
                 if (statusLabel != null) "$statusLabel · $base" else base
             } else {
-                val base = "Ep $prog"
+                val base = "Bölüm $prog"
                 if (statusLabel != null) "$statusLabel · $base" else base
             }
             val score100 = remote?.score100 ?: entry.editScore
@@ -524,7 +524,7 @@ fun DetailsTrackersHeroCluster(
                                 modifier = Modifier.size(12.dp),
                             )
                             Text(
-                                text = if (singleBoundRatingTen != null) "$singleBoundRatingTen/10" else "Not rated",
+                                text = if (singleBoundRatingTen != null) "$singleBoundRatingTen/10" else "Puanlanmadı",
                                 color = chipTint,
                                 fontSize = 11.sp,
                                 fontWeight = FontWeight.Bold,

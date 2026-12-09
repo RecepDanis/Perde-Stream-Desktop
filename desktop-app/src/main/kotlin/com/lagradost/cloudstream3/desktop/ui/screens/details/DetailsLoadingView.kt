@@ -231,7 +231,7 @@ fun DetailsLoadingView(
                                         fontSize = 11.sp,
                                     )
                                     Text(
-                                        text = providerName ?: "Loading...",
+                                        text = providerName ?: "Yükleniyor...",
                                         style = MaterialTheme.typography.bodyMedium,
                                         color = Color.White.copy(alpha = 0.95f),
                                         fontWeight = FontWeight.SemiBold,

@@ -40,7 +40,7 @@ class HistoryViewModel(
             is HistoryUiEvent.ClearAll -> {
                 viewModelScope.launch(Dispatchers.IO) {
                     removeWatchHistory.clearAll()
-                    sendEffect(HistoryUiEffect.ShowToast("Watch history cleared"))
+                    sendEffect(HistoryUiEffect.ShowToast("İzleme geçmişi silindi"))
                 }
             }
             is HistoryUiEvent.RemoveItem -> {
@@ -128,7 +128,7 @@ class HistoryViewModel(
                         matchedResults = emptyList(),
                     )
                 }
-                sendEffect(HistoryUiEffect.ShowToast("Transferred to ${match.providerName}"))
+                sendEffect(HistoryUiEffect.ShowToast("${match.providerName} kaynağına taşındı"))
             } catch (e: Exception) {
                 com.lagradost.common.logging.AppLogger.e("HistoryViewModel: Failed to migrate watch history: ${e.message}")
             }
@@ -156,7 +156,7 @@ class HistoryViewModel(
                         matchedResults = emptyList(),
                     )
                 }
-                sendEffect(HistoryUiEffect.ShowToast("Transferred to Addons"))
+                sendEffect(HistoryUiEffect.ShowToast("Eklentilere taşındı"))
             } catch (e: Exception) {
                 com.lagradost.common.logging.AppLogger.e("HistoryViewModel: Failed to transfer watch history to Addons: ${e.message}")
             }

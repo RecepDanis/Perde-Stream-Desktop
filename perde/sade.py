@@ -1,7 +1,8 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """Perde Stream Desktop: sade menü ve Perde özelliklerinin asıl koda bağlanması.
 
-- Menü (dock): Ana Sayfa, Ara, Kütüphane, Eklentiler, Ayarlar (Keşfet, Manga, İndirilenler, Geçmiş gizli).
+- Menü (dock): Ana Sayfa, Ara, Keşfet (Kütüphane'nin yerinde: başka rastgele kaynaklar), Eklentiler, Ayarlar.
+- Üst çubukta Discord yok; açılış ekranı Perde Stream Desktop; açılışta eklentiler güncellenir.
 - Ayarlar: Görünüm, Oynatıcı, Eklentiler, Eklentileri test et, Ağ; altta Güncellemeler ve Hakkında.
 - Eklentiler: Manga (Mihon) sekmesi gizli; depo sayfasında "Dene ve kur".
 - Ana sayfa: Karışık (perde/kotlin/Perde.kt).
@@ -94,6 +95,44 @@ EDITS = [
      '                }\n'
      '            }\n\n'
      '            if (testState.total > 0) {\n                Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {' % (P, P)),
+
+    # Menü: Kütüphane yerine Keşfet (başka rastgele kaynaklar), Eklentiler Türkçe.
+    (K + 'ui/components/Dock.kt',
+     '                    icon = PremiumIcons.Library,\n                    label = com.lagradost.cloudstream3.desktop.utils.DesktopStrings.LIBRARY,\n                    selected = currentTitle == "Library",',
+     '                    icon = PremiumIcons.Explore,\n                    label = "Keşfet",\n                    selected = false,'),
+    (K + 'ui/components/Dock.kt',
+     '                    onClick = { onNavigate(com.lagradost.cloudstream3.desktop.ui.navigation.Config.Library) },',
+     '                    onClick = { %s.kesfet(); if (currentTitle != "Home") onNavigate(com.lagradost.cloudstream3.desktop.ui.navigation.Config.Home) },' % P),
+    (K + 'ui/components/Dock.kt',
+     '                    label = "Extensions",', '                    label = "Eklentiler",'),
+    # Üst çubuk: Discord yok; çoklu kaynak yazısı.
+    (K + 'ui/components/TopBar.kt', '                    TopBarDiscordButton()\n', ''),
+    (K + 'ui/components/WindowControlsPill.kt',
+     'activeProviders.size > 1 -> "Multi-Provider"',
+     'activeProviders.size > 1 -> if (%s.karisikAcik) "Karışık" else "Çoklu kaynak"' % P),
+    # Açılış ekranı.
+    (K + 'ui/components/AppStartupSplashScreen.kt', '"C L O U D S T R E A M"', '"P E R D E   S T R E A M"'),
+    (K + 'ui/components/AppStartupSplashScreen.kt', '"U N O F F I C I A L   D E S K T O P"', '"D E S K T O P"'),
+    # Açılışta eklentiler güncellensin (40 sn ve 4 saat bekleme yerine).
+    (K + 'Main.kt', 'kotlinx.coroutines.delay(40_000L)', 'kotlinx.coroutines.delay(8_000L)'),
+    (K + 'Main.kt',
+     'if (initiallyOnline && !com.lagradost.cloudstream3.desktop.init.SafeModeState.isSafeMode.value) {\n                                launchAutoUpdater()',
+     'if (initiallyOnline && !com.lagradost.cloudstream3.desktop.init.SafeModeState.isSafeMode.value) {\n                                launchAutoUpdater(force = true)'),
+    # Test ekranı: her zaman görünen "Test et ve çalışmayanları kaldır".
+    (K + 'ui/screens/settings/SettingsTesting.kt',
+     '            // Cancel button — only visible while batch running\n',
+     '            run {\n'
+     '                val perdeDurum by %s.durum.collectAsState()\n'
+     '                DesktopButton(\n'
+     '                    onClick = { %s.testEtVeTemizle() },\n'
+     '                    enabled = perdeDurum == null && !testState.isRunning,\n'
+     '                    colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error),\n'
+     '                ) { Text(perdeDurum ?: "Test et, çalışmayanları sil") }\n'
+     '            }\n\n'
+     '            // Cancel button — only visible while batch running\n' % (P, P)),
+    (K + 'ui/screens/extensions/ExtensionsScreen.kt',
+     'DesktopTabHeader(title = "Extensions", actions = actionBarContent)',
+     'DesktopTabHeader(title = "Eklentiler", actions = actionBarContent)'),
 ]
 
 

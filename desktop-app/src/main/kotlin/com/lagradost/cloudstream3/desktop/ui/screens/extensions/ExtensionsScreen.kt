@@ -93,7 +93,7 @@ fun ComposeExtensionScreen(
     val tabs = remember {
         listOf(
             ExtensionEcosystemTabItem("CloudStream", PremiumIcons.Extensions),
-            ExtensionEcosystemTabItem("Stremio Addons", Icons.Default.Public, isExternal = true),
+            ExtensionEcosystemTabItem("Stremio eklentileri", Icons.Default.Public, isExternal = true),
         )
     }
     val uiState by viewModel.uiState.collectAsState()
@@ -244,7 +244,7 @@ fun ComposeExtensionScreen(
             verticalSpacing = if (isCompactHeight) 8.dp else 12.dp,
             header = if (!isInsideSettings) {
                 {
-                    DesktopTabHeader(title = "Extensions", actions = actionBarContent)
+                    DesktopTabHeader(title = "Eklentiler", actions = actionBarContent)
                 }
             } else {
                 null
@@ -366,7 +366,7 @@ fun ComposeExtensionScreen(
                             },
                             modifier = Modifier.size(20.dp),
                         ) {
-                            Icon(Icons.Default.Close, contentDescription = "Dismiss", modifier = Modifier.size(14.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f))
+                            Icon(Icons.Default.Close, contentDescription = "Kapat", modifier = Modifier.size(14.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f))
                         }
                     }
                 }
@@ -446,8 +446,8 @@ fun ComposeExtensionScreen(
         uiState.pluginRequiringBypass?.let { (bypassRepo, bypassPlugin, reason) ->
             val isDialogInstalling = uiState.isDialogInstalling
             val cleanReason = reason
-                .removePrefix("Plugin Security Notice: ")
-                .removePrefix("Plugin Security: ")
+                .removePrefix("Eklenti güvenlik uyarısı: ")
+                .removePrefix("Eklenti güvenliği: ")
                 .trim()
 
             com.lagradost.cloudstream3.desktop.ui.components.CloudstreamAlertDialog(
@@ -559,8 +559,8 @@ fun ComposeExtensionScreen(
                             ) { idx ->
                                 val (bRepo, bPlugin, bReason) = batch[idx]
                                 val cleanReason = bReason
-                                    .removePrefix("Plugin Security Notice: ")
-                                    .removePrefix("Plugin Security: ")
+                                    .removePrefix("Eklenti güvenlik uyarısı: ")
+                                    .removePrefix("Eklenti güvenliği: ")
                                     .trim()
                                 Surface(
                                     shape = RoundedCornerShape(12.dp),

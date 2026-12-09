@@ -172,7 +172,7 @@ fun SettingsWallpaperAmbienceScreen() {
                                     .size(coil3.size.Size(1280, 720))
                                     .crossfade(true)
                                     .build(),
-                                contentDescription = "Active Wallpaper",
+                                contentDescription = "Etkin duvar kâğıdı",
                                 contentScale = androidx.compose.ui.layout.ContentScale.Crop,
                                 modifier = Modifier.fillMaxSize(),
                             )

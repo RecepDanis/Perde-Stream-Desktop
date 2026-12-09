@@ -149,7 +149,7 @@ fun ProviderSelectionDialog(
                 trailingIcon = {
                     if (providerModalSearch.isNotEmpty()) {
                         com.lagradost.cloudstream3.desktop.ui.components.DesktopIconButton(onClick = { providerModalSearch = "" }) {
-                            Icon(Icons.Default.Close, contentDescription = "Clear", modifier = Modifier.size(16.dp))
+                            Icon(Icons.Default.Close, contentDescription = "Temizle", modifier = Modifier.size(16.dp))
                         }
                     }
                 },
@@ -163,7 +163,7 @@ fun ProviderSelectionDialog(
                 TvType.Movie to "Movies",
                 TvType.TvSeries to "Series",
                 TvType.Anime to "Anime",
-                TvType.Documentary to "Documentaries",
+                TvType.Documentary to "Belgeseller",
                 TvType.Live to "Live",
             )
 

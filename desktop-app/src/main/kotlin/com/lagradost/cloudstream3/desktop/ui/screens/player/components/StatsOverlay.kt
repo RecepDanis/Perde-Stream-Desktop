@@ -43,14 +43,14 @@ fun StatsOverlay(
             Text("Teknik bilgiler", color = Color.White, style = MaterialTheme.typography.titleMedium)
             Spacer(modifier = Modifier.height(8.dp))
 
-            StatRow("Resolution", resolution)
+            StatRow("Çözünürlük", resolution)
             StatRow("FPS", String.format(java.util.Locale.US, "%.2f", fps))
-            StatRow("Dropped Frames", droppedFrames.toString())
-            StatRow("Video Codec", videoCodec)
-            StatRow("Audio Codec", audioCodec)
-            StatRow("HW Decoder", hwdecCurrent)
-            StatRow("Video Bitrate", "${videoBitrate / 1024} kbps")
-            StatRow("Audio Bitrate", "${audioBitrate / 1024} kbps")
+            StatRow("Atlanan kareler", droppedFrames.toString())
+            StatRow("Video kodeği", videoCodec)
+            StatRow("Ses kodeği", audioCodec)
+            StatRow("Donanım çözücü", hwdecCurrent)
+            StatRow("Video bit hızı", "${videoBitrate / 1024} kbps")
+            StatRow("Ses bit hızı", "${audioBitrate / 1024} kbps")
         }
     }
 }

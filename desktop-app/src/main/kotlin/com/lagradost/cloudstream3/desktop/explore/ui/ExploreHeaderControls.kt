@@ -335,7 +335,7 @@ private fun ExploreHeaderBackButton(onClick: () -> Unit) {
         ) {
             Icon(
                 Icons.AutoMirrored.Filled.ArrowBack,
-                contentDescription = "Back",
+                contentDescription = "Geri",
                 tint = MaterialTheme.colorScheme.onSurface,
                 modifier = Modifier.size(15.dp),
             )

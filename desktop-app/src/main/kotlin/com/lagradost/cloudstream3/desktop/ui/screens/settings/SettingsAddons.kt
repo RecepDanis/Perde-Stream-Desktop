@@ -428,7 +428,7 @@ internal fun AddonItemCard(
                     ) {
                         Icon(
                             imageVector = Icons.Default.KeyboardArrowUp,
-                            contentDescription = "Move Up",
+                            contentDescription = "Yukarı taşı",
                             tint = if (!isFirst) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.2f),
                         )
                     }
@@ -583,7 +583,7 @@ internal fun AddonItemCard(
                     DesktopIconButton(onClick = onRefresh, modifier = Modifier.size(30.dp)) {
                         Icon(
                             imageVector = Icons.Default.Refresh,
-                            contentDescription = "Refresh Manifest",
+                            contentDescription = "Manifesti yenile",
                             tint = MaterialTheme.colorScheme.onSurfaceVariant,
                             modifier = Modifier.size(17.dp),
                         )
@@ -592,7 +592,7 @@ internal fun AddonItemCard(
                     DesktopIconButton(onClick = onDelete, modifier = Modifier.size(30.dp)) {
                         Icon(
                             imageVector = Icons.Default.Delete,
-                            contentDescription = "Delete Addon",
+                            contentDescription = "Eklentiyi sil",
                             tint = MaterialTheme.colorScheme.error.copy(alpha = 0.8f),
                             modifier = Modifier.size(17.dp),
                         )

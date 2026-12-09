@@ -79,7 +79,7 @@ fun DetailsReviewsSection(
                         ) {
                             Icon(
                                 Icons.AutoMirrored.Filled.KeyboardArrowLeft,
-                                contentDescription = "Scroll Left",
+                                contentDescription = "Sola kaydır",
                                 modifier = Modifier.size(18.dp),
                                 tint = MaterialTheme.colorScheme.onSurface,
                             )
@@ -90,7 +90,7 @@ fun DetailsReviewsSection(
                         ) {
                             Icon(
                                 Icons.AutoMirrored.Filled.KeyboardArrowRight,
-                                contentDescription = "Scroll Right",
+                                contentDescription = "Sağa kaydır",
                                 modifier = Modifier.size(18.dp),
                                 tint = MaterialTheme.colorScheme.onSurface,
                             )

@@ -24,7 +24,7 @@ internal object DiscordRpcCoordinator {
         val epName = launchData.history.episodeName?.takeIf { it.isNotBlank() && !it.startsWith("Episode ", ignoreCase = true) }
         val episodeInfo = when {
             season != null && episode != null -> if (epName != null) "S$season • E$episode: $epName" else "S$season • E$episode"
-            episode != null -> if (epName != null) "Episode $episode: $epName" else "Episode $episode"
+            episode != null -> if (epName != null) "Bölüm $episode: $epName" else "Bölüm $episode"
             showName != null && launchData.title != null && launchData.title != showName -> launchData.title
             else -> null
         }

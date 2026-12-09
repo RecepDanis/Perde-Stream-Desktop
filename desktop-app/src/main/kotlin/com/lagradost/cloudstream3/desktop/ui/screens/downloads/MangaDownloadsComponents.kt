@@ -160,13 +160,13 @@ internal fun MangaActiveQueueCardList(
                         Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                             if (task.isActiveOrQueued) {
                                 DesktopIconButton(onClick = { onPause(task.id) }, modifier = Modifier.size(32.dp)) {
-                                    Icon(Icons.Default.Pause, contentDescription = "Pause", modifier = Modifier.size(16.dp))
+                                    Icon(Icons.Default.Pause, contentDescription = "Duraklat", modifier = Modifier.size(16.dp))
                                 }
                             } else if (task.status == MangaChapterDownloadStatus.PAUSED || task.status == MangaChapterDownloadStatus.FAILED) {
                                 DesktopIconButton(onClick = { onResume(task.id) }, modifier = Modifier.size(32.dp)) {
                                     Icon(
                                         imageVector = if (task.status == MangaChapterDownloadStatus.FAILED) Icons.Default.Refresh else Icons.Default.PlayArrow,
-                                        contentDescription = "Resume",
+                                        contentDescription = "Devam et",
                                         modifier = Modifier.size(16.dp),
                                     )
                                 }

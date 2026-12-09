@@ -113,8 +113,8 @@ fun SettingsAccounts(
                                         }
                                     }
                                     val details = buildList {
-                                        if (profile.isKids) add("Kids Profile")
-                                        if (profile.hasPin) add("PIN Protected")
+                                        if (profile.isKids) add("Çocuk profili")
+                                        if (profile.hasPin) add("PIN korumalı")
                                     }.joinToString(" • ")
                                     if (details.isNotEmpty()) {
                                         Text(details, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -141,7 +141,7 @@ fun SettingsAccounts(
                                     onClick = { onNavigate(Config.ProfileEdit(profileId = profile.id, switchOnCreate = false)) },
                                     modifier = Modifier.size(32.dp),
                                 ) {
-                                    Icon(androidx.compose.material.icons.Icons.Default.Edit, contentDescription = "Edit Profile", modifier = Modifier.size(16.dp))
+                                    Icon(androidx.compose.material.icons.Icons.Default.Edit, contentDescription = "Profili düzenle", modifier = Modifier.size(16.dp))
                                 }
                             }
                         }

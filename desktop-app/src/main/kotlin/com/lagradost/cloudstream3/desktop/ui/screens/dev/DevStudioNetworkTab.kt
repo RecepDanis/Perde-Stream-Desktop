@@ -106,7 +106,7 @@ internal fun NetworkInspectorTabContent(
                             modifier = Modifier.size(14.dp),
                         )
                         Spacer(Modifier.width(4.dp))
-                        Text(if (state.isNetworkPaused) "Resume" else "Pause", fontSize = 11.sp, color = Color.White)
+                        Text(if (state.isNetworkPaused) "Devam et" else "Duraklat", fontSize = 11.sp, color = Color.White)
                     }
 
                     // Export
@@ -385,7 +385,7 @@ private fun NetworkRequestInspector(
         ) {
             Text("Request Details", color = Color.White, fontWeight = FontWeight.Bold, fontSize = 14.sp)
             DesktopIconButton(onClick = onClose, modifier = Modifier.size(24.dp)) {
-                Icon(Icons.Default.Close, contentDescription = "Close", tint = Color.Gray, modifier = Modifier.size(16.dp))
+                Icon(Icons.Default.Close, contentDescription = "Kapat", tint = Color.Gray, modifier = Modifier.size(16.dp))
             }
         }
 
@@ -486,7 +486,7 @@ private fun NetworkRequestInspector(
                     ) {
                         Text("Payload:", color = Color.LightGray, fontSize = 11.sp, fontWeight = FontWeight.Bold)
                         DesktopIconButton(onClick = { onCopyPayload(body, "Request Body") }, modifier = Modifier.size(20.dp)) {
-                            Icon(Icons.Default.ContentCopy, contentDescription = "Copy", tint = Color.Gray, modifier = Modifier.size(13.dp))
+                            Icon(Icons.Default.ContentCopy, contentDescription = "Kopyala", tint = Color.Gray, modifier = Modifier.size(13.dp))
                         }
                     }
                     Spacer(Modifier.height(4.dp))
@@ -521,7 +521,7 @@ private fun NetworkRequestInspector(
                     ) {
                         Text("Response Data:", color = Color.LightGray, fontSize = 11.sp, fontWeight = FontWeight.Bold)
                         DesktopIconButton(onClick = { onCopyPayload(resp, "Response Body") }, modifier = Modifier.size(20.dp)) {
-                            Icon(Icons.Default.ContentCopy, contentDescription = "Copy", tint = Color.Gray, modifier = Modifier.size(13.dp))
+                            Icon(Icons.Default.ContentCopy, contentDescription = "Kopyala", tint = Color.Gray, modifier = Modifier.size(13.dp))
                         }
                     }
                     Spacer(Modifier.height(4.dp))

@@ -173,7 +173,7 @@ fun TorrentEngineSection(
                                 },
                                 enabled = !engineState.isCheckingUpdates,
                             ) {
-                                Text(if (engineState.isCheckingUpdates) "Checking..." else "Check for Updates")
+                                Text(if (engineState.isCheckingUpdates) "Denetleniyor..." else "Check for Updates")
                             }
 
                             DesktopTextButton(

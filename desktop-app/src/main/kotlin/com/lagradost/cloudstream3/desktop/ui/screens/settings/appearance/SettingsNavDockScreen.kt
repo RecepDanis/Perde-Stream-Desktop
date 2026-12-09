@@ -73,10 +73,10 @@ fun SettingsNavDockScreen() {
                 label = "Menü konumu",
                 subtitle = "Ana menüyü ekranın istediğin kenarına koy",
                 options = listOf(
-                    DockPosition.LEFT to "Left Sidebar (Default)",
-                    DockPosition.TOP to "Top Bar (Header)",
-                    DockPosition.BOTTOM to "Bottom Bar",
-                    DockPosition.RIGHT to "Right Sidebar",
+                    DockPosition.LEFT to "Sol kenar çubuğu (varsayılan)",
+                    DockPosition.TOP to "Üst çubuk",
+                    DockPosition.BOTTOM to "Alt çubuk",
+                    DockPosition.RIGHT to "Sağ kenar çubuğu",
                 ),
                 currentValue = dockPosition,
                 onSelectionChanged = { AppearanceConfig.setDockPosition(it) },
@@ -171,7 +171,7 @@ fun SettingsNavDockScreen() {
                     com.lagradost.cloudstream3.desktop.ui.theme.ClockDisplayMode.HIDDEN to "Hidden",
                     com.lagradost.cloudstream3.desktop.ui.theme.ClockDisplayMode.TIME_ONLY to "Time Only",
                     com.lagradost.cloudstream3.desktop.ui.theme.ClockDisplayMode.DATE_ONLY to "Date Only",
-                    com.lagradost.cloudstream3.desktop.ui.theme.ClockDisplayMode.BOTH to "Time & Date",
+                    com.lagradost.cloudstream3.desktop.ui.theme.ClockDisplayMode.BOTH to "Saat ve tarih",
                 ),
                 currentValue = clockMode,
                 onSelectionChanged = { AppearanceConfig.setClockMode(it) },
@@ -204,7 +204,7 @@ fun SettingsNavDockScreen() {
                     subtitle = "Tarihin biçimi",
                     options = listOf(
                         "EEE, d MMM" to "Short (Sun, 30 Aug)",
-                        "d MMMM yyyy" to "Full (30 August 2026)",
+                        "d MMMM yyyy" to "Uzun (30 Ağustos 2026)",
                         "yyyy-MM-dd" to "ISO (2026-08-30)",
                         "MM/dd/yyyy" to "US (08/30/2026)",
                         "dd/MM/yyyy" to "EU (30/08/2026)",
@@ -344,7 +344,7 @@ private fun DraggableDockOrderList(
                     ) {
                         Icon(
                             imageVector = Icons.Default.DragHandle,
-                            contentDescription = "Drag to reorder",
+                            contentDescription = "Sıralamak için sürükle",
                             tint = if (isDraggingThis) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
                             modifier = Modifier.size(18.dp),
                         )

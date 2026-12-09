@@ -180,7 +180,7 @@ private fun DevStudioLogToolbar(
                         Spacer(Modifier.width(6.dp))
                         Icon(
                             Icons.Default.Clear,
-                            contentDescription = "Clear",
+                            contentDescription = "Temizle",
                             tint = Color.Gray,
                             modifier = Modifier.size(14.dp).clickable { onEvent(DevStudioUiEvent.UpdateSearchQuery("")) },
                         )
@@ -217,7 +217,7 @@ private fun DevStudioLogToolbar(
                         modifier = Modifier.size(14.dp),
                     )
                     Spacer(Modifier.width(4.dp))
-                    Text(if (state.isPaused) "Resume" else "Pause", fontSize = 11.sp, color = Color.White)
+                    Text(if (state.isPaused) "Devam et" else "Duraklat", fontSize = 11.sp, color = Color.White)
                 }
 
                 // Export Logs
@@ -253,7 +253,7 @@ private fun DevStudioLogToolbar(
                 DesktopOutlinedButton(
                     onClick = {
                         if (!openLogsFolder()) {
-                            onEvent(DevStudioUiEvent.ShowHudToast("Could not open logs folder"))
+                            onEvent(DevStudioUiEvent.ShowHudToast("Kayıt klasörü açılamadı"))
                         }
                     },
                     contentPadding = PaddingValues(horizontal = 10.dp, vertical = 4.dp),
@@ -634,7 +634,7 @@ private fun DevStudioLogInspector(
         InspectorField("Thread", entry.threadName)
         val plugin = entry.pluginName
         if (plugin != null) {
-            InspectorField("Plugin", plugin)
+            InspectorField("Eklenti", plugin)
         }
 
         // Full Message Payload

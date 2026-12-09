@@ -310,7 +310,7 @@ fun ExtensionCard(
                                 shape = com.lagradost.cloudstream3.desktop.ui.theme.LocalDesktopButtonShapes.current.compact,
                             ) {
                                 Text(
-                                    text = if (isFailedStatus) "Retry" else "Enable",
+                                    text = if (isFailedStatus) "Tekrar dene" else "Enable",
                                     style = MaterialTheme.typography.labelMedium,
                                     fontWeight = FontWeight.Bold,
                                 )

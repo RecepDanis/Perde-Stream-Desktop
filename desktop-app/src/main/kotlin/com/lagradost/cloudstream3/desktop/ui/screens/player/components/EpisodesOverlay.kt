@@ -104,7 +104,7 @@ fun EpisodesOverlay(
             // Close button (optional, but good for accessibility)
             Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
                 DesktopIconButton(onClick = onClose) {
-                    Icon(Icons.Default.Close, contentDescription = "Close", tint = Color.White)
+                    Icon(Icons.Default.Close, contentDescription = "Kapat", tint = Color.White)
                 }
             }
 
@@ -124,7 +124,7 @@ fun EpisodesOverlay(
                                 .data(headerImg)
                                 .size(1600, 800)
                                 .build(),
-                            contentDescription = "Show Backdrop",
+                            contentDescription = "Arka planı göster",
                             contentScale = ContentScale.Crop,
                             modifier = Modifier.fillMaxSize(),
                         )
@@ -243,9 +243,9 @@ fun EpisodesOverlay(
                             ) {
                                 val selectorText = if (loadResponse is TvSeriesLoadResponse) {
                                     when (selectedSeason) {
-                                        0 -> "Specials"
+                                        0 -> "Özel bölümler"
                                         null -> ""
-                                        else -> "Season $selectedSeason"
+                                        else -> "$selectedSeason. sezon"
                                     }
                                 } else {
                                     selectedDub?.name ?: ""
@@ -276,7 +276,7 @@ fun EpisodesOverlay(
                                                 val isSelected = season == selectedSeason
                                                 val optionInteraction = remember { MutableInteractionSource() }
                                                 Text(
-                                                    text = if (season == 0) "Specials" else "Season $season",
+                                                    text = if (season == 0) "Özel bölümler" else "Season $season",
                                                     fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
                                                     color = if (isSelected) Color(0xFF9151FF) else Color.White,
                                                     modifier = Modifier
@@ -434,7 +434,7 @@ fun EpisodeCard(
                 ) {
                     Icon(
                         imageVector = Icons.Default.Lock,
-                        contentDescription = "Locked",
+                        contentDescription = "Kilitli",
                         tint = Color(0xFFFFB74D),
                         modifier = Modifier.size(20.dp),
                     )
@@ -462,7 +462,7 @@ fun EpisodeCard(
             )
             Spacer(modifier = Modifier.height(8.dp))
             Text(
-                text = if (isEpisodeLocked) (releaseStatus.statusBadgeText ?: "Unreleased") else (releaseStatus.formattedDate ?: "Episode ${episode.episode}"),
+                text = if (isEpisodeLocked) (releaseStatus.statusBadgeText ?: "Unreleased") else (releaseStatus.formattedDate ?: "Bölüm ${episode.episode}"),
                 color = if (isEpisodeLocked) Color(0xFFFFB74D) else Color.White.copy(alpha = 0.5f),
                 fontSize = 12.sp,
                 fontWeight = if (isEpisodeLocked) FontWeight.SemiBold else FontWeight.Normal,

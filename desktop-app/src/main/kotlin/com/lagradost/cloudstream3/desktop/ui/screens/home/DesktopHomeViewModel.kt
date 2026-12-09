@@ -347,7 +347,7 @@ class DesktopHomeViewModel(
                             }
                         } else {
                             updateState {
-                                copy(categories = categories + (cacheKey to HomeCategoryUiState(isLoading = false, response = null, error = "No items found.")))
+                                copy(categories = categories + (cacheKey to HomeCategoryUiState(isLoading = false, response = null, error = "İçerik bulunamadı.")))
                             }
                         }
                     } else {
@@ -357,7 +357,7 @@ class DesktopHomeViewModel(
                         }
                         com.lagradost.common.logging.AppLogger.w("Plugin:${provider.name}", "Failed to load category '${pageData.name}': ${ex?.message}")
                         DesktopErrorReporter.report("getMainPage failed for ${provider.name} - ${pageData.name.ifBlank { "Unknown Category" }}", ex ?: Exception("Unknown error"))
-                        val errorMsg = ex?.localizedMessage ?: "Connection error"
+                        val errorMsg = ex?.localizedMessage ?: "Bağlantı hatası"
                         updateState {
                             copy(categories = categories + (cacheKey to HomeCategoryUiState(isLoading = false, response = null, error = errorMsg)))
                         }

@@ -446,7 +446,7 @@ private fun DevStudioSimpleTopBar(
                 DesktopOutlinedButton(
                     onClick = {
                         if (!com.lagradost.cloudstream3.desktop.ui.components.openLogsFolder()) {
-                            onEvent(DevStudioUiEvent.ShowHudToast("Could not open logs folder"))
+                            onEvent(DevStudioUiEvent.ShowHudToast("Kayıt klasörü açılamadı"))
                         }
                     },
                     border = androidx.compose.foundation.BorderStroke(1.dp, DevBorderDark),
@@ -512,7 +512,7 @@ private fun DevStudioSimpleTopBar(
                     onClick = onClose,
                     modifier = Modifier.size(30.dp),
                 ) {
-                    Icon(Icons.Default.Close, contentDescription = "Close", tint = Color.LightGray, modifier = Modifier.size(16.dp))
+                    Icon(Icons.Default.Close, contentDescription = "Kapat", tint = Color.LightGray, modifier = Modifier.size(16.dp))
                 }
             }
         }

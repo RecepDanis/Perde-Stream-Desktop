@@ -195,7 +195,7 @@ internal fun ActiveProviderItem(
                             .padding(horizontal = 4.dp),
                     ) {
                         com.lagradost.cloudstream3.desktop.ui.components.DesktopIconButton(onClick = onMoveUp, enabled = index > 0, modifier = Modifier.size(28.dp)) {
-                            Icon(Icons.Default.ArrowUpward, contentDescription = "Move Up", modifier = Modifier.size(16.dp))
+                            Icon(Icons.Default.ArrowUpward, contentDescription = "Yukarı taşı", modifier = Modifier.size(16.dp))
                         }
                         com.lagradost.cloudstream3.desktop.ui.components.DesktopIconButton(onClick = onMoveDown, enabled = index < totalActive - 1, modifier = Modifier.size(28.dp)) {
                             Icon(Icons.Default.ArrowDownward, contentDescription = "Move Down", modifier = Modifier.size(16.dp))
@@ -219,7 +219,7 @@ internal fun ActiveProviderItem(
                         contentColor = MaterialTheme.colorScheme.onErrorContainer,
                     ),
                 ) {
-                    Icon(Icons.Default.Close, contentDescription = "Remove")
+                    Icon(Icons.Default.Close, contentDescription = "Kaldır")
                 }
             }
 
@@ -272,7 +272,7 @@ internal fun ActiveProviderItem(
                                         enabled = catIdx > 0,
                                         modifier = Modifier.size(24.dp),
                                     ) {
-                                        Icon(Icons.Default.ArrowUpward, contentDescription = "Move Up", modifier = Modifier.size(14.dp))
+                                        Icon(Icons.Default.ArrowUpward, contentDescription = "Yukarı taşı", modifier = Modifier.size(14.dp))
                                     }
                                     com.lagradost.cloudstream3.desktop.ui.components.DesktopIconButton(
                                         onClick = { onMoveCatalog(catIdx, catIdx + 1) },

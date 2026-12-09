@@ -29,39 +29,39 @@ fun PlayerShortcutsModal(
 ) {
     val sections = listOf(
         ShortcutSection(
-            category = "Playback & Speed",
+            category = "Oynatma ve hız",
             items = listOf(
-                ShortcutItem("Space / K", "Play / Pause"),
-                ShortcutItem("+ / ]", "Speed up (+0.25x)"),
-                ShortcutItem("- / [", "Slow down (-0.25x)"),
-                ShortcutItem("Backspace", "Reset speed to 1.0x"),
-                ShortcutItem("F / Double Click", "Toggle Fullscreen"),
-                ShortcutItem("Esc / Q", "Exit Player"),
+                ShortcutItem("Space / K", "Oynat / Duraklat"),
+                ShortcutItem("+ / ]", "Hızlandır (+0.25x)"),
+                ShortcutItem("- / [", "Yavaşlat (-0.25x)"),
+                ShortcutItem("Backspace", "Hızı 1.0x yap"),
+                ShortcutItem("F / Çift tıklama", "Tam ekran aç/kapat"),
+                ShortcutItem("Esc / Q", "Oynatıcıdan çık"),
             ),
         ),
         ShortcutSection(
-            category = "Navigation & Seeking",
+            category = "Gezinme ve sarma",
             items = listOf(
-                ShortcutItem("← / →", "Seek ±10 seconds"),
-                ShortcutItem("Shift + ← / →", "Micro-seek ±2 seconds"),
-                ShortcutItem("Ctrl + →", "Skip 85s (OP / Intro)"),
-                ShortcutItem("0 – 9", "Jump to 0% – 90%"),
+                ShortcutItem("← / →", "±10 saniye sar"),
+                ShortcutItem("Shift + ← / →", "±2 saniye sar"),
+                ShortcutItem("Ctrl + →", "85 sn atla (giriş)"),
+                ShortcutItem("0 – 9", "0% – 90% konumuna atla"),
             ),
         ),
         ShortcutSection(
-            category = "Audio & Volume",
+            category = "Ses",
             items = listOf(
-                ShortcutItem("↑ / ↓", "Volume ±5%"),
-                ShortcutItem("M", "Mute / Unmute"),
-                ShortcutItem("# / A", "Cycle Audio Tracks"),
+                ShortcutItem("↑ / ↓", "Ses ±5%"),
+                ShortcutItem("M", "Sesi kapat / aç"),
+                ShortcutItem("# / A", "Ses dilini değiştir"),
             ),
         ),
         ShortcutSection(
-            category = "Subtitles & Sync",
+            category = "Altyazı ve senkron",
             items = listOf(
-                ShortcutItem("C", "Cycle Subtitle Tracks"),
-                ShortcutItem("V", "Toggle Subtitles On / Off"),
-                ShortcutItem("Z / X", "Subtitle Delay (±100ms sync)"),
+                ShortcutItem("C", "Altyazıyı değiştir"),
+                ShortcutItem("V", "Altyazı aç / kapat"),
+                ShortcutItem("Z / X", "Altyazı gecikmesi (±100 ms)"),
             ),
         ),
     )
@@ -87,7 +87,7 @@ fun PlayerShortcutsModal(
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Icon(
                         Icons.Default.Keyboard,
-                        contentDescription = "Shortcuts",
+                        contentDescription = "Kısayollar",
                         tint = MaterialTheme.colorScheme.primary,
                         modifier = Modifier.size(24.dp),
                     )
@@ -102,7 +102,7 @@ fun PlayerShortcutsModal(
                 DesktopIconButton(onClick = onDismissRequest) {
                     Icon(
                         Icons.Default.Close,
-                        contentDescription = "Close",
+                        contentDescription = "Kapat",
                         tint = Color.White.copy(alpha = 0.7f),
                     )
                 }

@@ -99,7 +99,7 @@ fun SettingsDiagnostics(
                             }
                         },
                     ) {
-                        Text(if (copiedNet) "Copied!" else "Copy Results")
+                        Text(if (copiedNet) "Kopyalandı!" else "Copy Results")
                     }
                 }
             }

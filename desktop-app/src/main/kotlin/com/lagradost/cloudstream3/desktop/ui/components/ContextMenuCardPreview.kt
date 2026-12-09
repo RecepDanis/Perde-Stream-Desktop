@@ -159,7 +159,7 @@ internal fun ContextMenuCardPreview(
                 ) {
                     Icon(
                         imageVector = Icons.Default.Check,
-                        contentDescription = "Watched",
+                        contentDescription = "İzlendi",
                         tint = Color.White,
                         modifier = Modifier.size(15.dp),
                     )

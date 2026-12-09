@@ -99,7 +99,7 @@ object PlayerEpisodeNavigator {
         val cachedLinks = LinkCache.get(episode.data)
         if (cachedLinks != null && cachedLinks.links.isNotEmpty()) {
             val file = item?.files?.find { it.id == fileId }
-            val videoTitle = file?.name?.takeIf { it.isNotBlank() } ?: episode.name ?: "Episode ${episode.episode ?: 1}"
+            val videoTitle = file?.name?.takeIf { it.isNotBlank() } ?: episode.name ?: "Bölüm ${episode.episode ?: 1}"
             return TorboxResolvedEpisode(link = cachedLinks.links.first(), title = videoTitle)
         }
 
@@ -113,7 +113,7 @@ object PlayerEpisodeNavigator {
 
         if (!streamUrl.isNullOrBlank()) {
             val file = item?.files?.find { it.id == fileId }
-            val videoTitle = file?.name?.takeIf { it.isNotBlank() } ?: episode.name ?: "Episode ${episode.episode ?: 1}"
+            val videoTitle = file?.name?.takeIf { it.isNotBlank() } ?: episode.name ?: "Bölüm ${episode.episode ?: 1}"
             val effectiveBytes = file?.size ?: 0L
             val sizeStr = if (effectiveBytes > 0L) {
                 val gb = effectiveBytes.toDouble() / (1024.0 * 1024.0 * 1024.0)

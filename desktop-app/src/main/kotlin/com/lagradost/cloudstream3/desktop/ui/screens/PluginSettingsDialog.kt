@@ -112,7 +112,7 @@ fun PluginSettingsDialog(
                 ) {
                     Icon(
                         imageVector = Icons.Default.Close,
-                        contentDescription = "Close",
+                        contentDescription = "Kapat",
                         tint = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
@@ -266,7 +266,7 @@ fun PluginSettingsDialog(
                     enabled = !isApplying,
                     colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary),
                 ) {
-                    Text(if (isApplying) "Applying..." else "Apply & Close", fontWeight = FontWeight.Bold)
+                    Text(if (isApplying) "Uygulanıyor..." else "Uygula ve kapat", fontWeight = FontWeight.Bold)
                 }
             }
         }
@@ -316,25 +316,25 @@ internal fun getDescription(key: String): String {
     val friendly = getFriendlyName(key)
     return when {
         lower.contains("concurrency") || lower.contains("threads") ->
-            "Maximum simultaneous connection threads for network operations."
+            "Ağ işlemleri için en fazla eşzamanlı bağlantı."
         lower.contains("timeout") ->
-            "Connection timeout duration in seconds."
+            "Bağlantı zaman aşımı (saniye)."
         lower.contains("download") && lower.contains("enable") ->
-            "Prioritize direct file download links over streaming playback."
+            "Doğrudan dosya bağlantılarını yayına tercih et."
         lower.contains("token") || lower.contains("key") || lower.contains("auth") || lower.contains("password") || lower.contains("secret") ->
-            "Configure authentication credentials/API key for $friendly."
+            "$friendly için giriş bilgisi / API anahtarı."
         lower.contains("host") || lower.contains("domain") || lower.contains("server") ->
-            "Configure the API or media server endpoint address."
+            "API ya da medya sunucusu adresi."
         lower.contains("addon") || lower.contains("catalog") || lower.contains("stremio") ->
-            "Configure external streaming catalog endpoints."
+            "Dış katalog adresleri."
         lower.contains("sub") || lower.contains("caption") ->
-            "Configure subtitle provider and language integration."
+            "Altyazı kaynağı ve dili."
         lower.contains("quality") || lower.contains("resolution") ->
-            "Preferred media streaming quality."
+            "Tercih edilen yayın kalitesi."
         lower.contains("disabled") ->
-            "Toggle individual sub-scrapers and data sources for this plugin."
+            "Bu eklentinin alt kaynaklarını aç/kapat."
         lower.contains("enabled") || key.startsWith("Provider") ->
-            "Enable or disable this data source."
-        else -> "Adjust configuration setting for $friendly."
+            "Bu kaynağı aç ya da kapat."
+        else -> "$friendly ayarı."
     }
 }

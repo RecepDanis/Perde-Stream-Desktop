@@ -65,7 +65,7 @@ private val SEARCH_CATEGORIES = listOf(
     TvType.Movie to "Movies",
     TvType.TvSeries to "Series",
     TvType.Anime to "Anime",
-    TvType.Documentary to "Documentaries",
+    TvType.Documentary to "Belgeseller",
     TvType.Live to "Live",
 )
 
@@ -171,7 +171,7 @@ fun ComposeSearchScreen(
                             Box(modifier = Modifier.weight(1f), contentAlignment = Alignment.CenterStart) {
                                 if (uiState.searchQuery.isEmpty()) {
                                     Text(
-                                        if (uiState.isAddonMode) "Search catalog addons (movies, series, anime)..." else "Search movies, series, anime...",
+                                        if (uiState.isAddonMode) "Kataloglarda ara (film, dizi, anime)..." else "Film, dizi, anime ara...",
                                         color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f),
                                         fontSize = 13.5.sp,
                                     )
@@ -225,7 +225,7 @@ fun ComposeSearchScreen(
                                 ) {
                                     Icon(
                                         Icons.Default.Close,
-                                        contentDescription = "Clear",
+                                        contentDescription = "Temizle",
                                         tint = MaterialTheme.colorScheme.onSurfaceVariant,
                                         modifier = Modifier.size(16.dp),
                                     )
@@ -274,7 +274,7 @@ fun ComposeSearchScreen(
                                         } else {
                                             Icon(
                                                 Icons.Default.Tune,
-                                                contentDescription = "Filter Sources",
+                                                contentDescription = "Kaynakları süz",
                                                 modifier = Modifier.size(15.dp),
                                                 tint = Color.White.copy(alpha = 0.75f),
                                             )
@@ -283,7 +283,7 @@ fun ComposeSearchScreen(
                                         val label = when {
                                             selectedNames.isEmpty() || (totalCount > 0 && selectedNames.size == totalCount) -> "All Sources"
                                             selectedNames.size == 1 -> selectedNames.first()
-                                            else -> "${selectedNames.size} Sources"
+                                            else -> "${selectedNames.size} kaynak"
                                         }
 
                                         Text(
@@ -531,9 +531,9 @@ fun ComposeSearchScreen(
                         Spacer(modifier = Modifier.height(16.dp))
                         Text(
                             if (uiState.searchQuery.isEmpty()) {
-                                if (uiState.isAddonMode) "Search catalog addons" else "Search movies, series, or anime"
+                                if (uiState.isAddonMode) "Kataloglarda ara" else "Film, dizi ya da anime ara"
                             } else {
-                                "No results found for \"${uiState.searchQuery}\""
+                                "'${uiState.searchQuery}' için sonuç yok"
                             },
                             style = MaterialTheme.typography.titleMedium,
                             color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.60f),
@@ -543,19 +543,19 @@ fun ComposeSearchScreen(
                         Text(
                             if (uiState.searchQuery.isEmpty()) {
                                 if (uiState.isAddonMode) {
-                                    "Search across catalogs with multi-extension stream matching."
+                                    "Kataloglarda ara, kaynaklarda eşleştir."
                                 } else if (uiState.selectedProviderNames.isEmpty()) {
-                                    "Searching across all installed plugins."
+                                    "Tüm kurulu eklentilerde aranıyor."
                                 } else {
-                                    "Searching across ${uiState.selectedProviderNames.size} selected sources."
+                                    "Seçili ${uiState.selectedProviderNames.size} kaynakta aranıyor."
                                 }
                             } else {
                                 if (uiState.isAddonMode) {
-                                    "Try checking your spelling or search a different title."
+                                    "Yazımı kontrol et ya da başka bir ad dene."
                                 } else if (uiState.selectedProviderNames.isEmpty()) {
-                                    "Try checking your spelling or search a different title."
+                                    "Yazımı kontrol et ya da başka bir ad dene."
                                 } else {
-                                    "Try selecting more sources or check your spelling."
+                                    "Daha çok kaynak seç ya da yazımı kontrol et."
                                 }
                             },
                             style = MaterialTheme.typography.bodyMedium,

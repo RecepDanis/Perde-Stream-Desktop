@@ -93,12 +93,12 @@ fun DetailsRecommendationsSection(
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     DesktopIconButton(
                         icon = Icons.AutoMirrored.Filled.KeyboardArrowLeft,
-                        contentDescription = "Scroll Left",
+                        contentDescription = "Sola kaydır",
                         onClick = { coroutineScope.launch { similarScrollState.animateScrollBy(-600f) } },
                     )
                     DesktopIconButton(
                         icon = Icons.AutoMirrored.Filled.KeyboardArrowRight,
-                        contentDescription = "Scroll Right",
+                        contentDescription = "Sağa kaydır",
                         onClick = { coroutineScope.launch { similarScrollState.animateScrollBy(600f) } },
                     )
                 }

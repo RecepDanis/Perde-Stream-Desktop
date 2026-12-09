@@ -177,7 +177,7 @@ fun TorboxCloudLibraryView(
                 trailingIcon = {
                     if (searchQuery.isNotBlank()) {
                         com.lagradost.cloudstream3.desktop.ui.components.DesktopIconButton(onClick = { viewModel.onEvent(TorboxLibraryUiEvent.OnSearchQueryChange("")) }) {
-                            Icon(Icons.Default.Close, contentDescription = "Clear", modifier = Modifier.size(16.dp))
+                            Icon(Icons.Default.Close, contentDescription = "Temizle", modifier = Modifier.size(16.dp))
                         }
                     }
                 },
@@ -222,7 +222,7 @@ fun TorboxCloudLibraryView(
                 enabled = !isLoading,
                 modifier = Modifier.size(48.dp),
             ) {
-                Icon(Icons.Default.Refresh, contentDescription = "Refresh")
+                Icon(Icons.Default.Refresh, contentDescription = "Yenile")
             }
         }
 

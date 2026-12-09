@@ -16,9 +16,9 @@ sealed interface PlayerError {
     /** Extension property for user-friendly display message */
     val displayMessage: String
         get() = when (this) {
-            is ExtractorError -> "Provider failed ($pluginName): $message"
-            is SubtitleParseError -> "Failed to parse subtitle: $message"
-            is NetworkError -> "Network error reaching $url: $message"
-            is UnknownError -> "Unknown error: $message"
+            is ExtractorError -> "Kaynak hatası ($pluginName): $message"
+            is SubtitleParseError -> "Altyazı okunamadı: $message"
+            is NetworkError -> "Ağ hatası ($url): $message"
+            is UnknownError -> "Bilinmeyen hata: $message"
         }
 }

@@ -385,7 +385,7 @@ internal fun ExploreSearchField(
             } else if (query.isNotEmpty()) {
                 Icon(
                     imageVector = Icons.Default.Close,
-                    contentDescription = "Clear",
+                    contentDescription = "Temizle",
                     tint = theme.TextMuted,
                     modifier = Modifier
                         .size(18.dp)

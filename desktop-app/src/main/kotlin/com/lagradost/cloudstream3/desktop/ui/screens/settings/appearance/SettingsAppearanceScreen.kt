@@ -29,16 +29,16 @@ fun SettingsAppearanceScreen(onNavigateToSubScreen: (SettingsSubScreen) -> Unit 
     val dockPosition by AppearanceConfig.dockPosition.collectAsState()
 
     val themeBadge = when {
-        isLightMode -> "Light Theme"
-        amoledMode -> "AMOLED Black"
+        isLightMode -> "Açık tema"
+        amoledMode -> "AMOLED siyah"
         else -> "$themeAccent Accent"
     }
 
     val ambienceBadge = when {
-        performanceModeEnabled -> "Performance Mode"
-        bgImagePath.isNotBlank() -> "Wallpaper Active"
-        ambientGlowEnabled -> "Ambient Glow"
-        else -> "No Effects"
+        performanceModeEnabled -> "Performans modu"
+        bgImagePath.isNotBlank() -> "Duvar kâğıdı açık"
+        ambientGlowEnabled -> "Ortam ışıması"
+        else -> "Efekt yok"
     }
 
     SettingsScrollablePage(verticalSpacing = 16.dp) {

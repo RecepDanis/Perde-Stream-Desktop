@@ -142,7 +142,7 @@ fun ManageCookiesDialog(
                             trailingIcon = {
                                 if (searchQuery.isNotEmpty()) {
                                     DesktopIconButton(onClick = { searchQuery = "" }) {
-                                        Icon(Icons.Default.Close, contentDescription = "Clear search")
+                                        Icon(Icons.Default.Close, contentDescription = "Aramayı temizle")
                                     }
                                 }
                             },
@@ -447,7 +447,7 @@ fun ManageIgnoredDomainsDialog(
                                 }
 
                                 DesktopIconButton(onClick = onDismiss) {
-                                    Icon(Icons.Default.Close, contentDescription = "Close")
+                                    Icon(Icons.Default.Close, contentDescription = "Kapat")
                                 }
                             }
                         }

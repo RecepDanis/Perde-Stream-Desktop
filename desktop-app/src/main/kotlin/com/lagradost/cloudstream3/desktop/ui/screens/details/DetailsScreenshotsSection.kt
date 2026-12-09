@@ -428,7 +428,7 @@ fun ScreenshotLightbox(
                     ) {
                         Icon(
                             imageVector = Icons.Default.Close,
-                            contentDescription = "Close",
+                            contentDescription = "Kapat",
                             tint = Color.White,
                             modifier = Modifier.size(20.dp),
                         )
@@ -467,7 +467,7 @@ fun ScreenshotLightbox(
                     ) {
                         AsyncImage(
                             model = screenshots[index],
-                            contentDescription = "Screenshot ${index + 1}",
+                            contentDescription = "Görüntü ${index + 1}",
                             contentScale = ContentScale.Fit,
                             modifier = Modifier
                                 .fillMaxHeight()

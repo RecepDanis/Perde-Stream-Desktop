@@ -111,7 +111,7 @@ fun TopBarNotificationCenter() {
             ) {
                 Icon(
                     imageVector = if (showBadge) Icons.Default.Notifications else Icons.Default.NotificationsNone,
-                    contentDescription = "Notifications",
+                    contentDescription = "Bildirimler",
                     tint = if (showBadge) {
                         if (hasUpdates) Color(0xFFFF9800) else if (hasUnreadPluginUpdates) Color(0xFF00E676) else MaterialTheme.colorScheme.primary
                     } else {
@@ -272,7 +272,7 @@ fun TopBarNotificationCenter() {
                             )
                             Column(modifier = Modifier.weight(1f)) {
                                 Text(
-                                    text = if (hasUnreadPluginUpdates) "Extensions Updated" else "Extension Update History",
+                                    text = if (hasUnreadPluginUpdates) "Eklentiler güncellendi" else "Eklenti güncelleme geçmişi",
                                     fontSize = 12.sp,
                                     fontWeight = FontWeight.Bold,
                                     color = MaterialTheme.colorScheme.onSurface,
@@ -281,7 +281,7 @@ fun TopBarNotificationCenter() {
                                     text = if (hasUnreadPluginUpdates) {
                                         "${pluginHistory.firstOrNull()?.pluginName ?: "Extensions"} updated in background"
                                     } else {
-                                        "View ${pluginHistory.size} past extension update(s)"
+                                        "${pluginHistory.size} eski eklenti güncellemesini gör"
                                     },
                                     fontSize = 11.sp,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -478,7 +478,7 @@ private fun UpdateNoticeCard(
                 ) {
                     Icon(
                         imageVector = Icons.Default.Close,
-                        contentDescription = "Skip this version",
+                        contentDescription = "Bu sürümü atla",
                         tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.65f),
                         modifier = Modifier.size(14.dp),
                     )
@@ -531,7 +531,7 @@ private fun HistoryNotificationCard(
                 val relativeTime = remember(toast.timestamp) {
                     val diffSec = (System.currentTimeMillis() - toast.timestamp) / 1000
                     when {
-                        diffSec < 15 -> "Just now"
+                        diffSec < 15 -> "Az önce"
                         diffSec < 60 -> "${diffSec}s ago"
                         diffSec < 3600 -> "${diffSec / 60}m ago"
                         else -> "${diffSec / 3600}h ago"
@@ -549,7 +549,7 @@ private fun HistoryNotificationCard(
             ) {
                 Icon(
                     imageVector = Icons.Default.Close,
-                    contentDescription = "Dismiss",
+                    contentDescription = "Kapat",
                     tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.60f),
                     modifier = Modifier.size(13.dp),
                 )

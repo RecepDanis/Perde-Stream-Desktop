@@ -263,7 +263,7 @@ fun LinksSourceFilterRow(
         ) {
             Icon(
                 Icons.Default.Tune,
-                contentDescription = "Source Priorities",
+                contentDescription = "Kaynak öncelikleri",
                 tint = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.size(16.dp),
             )

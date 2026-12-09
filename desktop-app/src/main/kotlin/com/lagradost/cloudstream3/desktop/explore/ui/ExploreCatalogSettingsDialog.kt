@@ -147,7 +147,7 @@ fun ExploreCatalogSettingsDialog(
                 com.lagradost.cloudstream3.desktop.ui.components.DesktopIconButton(onClick = onDismissRequest) {
                     Icon(
                         imageVector = Icons.Default.Close,
-                        contentDescription = "Close",
+                        contentDescription = "Kapat",
                         tint = theme.TextMuted,
                     )
                 }
@@ -326,7 +326,7 @@ fun ExploreCatalogSettingsDialog(
                                     ) {
                                         Icon(
                                             imageVector = Icons.Default.ArrowUpward,
-                                            contentDescription = "Move Up",
+                                            contentDescription = "Yukarı taşı",
                                             tint = if (index > 0) theme.TextPrimary else theme.TextMuted.copy(alpha = 0.3f),
                                             modifier = Modifier.size(15.dp),
                                         )

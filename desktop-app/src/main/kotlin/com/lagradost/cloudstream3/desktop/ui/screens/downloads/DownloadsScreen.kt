@@ -136,7 +136,7 @@ fun DownloadsScreen(
                                 onClick = { viewModel.onEvent(DownloadsUiEvent.UpdateSearchQuery("")) },
                                 modifier = Modifier.size(32.dp),
                             ) {
-                                Icon(Icons.Default.Close, contentDescription = "Clear", modifier = Modifier.size(16.dp))
+                                Icon(Icons.Default.Close, contentDescription = "Temizle", modifier = Modifier.size(16.dp))
                             }
                         }
                     },
@@ -755,7 +755,7 @@ private fun DownloadedItemCard(
                         .size(44.dp)
                         .align(Alignment.Center),
                 ) {
-                    Icon(Icons.Default.PlayArrow, contentDescription = "Play")
+                    Icon(Icons.Default.PlayArrow, contentDescription = "Oynat")
                 }
 
                 // File Size Badge
@@ -772,7 +772,7 @@ private fun DownloadedItemCard(
                     onClick = onDelete,
                     modifier = Modifier.padding(4.dp).size(28.dp).align(Alignment.BottomEnd),
                 ) {
-                    Icon(Icons.Default.Delete, contentDescription = "Delete", tint = Color.Red.copy(alpha = 0.8f), modifier = Modifier.size(16.dp))
+                    Icon(Icons.Default.Delete, contentDescription = "Sil", tint = Color.Red.copy(alpha = 0.8f), modifier = Modifier.size(16.dp))
                 }
             }
 

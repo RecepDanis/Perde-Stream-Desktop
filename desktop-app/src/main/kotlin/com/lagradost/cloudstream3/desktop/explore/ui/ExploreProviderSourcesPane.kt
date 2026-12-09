@@ -163,7 +163,7 @@ internal fun ExploreProviderSourcesPane(
                     if (isSearching) CircularProgressIndicator(Modifier.size(13.dp), strokeWidth = 2.dp)
                     else Icon(Icons.Default.Refresh, contentDescription = null, modifier = Modifier.size(16.dp))
                     Spacer(Modifier.width(6.dp))
-                    Text(if (isSearching) "Searching…" else "Refresh")
+                    Text(if (isSearching) "Searching…" else "Yenile")
                 }
             } else if (isSearching && distinctMatches.isNotEmpty()) {
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {

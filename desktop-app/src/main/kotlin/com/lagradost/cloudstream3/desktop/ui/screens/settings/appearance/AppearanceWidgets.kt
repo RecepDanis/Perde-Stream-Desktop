@@ -182,7 +182,7 @@ fun CustomColorStudioDialog(
                     )
                 }
                 DesktopIconButton(onClick = onDismiss, modifier = Modifier.size(32.dp)) {
-                    Icon(Icons.Default.Close, contentDescription = "Close", modifier = Modifier.size(18.dp))
+                    Icon(Icons.Default.Close, contentDescription = "Kapat", modifier = Modifier.size(18.dp))
                 }
             }
 

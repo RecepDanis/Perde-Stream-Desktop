@@ -148,7 +148,7 @@ fun DetailsTrailersSection(
                 )
                 Icon(
                     imageVector = Icons.Default.ArrowDropDown,
-                    contentDescription = if (trailersExpanded) "Collapse" else "Expand",
+                    contentDescription = if (trailersExpanded) "Daralt" else "Expand",
                     tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f),
                     modifier = Modifier.rotate(if (trailersExpanded) 180f else 0f),
                 )
@@ -165,13 +165,13 @@ fun DetailsTrailersSection(
                             onClick = { coroutineScope.launch { scrollState.animateScrollBy(-500f) } },
                             modifier = Modifier.size(32.dp),
                         ) {
-                            Icon(Icons.AutoMirrored.Filled.KeyboardArrowLeft, contentDescription = "Scroll Left", modifier = Modifier.size(18.dp), tint = MaterialTheme.colorScheme.onSurface)
+                            Icon(Icons.AutoMirrored.Filled.KeyboardArrowLeft, contentDescription = "Sola kaydır", modifier = Modifier.size(18.dp), tint = MaterialTheme.colorScheme.onSurface)
                         }
                         com.lagradost.cloudstream3.desktop.ui.components.DesktopIconButton(
                             onClick = { coroutineScope.launch { scrollState.animateScrollBy(500f) } },
                             modifier = Modifier.size(32.dp),
                         ) {
-                            Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = "Scroll Right", modifier = Modifier.size(18.dp), tint = MaterialTheme.colorScheme.onSurface)
+                            Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = "Sağa kaydır", modifier = Modifier.size(18.dp), tint = MaterialTheme.colorScheme.onSurface)
                         }
                     }
                 }
@@ -367,7 +367,7 @@ private fun TrailerCard(
             ) {
                 Icon(
                     imageVector = Icons.Default.PlayArrow,
-                    contentDescription = "Play Trailer",
+                    contentDescription = "Fragmanı oynat",
                     tint = if (isHovered) MaterialTheme.colorScheme.onPrimary else Color.White,
                     modifier = Modifier.size(28.dp),
                 )

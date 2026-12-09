@@ -58,7 +58,7 @@ fun AppStartupSplashScreen() {
             verticalArrangement = Arrangement.Center,
         ) {
             Text(
-                text = "C L O U D S T R E A M",
+                text = "P E R D E   S T R E A M",
                 color = Color(0xFFF1F5F9).copy(alpha = textAlpha),
                 fontSize = 26.sp,
                 fontWeight = FontWeight.Normal,
@@ -69,7 +69,7 @@ fun AppStartupSplashScreen() {
             Spacer(Modifier.height(10.dp))
 
             Text(
-                text = "U N O F F I C I A L   D E S K T O P",
+                text = "D E S K T O P",
                 color = Color.White.copy(alpha = (textAlpha * 0.65f).coerceIn(0f, 1f)),
                 fontSize = 11.sp,
                 fontWeight = FontWeight.Normal,

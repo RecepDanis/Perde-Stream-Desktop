@@ -87,7 +87,7 @@ fun TopBarDownloadPill() {
                     TaskStatus.COMPLETED -> {
                         Icon(
                             imageVector = Icons.Default.CheckCircle,
-                            contentDescription = "Complete",
+                            contentDescription = "Tamamlandı",
                             tint = Color(0xFF4CAF50),
                             modifier = Modifier.size(18.dp),
                         )
@@ -203,10 +203,10 @@ fun TopBarDownloadPill() {
                         )
                         Text(
                             text = when (activeTask.status) {
-                                TaskStatus.COMPLETED -> "Download completed successfully"
-                                TaskStatus.FAILED -> activeTask.errorMessage ?: "Download failed"
-                                TaskStatus.CANCELLED -> "Download cancelled"
-                                TaskStatus.RUNNING -> if (activeTask.etaFormatted.isNotBlank()) activeTask.etaFormatted else "Downloading in background..."
+                                TaskStatus.COMPLETED -> "İndirme bitti"
+                                TaskStatus.FAILED -> activeTask.errorMessage ?: "İndirme başarısız"
+                                TaskStatus.CANCELLED -> "İndirme iptal edildi"
+                                TaskStatus.RUNNING -> if (activeTask.etaFormatted.isNotBlank()) activeTask.etaFormatted else "Arka planda indiriliyor..."
                             },
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,

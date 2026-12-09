@@ -177,12 +177,12 @@ fun SettingsUpdates(viewModel: SettingsViewModel) {
                         ) {
                             Icon(
                                 imageVector = Icons.Default.Refresh,
-                                contentDescription = "Check for updates",
+                                contentDescription = "Güncellemeleri denetle",
                                 modifier = Modifier.size(16.dp),
                             )
                             Spacer(modifier = Modifier.width(8.dp))
                             Text(
-                                text = if (isChecking) "Checking..." else "Check for Updates",
+                                text = if (isChecking) "Denetleniyor..." else "Check for Updates",
                                 fontSize = 13.sp,
                                 fontWeight = FontWeight.SemiBold,
                             )
@@ -268,7 +268,7 @@ fun SettingsUpdates(viewModel: SettingsViewModel) {
 
                 // Package 1: TorrServer Engine
                 BinaryPackageItem(
-                    name = "TorrServer Streaming Engine",
+                    name = "TorrServer motoru",
                     description = "P2P oynatma için torrent yayın motoru",
                     sourceUrl = "https://github.com/YouROK/TorrServer",
                     sourceDisplayName = "github.com/YouROK/TorrServer",
@@ -281,7 +281,7 @@ fun SettingsUpdates(viewModel: SettingsViewModel) {
                         torrBinary.downloadWithManager {
                             torrInstalled = torrBinary.isInstalled()
                             torrFileSize = torrBinary.getFileSizeMB()
-                            AppToastManager.showSuccess("TorrServer installed successfully")
+                            AppToastManager.showSuccess("TorrServer kuruldu")
                         }
                     },
                     onOpenFolderClick = {
@@ -368,7 +368,7 @@ fun SettingsUpdates(viewModel: SettingsViewModel) {
                         torrInstalled = torrBinary.isInstalled()
                         torrFileSize = torrBinary.getFileSizeMB()
                         if (deleted) {
-                            AppToastManager.showInfo("TorrServer removed from disk")
+                            AppToastManager.showInfo("TorrServer silindi")
                         }
                     }
                 },
@@ -389,7 +389,7 @@ fun SettingsUpdates(viewModel: SettingsViewModel) {
         onDismissRequest = { showDeleteYtdlConfirm = false },
         title = {
             Text(
-                text = "Delete yt-dlp Resolver?",
+                text = "yt-dlp silinsin mi?",
                 fontWeight = FontWeight.Bold,
             )
         },

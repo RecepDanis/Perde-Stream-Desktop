@@ -101,7 +101,7 @@ class EmbeddedPlayerViewModel(
         onTimerExpired = {
             flushCurrentEpisodeProgress(markCompletedIfNearEnd = false)
             playerState.pause()
-            sendEffect(PlayerUiEffect.ShowToast("Playback paused: Sleep timer expired"))
+            sendEffect(PlayerUiEffect.ShowToast("Oynatma duraklatıldı: uyku zamanlayıcısı doldu"))
         },
     )
 
@@ -456,7 +456,7 @@ class EmbeddedPlayerViewModel(
                     }
                     if (uiState.value.phase is PlayerPhase.Probing && (uiState.value.phase as? PlayerPhase.Probing)?.link?.url == timedOutUrl) {
                         AppLogger.w("EmbeddedPlayerViewModel", "Stream connection stalled for ${timeoutMs}ms, advancing to next candidate: ${timedOutUrl.take(80)}")
-                        handlePlaybackError(timedOutUrl, "Connection Timed Out (${timeoutMs / 1000}s)")
+                        handlePlaybackError(timedOutUrl, "Bağlantı zaman aşımı (${timeoutMs / 1000} sn)")
                     }
                 }
             }
@@ -487,7 +487,7 @@ class EmbeddedPlayerViewModel(
         if (currentPhase is PlayerPhase.Probing && !currentPhase.isInitial) {
             if (hasShownNowPlayingToast.compareAndSet(false, true)) {
                 val qualStr = if (currentPhase.link.quality > 0) " (${QualityDataHelper.formatQuality(currentPhase.link.quality)})" else ""
-                sendEffect(PlayerUiEffect.ShowToast("Now playing: ${currentPhase.link.name}$qualStr"))
+                sendEffect(PlayerUiEffect.ShowToast("Oynatılıyor: ${currentPhase.link.name}$qualStr"))
             }
         }
         updateState {
@@ -523,11 +523,11 @@ class EmbeddedPlayerViewModel(
                 val remainingCandidates = candidateLinks.filter { it.url != currentUrl && it.url !in state.failedLinks }
                 if (remainingCandidates.isNotEmpty()) {
                     AppLogger.w("EmbeddedPlayerViewModel", "Premature or invalid stream termination at ${posSec}s (dur=${durSec}s). Failing over to remaining candidate streams...")
-                    handlePlaybackError(currentUrl, "Stream ended prematurely at ${posSec}s")
+                    handlePlaybackError(currentUrl, "Yayın erken bitti (${posSec} sn)")
                     return
                 } else {
                     AppLogger.e("EmbeddedPlayerViewModel", "Stream terminated prematurely at ${posSec}s of ${durSec}s with no candidate streams remaining.")
-                    handlePlaybackError(currentUrl, "Stream interrupted prematurely (${posSec}s / ${durSec}s)")
+                    handlePlaybackError(currentUrl, "Yayın kesildi (${posSec} / ${durSec} sn)")
                     return
                 }
             }
@@ -566,7 +566,7 @@ class EmbeddedPlayerViewModel(
             NativePlayerBridge.safePostMessage("""{"type":"sync_sleep_timer","value":"off"}""")
             NativePlayerBridge.safePostMessage("""{"type":"cancel_countdown"}""")
             NativePlayerBridge.safePostMessage("""{"type":"show_toast","message":"Playback paused: Sleep timer reached end of episode"}""")
-            sendEffect(PlayerUiEffect.ShowToast("Playback paused: Sleep timer reached end of episode"))
+            sendEffect(PlayerUiEffect.ShowToast("Uyku zamanlayıcısı: bölüm sonunda duraklatıldı"))
             return
         }
 
@@ -641,7 +641,7 @@ class EmbeddedPlayerViewModel(
             linkRetries[failedUrl] = retries + 1
             AppLogger.w("EmbeddedPlayerViewModel", "Retrying link ($retries/$maxRetries): $failedUrl")
             if (currentLink != null) {
-                sendEffect(PlayerUiEffect.ShowToast("Stream error ($reason). Reconnecting (${retries + 1}/$maxRetries)..."))
+                sendEffect(PlayerUiEffect.ShowToast("Yayın hatası ($reason). Yeniden bağlanılıyor (${retries + 1}/$maxRetries)..."))
                 val startPos = playerState.positionMs.value.takeIf { it > 0L }
                     ?: currentState.launchData?.startPositionMs ?: 0L
                 updateState {
@@ -699,7 +699,7 @@ class EmbeddedPlayerViewModel(
             )
             updatePhase(
                 PlayerPhase.Exhausted(
-                    reason = "All $totalCandidates sources failed ($reason)",
+                    reason = "$totalCandidates kaynağın hiçbiri açılmadı ($reason)",
                     failedLinks = newFailed,
                     diagnostics = diagReport,
                 ),
@@ -717,7 +717,7 @@ class EmbeddedPlayerViewModel(
         val link = currentState.launchData?.links?.find { it.url == url }
         if (link != null) {
             val qualStr = if (link.quality > 0) " (${QualityDataHelper.formatQuality(link.quality)})" else ""
-            sendEffect(PlayerUiEffect.ShowToast("Switching to ${link.name}$qualStr..."))
+            sendEffect(PlayerUiEffect.ShowToast("${link.name}$qualStr kaynağına geçiliyor..."))
             val currentPos = playerState.positionMs.value
             val startPos = if (currentPos > 0L) currentPos else currentState.launchData.startPositionMs
             updateState {
@@ -1194,7 +1194,7 @@ class EmbeddedPlayerViewModel(
                 scrapeCoordinator.startScrape(provider, epId, hydratedData, targetEp)
             } else {
                 AppLogger.e("EmbeddedPlayerViewModel", "Provider not found for apiName='$apiName'. Cannot scrape links.")
-                sendEffect(PlayerUiEffect.ShowError("Plugin not found — cannot load video."))
+                sendEffect(PlayerUiEffect.ShowError("Eklenti bulunamadı, video açılamıyor."))
                 sendEffect(PlayerUiEffect.ClosePlayer)
             }
         } else if (hydratedData.links.isNotEmpty()) {
@@ -1229,7 +1229,7 @@ class EmbeddedPlayerViewModel(
             hasCachedLinks = hasCachedLinks,
         )
         if (lockStatus.isLocked) {
-            sendEffect(PlayerUiEffect.ShowToast(lockStatus.message ?: "Episode is locked."))
+            sendEffect(PlayerUiEffect.ShowToast(lockStatus.message ?: "Bölüm kilitli."))
             return
         }
 
@@ -1254,7 +1254,7 @@ class EmbeddedPlayerViewModel(
             if (file.exists()) {
                 viewModelScope.launch(Dispatchers.IO) {
                     val offlineLink = newExtractorLink(
-                        source = "Downloaded (Offline)",
+                        source = "İndirilmiş (çevrimdışı)",
                         name = episode.name ?: file.name,
                         url = file.absolutePath,
                         type = if (file.name.contains(".m3u8", ignoreCase = true)) ExtractorLinkType.M3U8 else ExtractorLinkType.VIDEO,
@@ -1495,7 +1495,7 @@ class EmbeddedPlayerViewModel(
                         countdownToNextEpisode = null,
                     )
                 }
-                sendEffect(PlayerUiEffect.ShowToast(lockStatus.message ?: "Next episode is locked."))
+                sendEffect(PlayerUiEffect.ShowToast(lockStatus.message ?: "Sonraki bölüm kilitli."))
                 return
             }
             loadEpisode(nextEpisode, isNextEpisodeTransition = true)
@@ -1506,7 +1506,7 @@ class EmbeddedPlayerViewModel(
                     countdownToNextEpisode = null,
                 )
             }
-            sendEffect(PlayerUiEffect.ShowToast("No next episode found"))
+            sendEffect(PlayerUiEffect.ShowToast("Sonraki bölüm yok"))
         }
     }
 
@@ -1534,7 +1534,7 @@ class EmbeddedPlayerViewModel(
                     countdownToNextEpisode = null,
                 )
             }
-            sendEffect(PlayerUiEffect.ShowToast("No previous episode found"))
+            sendEffect(PlayerUiEffect.ShowToast("Önceki bölüm yok"))
         }
     }
 }

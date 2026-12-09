@@ -484,7 +484,7 @@ class SearchViewModel(
             } catch (e: kotlinx.coroutines.CancellationException) {
                 throw e
             } catch (e: Throwable) {
-                DesktopErrorReporter.report("Search failed", e)
+                DesktopErrorReporter.report("Arama başarısız", e)
             } finally {
                 updateState { copy(isLoadingSearch = false) }
             }

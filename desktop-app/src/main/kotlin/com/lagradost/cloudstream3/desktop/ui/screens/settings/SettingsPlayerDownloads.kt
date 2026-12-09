@@ -150,9 +150,9 @@ fun SettingsPlayerDownloadsScreen(viewModel: SettingsViewModel) {
                 subtitle = "Ask 'Are you still watching?' when consecutive episodes play without user interaction",
                 options = listOf(
                     "3" to "After 3 Episodes (Recommended)",
-                    "2" to "After 2 Episodes",
-                    "4" to "After 4 Episodes",
-                    "0" to "Off (Never Prompt)",
+                    "2" to "2 bölümden sonra",
+                    "4" to "4 bölümden sonra",
+                    "0" to "Kapalı (hiç sorma)",
                 ),
                 uiState = uiState,
                 onEvent = viewModel::onEvent,

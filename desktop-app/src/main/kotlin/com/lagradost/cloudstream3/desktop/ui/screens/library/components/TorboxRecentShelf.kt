@@ -96,7 +96,7 @@ internal fun TorboxRecentCard(
 
     val cleanTitle = cleanItemTitle(history.showName)
     val epLabel = history.episodeName?.takeIf { it.isNotBlank() && it != history.showName }
-        ?: if (history.episode != null) "Episode ${history.episode}" else null
+        ?: if (history.episode != null) "Bölüm ${history.episode}" else null
 
     Card(
         shape = cardShape,
@@ -208,7 +208,7 @@ internal fun TorboxRecentCard(
                         tint = MaterialTheme.colorScheme.primary,
                     )
                     Text(
-                        text = if (isCompleted) "Replay" else "Resume",
+                        text = if (isCompleted) "Replay" else "Devam et",
                         style = MaterialTheme.typography.labelSmall,
                         fontWeight = FontWeight.SemiBold,
                         color = MaterialTheme.colorScheme.primary,

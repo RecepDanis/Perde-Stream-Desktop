@@ -1938,7 +1938,7 @@ private fun ReaderShortcutsOverlay(
                             onClick = onClose,
                             modifier = Modifier.size(32.dp).focusRequester(closeFocusRequester),
                         ) {
-                            Icon(Icons.Default.Close, contentDescription = "Close", modifier = Modifier.size(16.dp))
+                            Icon(Icons.Default.Close, contentDescription = "Kapat", modifier = Modifier.size(16.dp))
                         }
                     }
                     HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.25f))

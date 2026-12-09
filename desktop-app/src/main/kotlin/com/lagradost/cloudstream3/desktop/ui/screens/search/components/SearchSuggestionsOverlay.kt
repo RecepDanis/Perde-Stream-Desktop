@@ -116,7 +116,7 @@ fun SearchSuggestionsOverlay(
                         ) {
                             Icon(
                                 Icons.AutoMirrored.Filled.ArrowBack,
-                                contentDescription = "Fill search text",
+                                contentDescription = "Aranacak bir şey yaz",
                                 modifier = Modifier.size(16.dp).graphicsLayer(rotationZ = 135f),
                                 tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f),
                             )

@@ -146,7 +146,7 @@ fun FullCastDialog(
                     trailingIcon = {
                         if (searchQuery.isNotEmpty()) {
                             com.lagradost.cloudstream3.desktop.ui.components.DesktopIconButton(onClick = { searchQuery = "" }, modifier = Modifier.size(24.dp)) {
-                                Icon(Icons.Default.Clear, contentDescription = "Clear", modifier = Modifier.size(14.dp))
+                                Icon(Icons.Default.Clear, contentDescription = "Temizle", modifier = Modifier.size(14.dp))
                             }
                         }
                     },
@@ -167,7 +167,7 @@ fun FullCastDialog(
                     onClick = onDismissRequest,
                     modifier = Modifier.size(36.dp),
                 ) {
-                    Icon(Icons.Default.Close, contentDescription = "Close", tint = MaterialTheme.colorScheme.onSurface)
+                    Icon(Icons.Default.Close, contentDescription = "Kapat", tint = MaterialTheme.colorScheme.onSurface)
                 }
             }
 

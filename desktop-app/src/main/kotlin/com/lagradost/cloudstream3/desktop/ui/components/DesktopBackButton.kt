@@ -40,7 +40,7 @@ import com.lagradost.cloudstream3.desktop.ui.theme.LocalDesktopButtonShapes
 fun DesktopBackButton(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
-    contentDescription: String = "Back",
+    contentDescription: String = "Geri",
 ) {
     val interactionSource = remember { MutableInteractionSource() }
     val isHovered by interactionSource.collectIsHoveredAsState()
@@ -108,7 +108,7 @@ fun DesktopBackButton(
 fun DesktopInlineBackButton(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
-    label: String = "Back",
+    label: String = "Geri",
 ) {
     val interactionSource = remember { MutableInteractionSource() }
     val isFocused by interactionSource.collectIsKeyboardFocusedAsState()

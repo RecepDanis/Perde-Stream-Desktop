@@ -43,7 +43,7 @@ fun PlaybackControls(
             GlassIconButton(
                 onClick = onSkipPrevious,
                 icon = Icons.Default.SkipPrevious,
-                contentDescription = "Previous Episode",
+                contentDescription = "Önceki bölüm",
             )
             Spacer(modifier = Modifier.width(24.dp))
         }
@@ -52,7 +52,7 @@ fun PlaybackControls(
         GlassIconButton(
             onClick = { playerState.seekBy(-10000L) },
             icon = Icons.Default.Replay10,
-            contentDescription = "Skip back 10s",
+            contentDescription = "10 sn geri",
         )
 
         Spacer(modifier = Modifier.width(36.dp))
@@ -95,7 +95,7 @@ fun PlaybackControls(
             } else {
                 Icon(
                     imageVector = if (isPaused) Icons.Default.PlayArrow else Icons.Default.Pause,
-                    contentDescription = if (isPaused) "Play" else "Pause",
+                    contentDescription = if (isPaused) "Oynat" else "Duraklat",
                     tint = Color.White,
                     modifier = Modifier.size(40.dp),
                 )
@@ -108,7 +108,7 @@ fun PlaybackControls(
         GlassIconButton(
             onClick = { playerState.seekBy(10000L) },
             icon = Icons.Default.Forward10,
-            contentDescription = "Skip forward 10s",
+            contentDescription = "10 sn ileri",
         )
 
         if (onSkipNext != null) {
@@ -116,7 +116,7 @@ fun PlaybackControls(
             GlassIconButton(
                 onClick = onSkipNext,
                 icon = Icons.Default.SkipNext,
-                contentDescription = "Next Episode",
+                contentDescription = "Sonraki bölüm",
             )
         }
     }

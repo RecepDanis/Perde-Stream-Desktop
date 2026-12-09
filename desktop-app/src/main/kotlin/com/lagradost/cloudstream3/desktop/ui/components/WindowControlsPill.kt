@@ -122,7 +122,7 @@ fun FullscreenToggleButton(
                 shadowElevation = 6.dp,
             ) {
                 Text(
-                    text = if (isFullscreen) "Exit Full Screen (Esc / F11)" else "Full Screen (F11)",
+                    text = if (isFullscreen) "Tam ekrandan çık (Esc / F11)" else "Tam ekran (F11)",
                     modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
                     style = MaterialTheme.typography.labelSmall,
                     color = theme.TextPrimary,
@@ -188,7 +188,7 @@ fun FullscreenToggleButton(
                 ) { targetFullscreen ->
                     Icon(
                         imageVector = if (targetFullscreen) Icons.Default.FullscreenExit else Icons.Default.Fullscreen,
-                        contentDescription = if (targetFullscreen) "Exit Full Screen" else "Full Screen",
+                        contentDescription = if (targetFullscreen) "Tam ekrandan çık" else "Tam ekran",
                         tint = when {
                             isHovered || targetFullscreen -> if (isLightMode) theme.TextPrimary else Color.White
                             else -> if (isLightMode) theme.TextMuted else Color.White.copy(alpha = 0.85f)
@@ -246,7 +246,7 @@ fun TopBarProviderPill(
             }
         }
         activeProviders.size == 1 -> activeProviders.first().substringAfter("::")
-        activeProviders.size > 1 -> "Multi-Provider"
+        activeProviders.size > 1 -> if (com.lagradost.cloudstream3.desktop.perde.Perde.karisikAcik) "Karışık" else "Çoklu kaynak"
         else -> "Select Provider"
     }
 
@@ -352,7 +352,7 @@ fun TopBarProviderPill(
                     ) {
                         Icon(
                             PremiumIcons.Extensions,
-                            contentDescription = "Providers",
+                            contentDescription = "Kaynaklar",
                             tint = if (isHovered) (if (isLightMode) theme.TextPrimary else Color.White) else (if (isLightMode) theme.TextMuted else Color.White.copy(alpha = 0.75f)),
                             modifier = Modifier.size(15.dp),
                         )

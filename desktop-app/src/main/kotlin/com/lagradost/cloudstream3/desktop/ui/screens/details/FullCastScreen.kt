@@ -81,9 +81,9 @@ fun FullCastScreen(
                     Column(modifier = Modifier.weight(1f).padding(end = 24.dp)) {
                         val hasMultipleSeasons = uiState.availableSeasons.size > 1
                         val titleText = if (hasMultipleSeasons && uiState.activeSeason != null) {
-                            if (uiState.activeSeason == 0) "Specials Cast & Crew" else "Season ${uiState.activeSeason} Cast & Crew"
+                            if (uiState.activeSeason == 0) "Özel bölüm oyuncu ve ekibi" else "Season ${uiState.activeSeason} Cast & Crew"
                         } else {
-                            "Full Cast & Crew"
+                            "Tüm oyuncular ve ekip"
                         }
                         Text(
                             text = titleText,
@@ -124,7 +124,7 @@ fun FullCastScreen(
                                 com.lagradost.cloudstream3.desktop.ui.components.DesktopIconButton(onClick = { viewModel.onEvent(FullCastUiEvent.OnUpdateSearchQuery("")) }) {
                                     Icon(
                                         Icons.Default.Clear,
-                                        contentDescription = "Clear search",
+                                        contentDescription = "Aramayı temizle",
                                         tint = MaterialTheme.colorScheme.onSurfaceVariant,
                                         modifier = Modifier.size(18.dp),
                                     )
@@ -225,7 +225,7 @@ fun FullCastScreen(
                                     horizontalArrangement = Arrangement.spacedBy(6.dp),
                                 ) {
                                     Text(
-                                        text = if (uiState.activeSeason != null) "Season ${uiState.activeSeason}" else "All Seasons",
+                                        text = if (uiState.activeSeason != null) "Season ${uiState.activeSeason}" else "Tüm sezonlar",
                                         style = MaterialTheme.typography.labelLarge,
                                         fontWeight = FontWeight.SemiBold,
                                         color = MaterialTheme.colorScheme.onSurface,
@@ -251,7 +251,7 @@ fun FullCastScreen(
                                 )
                                 uiState.availableSeasons.forEach { s ->
                                     DropdownMenuItem(
-                                        text = { Text(if (s == 0) "Specials" else "Season $s") },
+                                        text = { Text(if (s == 0) "Özel bölümler" else "$s. sezon") },
                                         onClick = {
                                             seasonMenuExpanded = false
                                             viewModel.onEvent(FullCastUiEvent.OnSelectSeason(s))

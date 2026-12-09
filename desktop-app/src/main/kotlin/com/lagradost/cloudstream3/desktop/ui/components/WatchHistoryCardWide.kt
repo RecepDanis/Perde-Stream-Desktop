@@ -134,9 +134,9 @@ fun WatchHistoryCardWide(
         } else if (isNewSeason) {
             "New Season"
         } else if (isNewEpisode) {
-            "New Episode"
+            "Yeni bölüm"
         } else if (isUpNext) {
-            "Up Next"
+            "Sıradaki"
         } else {
             null
         }
@@ -266,7 +266,7 @@ fun WatchHistoryCardWide(
                     // NEW EPISODE / NEW SEASON Badge Overlay
                     if (isNewSeason || isNewEpisode) {
                         val badgeBg = if (isNewSeason) Color(0xFFB45309) else Color(0xFF1D4ED8)
-                        val badgeLabel = if (isNewSeason) "NEW SEASON" else "NEW EPISODE"
+                        val badgeLabel = if (isNewSeason) "YENİ SEZON" else "YENİ BÖLÜM"
                         Surface(
                             shape = RoundedCornerShape(4.dp),
                             color = badgeBg,
@@ -305,7 +305,7 @@ fun WatchHistoryCardWide(
                                 Box(contentAlignment = Alignment.Center) {
                                     Icon(
                                         imageVector = Icons.Filled.PlayArrow,
-                                        contentDescription = "Play",
+                                        contentDescription = "Oynat",
                                         tint = Color.White,
                                         modifier = Modifier.size(26.dp),
                                     )

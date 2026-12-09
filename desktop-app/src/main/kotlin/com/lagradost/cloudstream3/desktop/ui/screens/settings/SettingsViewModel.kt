@@ -492,7 +492,7 @@ class SettingsViewModel : BaseMviViewModel<SettingsUiState, SettingsUiEvent, Set
                 }
                 sendEffect(SettingsUiEffect.ShowToast(msg))
             } catch (e: Exception) {
-                val msg = "Backup failed: ${e.message}"
+                val msg = "Yedekleme başarısız: ${e.message}"
                 updateState {
                     copy(
                         backupState = backupState.copy(
@@ -661,7 +661,7 @@ class SettingsViewModel : BaseMviViewModel<SettingsUiState, SettingsUiEvent, Set
                 }
             } catch (e: Exception) {
                 updateState { copy(updateCheckState = updateCheckState.copy(isChecking = false)) }
-                sendEffect(SettingsUiEffect.ShowToast("Update check failed: ${e.message}", isError = true))
+                sendEffect(SettingsUiEffect.ShowToast("Güncelleme denetlenemedi: ${e.message}", isError = true))
             }
         }
     }
@@ -706,7 +706,7 @@ class SettingsViewModel : BaseMviViewModel<SettingsUiState, SettingsUiEvent, Set
                     copy(
                         engineState = engineState.copy(
                             isCheckingUpdates = false,
-                            updateFeedback = "Failed to check update: ${e.message}",
+                            updateFeedback = "Güncelleme denetlenemedi: ${e.message}",
                         ),
                     )
                 }
@@ -996,7 +996,7 @@ class SettingsViewModel : BaseMviViewModel<SettingsUiState, SettingsUiEvent, Set
                 sendEffect(SettingsUiEffect.ShowToast("Download directory updated"))
             } catch (e: Exception) {
                 AppLogger.e("DownloadSettings", "Failed to update download directory", e)
-                sendEffect(SettingsUiEffect.ShowToast("Failed to set directory: ${e.message}", isError = true))
+                sendEffect(SettingsUiEffect.ShowToast("Klasör ayarlanamadı: ${e.message}", isError = true))
             }
         }
     }
@@ -1010,7 +1010,7 @@ class SettingsViewModel : BaseMviViewModel<SettingsUiState, SettingsUiEvent, Set
                 sendEffect(SettingsUiEffect.ShowToast("Screenshot directory updated"))
             } catch (e: Exception) {
                 AppLogger.e("ScreenshotSettings", "Failed to update screenshot directory", e)
-                sendEffect(SettingsUiEffect.ShowToast("Failed to set directory: ${e.message}", isError = true))
+                sendEffect(SettingsUiEffect.ShowToast("Klasör ayarlanamadı: ${e.message}", isError = true))
             }
         }
     }

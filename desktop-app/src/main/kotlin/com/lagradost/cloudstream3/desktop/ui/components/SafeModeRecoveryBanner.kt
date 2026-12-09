@@ -50,7 +50,7 @@ fun SafeModeRecoveryBanner(
             ) {
                 Icon(
                     imageVector = Icons.Default.Warning,
-                    contentDescription = "Safe Mode",
+                    contentDescription = "Güvenli mod",
                     tint = MaterialTheme.colorScheme.onErrorContainer,
                     modifier = Modifier.size(20.dp),
                 )
@@ -106,7 +106,7 @@ fun SafeModeRecoveryBanner(
                 ) {
                     Icon(
                         imageVector = Icons.Default.Close,
-                        contentDescription = "Dismiss",
+                        contentDescription = "Kapat",
                         tint = MaterialTheme.colorScheme.onErrorContainer,
                         modifier = Modifier.size(16.dp),
                     )

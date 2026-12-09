@@ -199,7 +199,7 @@ internal fun EditTextNode(view: android.widget.EditText, labelText: String? = nu
                         ) {
                             Icon(
                                 imageVector = Icons.Default.Close,
-                                contentDescription = "Clear",
+                                contentDescription = "Temizle",
                                 modifier = Modifier.size(16.dp),
                                 tint = MaterialTheme.colorScheme.onSurfaceVariant,
                             )

@@ -131,7 +131,7 @@ fun EpisodeListItem(
         val hasCachedLinks = com.lagradost.cloudstream3.desktop.ui.screens.player.LinkCache.get(ep.data) != null
         if (isEpisodeLocked && !hasCachedLinks) {
             if (releaseStatus.isMissingFromProvider) {
-                val msg = releaseStatus.statusBadgeText ?: "Episode is not available on ${currentProvider.name}."
+                val msg = releaseStatus.statusBadgeText ?: "Bu bölüm ${currentProvider.name} kaynağında yok."
                 com.lagradost.cloudstream3.desktop.ui.components.AppToastManager.showWarning(msg)
             } else {
                 val dateText = releaseStatus.formattedDate ?: releaseStatus.statusBadgeText ?: "a future date"
@@ -343,7 +343,7 @@ fun EpisodeListItem(
                         ) {
                             Icon(
                                 Icons.Default.PlayArrow,
-                                contentDescription = "Play",
+                                contentDescription = "Oynat",
                                 tint = Color.White,
                                 modifier = Modifier.size(30.dp),
                             )
@@ -381,7 +381,7 @@ fun EpisodeListItem(
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 val epLabel = ep.episode?.let { epNum ->
-                    if (ep.season != null) "S${ep.season} E$epNum" else "Ep $epNum"
+                    if (ep.season != null) "S${ep.season} B$epNum" else "Bölüm $epNum"
                 }
                 if (epLabel != null || runTimeStr != null || formattedDate != null) {
                     @OptIn(ExperimentalLayoutApi::class)
@@ -440,7 +440,7 @@ fun EpisodeListItem(
                     horizontalArrangement = Arrangement.spacedBy(10.dp),
                 ) {
                     Text(
-                        text = if (shouldHideSpoilers) "Episode title hidden" else finalTitle,
+                        text = if (shouldHideSpoilers) "Bölüm adı gizli" else finalTitle,
                         style = MaterialTheme.typography.titleMedium.copy(fontSize = 20.sp, fontWeight = FontWeight.Bold),
                         color = if (isEpisodeLocked) {
                             Color.White.copy(alpha = 0.75f)
@@ -468,9 +468,9 @@ fun EpisodeListItem(
                 Box(modifier = Modifier.widthIn(max = 750.dp)) {
                     Text(
                         text = when {
-                            shouldHideSpoilers -> "Description hidden by Anti-spoiler."
+                            shouldHideSpoilers -> "Açıklama gizli (sürpriz bozmasın)."
                             hasDesc -> cleanDesc
-                            else -> "No description available for this episode."
+                            else -> "Bu bölümün açıklaması yok."
                         },
                         style = MaterialTheme.typography.bodySmall.copy(fontSize = 14.sp, lineHeight = 21.5.sp),
                         color = Color.White.copy(alpha = if (hasDesc && !shouldHideSpoilers) 0.78f else 0.45f),
@@ -516,7 +516,7 @@ fun EpisodeListItem(
                     ) {
                         Icon(
                             Icons.Default.Check,
-                            contentDescription = "Watched",
+                            contentDescription = "İzlendi",
                             tint = Color.White,
                             modifier = Modifier.size(16.dp),
                         )

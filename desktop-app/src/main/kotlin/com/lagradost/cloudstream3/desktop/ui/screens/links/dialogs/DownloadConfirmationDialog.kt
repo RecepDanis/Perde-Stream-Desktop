@@ -130,7 +130,7 @@ fun DownloadConfirmationDialog(
                 ) {
                     Icon(
                         Icons.Default.Close,
-                        contentDescription = "Close",
+                        contentDescription = "Kapat",
                         modifier = Modifier.size(18.dp),
                         tint = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -197,10 +197,10 @@ fun DownloadConfirmationDialog(
                             if (epName != null) {
                                 "Season ${history.season} • Episode ${history.episode} — $epName"
                             } else {
-                                "Season ${history.season} • Episode ${history.episode}"
+                                "${history.season}. sezon • ${history.episode}. bölüm"
                             }
                         } else if (history.episode != null) {
-                            "Episode ${history.episode}"
+                            "Bölüm ${history.episode}"
                         } else {
                             "Feature Film"
                         }

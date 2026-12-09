@@ -241,7 +241,7 @@ fun UpdateHistoryTab(
                                 val badgeBg = if (isSuccess) Color(0xFF4CAF50).copy(alpha = 0.14f) else MaterialTheme.colorScheme.error.copy(alpha = 0.14f)
                                 val badgeBorder = if (isSuccess) Color(0xFF4CAF50).copy(alpha = 0.35f) else MaterialTheme.colorScheme.error.copy(alpha = 0.35f)
                                 val badgeColor = if (isSuccess) Color(0xFF4CAF50) else MaterialTheme.colorScheme.error
-                                val badgeText = if (isSuccess) "Updated" else "Failed"
+                                val badgeText = if (isSuccess) "Güncellendi" else "Failed"
 
                                 DesktopBadgePill(
                                     text = badgeText,

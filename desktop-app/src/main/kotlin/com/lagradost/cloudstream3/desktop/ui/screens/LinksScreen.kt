@@ -159,8 +159,8 @@ fun LinksSidePanel(
                     coroutineScope.launch {
                         val result = vlcPlayer.play(effect.link, effect.displayTitle, effect.subtitles, effect.startMs)
                         if (!result.isSuccess) {
-                            viewModel.onEvent(LinksUiEvent.OnStatusTextChanged("Could not start player."))
-                            viewModel.onEvent(LinksUiEvent.OnPlayerLaunchFinished("Could not start player."))
+                            viewModel.onEvent(LinksUiEvent.OnStatusTextChanged("Oynatıcı başlatılamadı."))
+                            viewModel.onEvent(LinksUiEvent.OnPlayerLaunchFinished("Oynatıcı başlatılamadı."))
                         } else {
                             viewModel.onEvent(LinksUiEvent.OnPlayerLaunchFinished(null))
                         }
@@ -441,7 +441,7 @@ fun LinksSidePanel(
             val isVlcError = vlcState.error != null
             if (autoPlay && isVlcError && currentIndex != -1 && currentIndex + 1 < filteredLinks.size) {
                 val nextLink = filteredLinks[currentIndex + 1]
-                viewModel.onEvent(LinksUiEvent.OnStatusTextChanged("Link failed. Auto-trying next: ${nextLink.name}"))
+                viewModel.onEvent(LinksUiEvent.OnStatusTextChanged("Bağlantı açılmadı. Sıradaki deneniyor: ${nextLink.name}"))
                 viewModel.onEvent(LinksUiEvent.OnSetEmbeddedError(null))
                 viewModel.onEvent(LinksUiEvent.OnPlayerLaunchFinished(null))
                 delay(800)
@@ -459,7 +459,7 @@ fun LinksSidePanel(
                 )
             } else {
                 viewModel.onEvent(LinksUiEvent.OnPlayerLaunchFinished(errorMessage))
-                viewModel.onEvent(LinksUiEvent.OnStatusTextChanged("Playback failed: $errorMessage"))
+                viewModel.onEvent(LinksUiEvent.OnStatusTextChanged("Oynatılamadı: $errorMessage"))
                 viewModel.onEvent(LinksUiEvent.OnSetEmbeddedError(null))
             }
         }
@@ -603,7 +603,7 @@ fun LinksSidePanel(
                                 if (link.url.isNotBlank()) {
                                     val selection = java.awt.datatransfer.StringSelection(link.url)
                                     java.awt.Toolkit.getDefaultToolkit().systemClipboard.setContents(selection, selection)
-                                    viewModel.onEvent(LinksUiEvent.OnStatusTextChanged("URL copied to clipboard."))
+                                    viewModel.onEvent(LinksUiEvent.OnStatusTextChanged("Adres panoya kopyalandı."))
                                 }
                             },
                         )
@@ -626,7 +626,7 @@ fun LinksSidePanel(
                 onConfirmP2pDisclaimer = {
                     showP2pDisclaimer = false
                     viewModel.onEvent(LinksUiEvent.OnP2pEnabledChanged(true))
-                    AppToastManager.showSuccess("P2P Torrent Streaming enabled")
+                    AppToastManager.showSuccess("P2P torrent yayını açıldı")
                     if (!DesktopTorrentEngine.binary.isInstalled()) {
                         showTorrServerInstall = true
                     } else {
@@ -643,7 +643,7 @@ fun LinksSidePanel(
                 },
                 onTorrServerInstalled = {
                     showTorrServerInstall = false
-                    AppToastManager.showSuccess("TorrServer installed successfully")
+                    AppToastManager.showSuccess("TorrServer kuruldu")
                     pendingTorrentLink?.let { (link, isDownload) ->
                         handleConfirmedTorrentAction(link, isDownload)
                     }

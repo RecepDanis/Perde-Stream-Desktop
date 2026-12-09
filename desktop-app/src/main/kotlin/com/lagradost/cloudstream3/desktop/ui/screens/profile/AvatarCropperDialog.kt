@@ -114,7 +114,7 @@ fun AvatarCropperDialog(
                     CircularProgressIndicator(modifier = Modifier.size(36.dp))
                 } else if (uiState.loadError != null) {
                     Text(
-                        text = uiState.loadError ?: "Error",
+                        text = uiState.loadError ?: "Hata",
                         color = MaterialTheme.colorScheme.error,
                         style = MaterialTheme.typography.bodySmall,
                         modifier = Modifier.padding(16.dp),

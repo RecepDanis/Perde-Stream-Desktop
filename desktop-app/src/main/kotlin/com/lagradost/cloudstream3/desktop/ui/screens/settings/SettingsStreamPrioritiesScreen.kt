@@ -64,7 +64,7 @@ fun SettingsStreamPrioritiesScreen(
             Qualities.P1440.value to "1440p (QHD)",
             Qualities.P1080.value to "1080p (Full HD)",
             Qualities.P720.value to "720p (HD)",
-            0 to "Auto (Adaptive Stream)",
+            0 to "Otomatik (uyarlanır)",
             Qualities.P480.value to "480p (SD)",
             Qualities.P360.value to "360p (Low)",
             Qualities.P240.value to "240p (Very Low)",
@@ -372,7 +372,7 @@ internal fun StreamPriorityRow(
                     enabled = priority > minPriority,
                     modifier = Modifier.size(32.dp),
                 ) {
-                    Icon(Icons.Default.Remove, contentDescription = "Decrease", modifier = Modifier.size(18.dp))
+                    Icon(Icons.Default.Remove, contentDescription = "Azalt", modifier = Modifier.size(18.dp))
                 }
 
                 Surface(
@@ -594,7 +594,7 @@ internal fun PriorityStackManager(
                                 ) {
                                     Icon(
                                         imageVector = Icons.Default.DragHandle,
-                                        contentDescription = "Drag to reorder",
+                                        contentDescription = "Sıralamak için sürükle",
                                         tint = if (isDraggingThis) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
                                         modifier = Modifier.size(20.dp),
                                     )
@@ -621,7 +621,7 @@ internal fun PriorityStackManager(
                                         color = MaterialTheme.colorScheme.onSurface,
                                     )
                                     Text(
-                                        text = if (code.isNotBlank()) "Code: $code" else "Default",
+                                        text = if (code.isNotBlank()) "Kod: $code" else "Default",
                                         style = MaterialTheme.typography.bodySmall,
                                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                                     )
@@ -634,7 +634,7 @@ internal fun PriorityStackManager(
                             ) {
                                 Icon(
                                     Icons.Default.Close,
-                                    contentDescription = "Remove",
+                                    contentDescription = "Kaldır",
                                     modifier = Modifier.size(18.dp),
                                     tint = MaterialTheme.colorScheme.error.copy(alpha = 0.8f),
                                 )

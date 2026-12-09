@@ -331,7 +331,7 @@ fun ComposeDetailsScreen(
                                 ) {
                                     Icon(
                                         imageVector = Icons.Default.Warning,
-                                        contentDescription = "Error",
+                                        contentDescription = "Hata",
                                         tint = MaterialTheme.colorScheme.error,
                                         modifier = Modifier.size(48.dp),
                                     )
@@ -694,7 +694,7 @@ internal fun DetailsContent(
                                 BoxWithConstraints(modifier = Modifier.animateItem().fillMaxWidth()) {
                                     val hPadding = if (maxWidth < 1100.dp) 24.dp else 64.dp
                                     val isMovie = data.type == TvType.Movie || data.type == TvType.AnimeMovie
-                                    val sectionTitle = if (isMovie) "Movie Details" else "Show Details"
+                                    val sectionTitle = if (isMovie) "Film ayrıntıları" else "Dizi ayrıntıları"
                                     Column(modifier = Modifier.fillMaxWidth().padding(top = 48.dp)) {
                                         Text(
                                             sectionTitle,

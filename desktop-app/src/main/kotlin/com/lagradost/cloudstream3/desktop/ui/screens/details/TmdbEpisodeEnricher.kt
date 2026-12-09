@@ -129,7 +129,7 @@ internal object TmdbEpisodeEnricher {
                     val prefix = if (isFuture) "unreleased_s${seasonNum}_e$epNum" else "synthetic_missing_s${seasonNum}_e$epNum"
                     val descWithDate = "||DATE:$epReleaseDate||${epOverview ?: ""}"
                     val synthetic = dummyApi.newEpisode(prefix) {
-                        this.name = epName ?: "Episode $epNum"
+                        this.name = epName ?: "Bölüm $epNum"
                         this.season = seasonNum
                         this.episode = epNum
                         this.posterUrl = epPoster

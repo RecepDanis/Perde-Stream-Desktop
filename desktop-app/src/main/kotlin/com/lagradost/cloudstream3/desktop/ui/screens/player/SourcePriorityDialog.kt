@@ -49,7 +49,7 @@ fun SourcePriorityDialog(
             Qualities.P1440.value to "1440p (QHD)",
             Qualities.P1080.value to "1080p (Full HD)",
             Qualities.P720.value to "720p (HD)",
-            0 to "Auto (Adaptive Stream)",
+            0 to "Otomatik (uyarlanır)",
             Qualities.P480.value to "480p (SD)",
             Qualities.P360.value to "360p (Low)",
             Qualities.P240.value to "240p (Very Low)",
@@ -100,7 +100,7 @@ fun SourcePriorityDialog(
                 }
 
                 DesktopIconButton(onClick = onDismissRequest) {
-                    Icon(Icons.Default.Close, contentDescription = "Close")
+                    Icon(Icons.Default.Close, contentDescription = "Kapat")
                 }
             }
 

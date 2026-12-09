@@ -20,6 +20,7 @@ import com.lagradost.common.logging.AppLogger
 import com.lagradost.common.storage.DesktopDataStore
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -46,25 +47,56 @@ object Perde {
 
     @Volatile
     private var karisikYapildi = false
+    private var karisikIs: Job? = null
+    private const val SON_KEY = "perde_karisik_son"
 
     val karisikAcik: Boolean get() = DesktopDataStore.getKey<Boolean>(KARISIK_KEY) != false
 
-    /** Ana sayfa açılınca bir kez (uygulama başına): Karışık açıksa rastgele kaynaklar seçilir. */
+    /**
+     * Ana sayfa açılınca bir kez (uygulama başına): Karışık açıksa rastgele kaynaklar seçilir.
+     * Eklentiler açılışta tek tek yüklendiği için liste 4 sn durulunca seçilir; yoksa hep ilk yüklenen
+     * birkaç kaynak gelirdi.
+     */
     fun karisikIlkAcilis(providers: List<MainAPI>) {
         if (karisikYapildi || providers.isEmpty() || !karisikAcik) return
-        karisikYapildi = true
-        karisikSec(providers)
+        karisikIs?.cancel()
+        karisikIs = scope.launch {
+            delay(4000)
+            if (karisikYapildi) return@launch
+            karisikYapildi = true
+            karisikSec(ActiveProviderRepository.allRealProviders.value.ifEmpty { providers })
+        }
     }
 
-    fun karisikSec(providers: List<MainAPI>) {
-        val secilen = providers
-            .filter { it.hasMainPage && it.mainPage.isNotEmpty() }
-            .shuffled()
-            .take(KARISIK_SAYI)
-            .map { ActiveProviderRepository.getProviderKey(it) }
-        if (secilen.isEmpty()) return
+    /** Rastgele kaynaklar; son seçilenler (ve [haric]) mümkünse tekrar gelmez. */
+    fun karisikSec(providers: List<MainAPI>, haric: Set<String> = emptySet()): List<String> {
+        val adaylar = providers.filter { it.hasMainPage && it.mainPage.isNotEmpty() }
+            .map { ActiveProviderRepository.getProviderKey(it) to it }
+        if (adaylar.isEmpty()) return emptyList()
+        val son = (DesktopDataStore.getKey<List<String>>(SON_KEY) ?: emptyList()).toSet() + haric
+        val yeni = adaylar.filter { it.first !in son }.shuffled()
+        val eski = adaylar.filter { it.first in son }.shuffled()
+        val secilen = (yeni + eski).take(KARISIK_SAYI).map { it.first }
+        // Son gösterilenleri hatırla: kaynakların yarısından fazlasını tutma ki seçecek kalsın.
+        val tut = (adaylar.size / 2).coerceAtLeast(KARISIK_SAYI).coerceAtMost(60)
+        val gecmis = (secilen + (DesktopDataStore.getKey<List<String>>(SON_KEY) ?: emptyList())).distinct().take(tut)
+        DesktopDataStore.setKey(SON_KEY, gecmis)
         DesktopDataStore.setKey(KARISIK_KEY, true)
         ActiveProviderRepository.setActiveProviders(secilen)
+        return secilen
+    }
+
+    /** Keşfet: şu an gösterilenlerden başka rastgele kaynaklar. */
+    fun kesfet() {
+        val simdiki = ActiveProviderRepository.activeProviderKeys.value.toSet()
+        val secilen = karisikSec(ActiveProviderRepository.allRealProviders.value, simdiki)
+        if (secilen.isEmpty()) {
+            AppToastManager.showError("Ana sayfası olan kaynak yok. Eklentiler'den kaynak kur.")
+        } else {
+            val adlar = ActiveProviderRepository.allRealProviders.value
+                .filter { ActiveProviderRepository.getProviderKey(it) in secilen }.map { it.name }
+            AppToastManager.showSuccess("Keşfet: " + adlar.joinToString(", "), 4000L)
+        }
     }
 
     /** Kullanıcı kaynakları elle seçince Karışık kapanır (seçimi korunur). */
@@ -109,6 +141,33 @@ object Perde {
         if (plugins.isEmpty()) return
         calismadiIsaretle(plugins)
         extensionsModel().onEvent(ExtensionsUiEvent.OnUninstallPlugins(plugins))
+    }
+
+    /** Kurulu tüm eklentileri test eder, hiçbir kaynağı çalışmayanları kaldırır. */
+    fun testEtVeTemizle() {
+        if (_durum.value != null) return
+        scope.launch {
+            try {
+                _durum.value = "Test ediliyor…"
+                ActiveProviderRepository.refreshProviders()
+                val svm = SettingsSession.settingsViewModel
+                svm.onEvent(SettingsUiEvent.StartProviderTests)
+                delay(1500)
+                withTimeoutOrNull(60 * 60_000L) {
+                    svm.uiState.first { !it.providerTestState.isRunning && it.providerTestState.currentlyTestingProvider == null }
+                }
+                val sonuclar = svm.uiState.value.providerTestState.results.mapValues { it.value.success }
+                val kotu = calismayanlar(sonuclar)
+                kaldir(kotu)
+                if (kotu.isEmpty()) AppToastManager.showSuccess("Test bitti: kaldırılacak eklenti yok", 6000L)
+                else AppToastManager.showSuccess("Test bitti: ${kotu.size} çalışmayan eklenti kaldırıldı (" + kotu.joinToString(", ") { it.name } + ")", 10000L)
+            } catch (t: Throwable) {
+                AppLogger.e("Perde: test et ve temizle", t)
+                AppToastManager.showError("Test yarıda kaldı: ${t.message ?: t.javaClass.simpleName}")
+            } finally {
+                _durum.value = null
+            }
+        }
     }
 
     // ---- Dene ve kur ------------------------------------------------------------------------------

@@ -394,7 +394,7 @@ private suspend fun loadInstalledPlugins() {
         if (isQuarantined(jarFile, activeProfileId)) continue
         try {
             if (com.lagradost.cloudstream3.desktop.network.NetworkMonitor.isOnline.value) {
-                AppReadyState.updateProgress(0.76f, "Checking active extension updates...")
+                AppReadyState.updateProgress(0.76f, "Eklenti güncellemeleri denetleniyor...")
                 try {
                     DesktopRepositoryManager.checkAndApplyActivePluginUpdate(jarFile)
                 } catch (e: Throwable) {
@@ -402,7 +402,7 @@ private suspend fun loadInstalledPlugins() {
                 }
             }
 
-            AppReadyState.updateProgress(0.84f, "Mounting active extension...")
+            AppReadyState.updateProgress(0.84f, "Etkin eklenti yükleniyor...")
             val currentJar = ProfileExtensionStore.getActiveExtensionFiles(activeProfileId)
                 .firstOrNull { current ->
                     ProfileExtensionStore.getEntryForJar(current, activeProfileId)?.internalName

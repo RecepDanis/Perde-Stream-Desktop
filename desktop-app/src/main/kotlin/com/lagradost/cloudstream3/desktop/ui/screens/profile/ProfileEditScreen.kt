@@ -157,7 +157,7 @@ fun ProfileEditScreen(
             },
             dismissButton = {
                 DesktopTextButton(onClick = { viewModel.onEvent(ProfileEditUiEvent.DismissDelete) }) {
-                    Text("Cancel")
+                    Text("Vazgeç")
                 }
             },
         )
@@ -607,7 +607,7 @@ private fun ProfileIdentityAndAccessPanel(
                         contentPadding = PaddingValues(horizontal = 16.dp, vertical = 0.dp),
                         modifier = Modifier.weight(1f).height(40.dp),
                     ) {
-                        Text("Cancel", fontWeight = FontWeight.SemiBold, maxLines = 1)
+                        Text("Vazgeç", fontWeight = FontWeight.SemiBold, maxLines = 1)
                     }
                     DesktopButton(
                         onClick = { onEvent(ProfileEditUiEvent.SaveProfile) },

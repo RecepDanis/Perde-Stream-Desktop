@@ -109,14 +109,6 @@ suspend fun initPlugins() {
             AppLogger.w("Perde: TurkSinema deposu eklenemedi: ${t.message}")
         }
         try {
-            if (DesktopDataStore.getKey<Boolean>("perde_turksinema_eklendi") != true) {
-                DesktopDataStore.setKey("perde_turksinema_eklendi", true)
-                DesktopRepositoryManager.addRepositoryFromInput("https://raw.githubusercontent.com/Wiojelt/TurkSinema/main/repo.json")
-            }
-        } catch (t: Throwable) {
-            AppLogger.w("Perde: TurkSinema deposu eklenemedi: ${t.message}")
-        }
-        try {
             loadClonedSites()
         } catch (t: Throwable) {
             AppLogger.e("Failed during loadClonedSites()", t)
@@ -301,7 +293,7 @@ fun handlePermanentPluginFailure(
     val internalName = entry?.internalName
         ?: manifest?.get("internalName")?.toString()?.takeIf { it.isNotBlank() }
 
-    AppToastManager.showError("Failed to load '$displayName': ${ExtensionRetryUtils.formatFailureMessage(error)}")
+    AppToastManager.showError("'$displayName' yüklenemedi: ${ExtensionRetryUtils.formatFailureMessage(error)}")
     PluginFailureState.reportFailure(displayName, jarFile, error, profileId, internalName)
 }
 
@@ -359,14 +351,14 @@ private suspend fun mountPluginWithRetryAndDiagnostics(
         } else {
             AppLogger.w("Transient load failure for ${jarFile.name}: ${e.errorMessage}")
             AppToastManager.showError(
-                "Failed to load '$displayName': ${ExtensionRetryUtils.formatFailureMessage(e.errorMessage)}",
+                "'$displayName' yüklenemedi: ${ExtensionRetryUtils.formatFailureMessage(e.errorMessage)}",
             )
         }
         false
     } catch (e: TimeoutCancellationException) {
         unloadHalfMountedPlugin(jarFile)
         AppLogger.w("Load timed out for ${jarFile.name} after ${timeoutMs}ms")
-        AppToastManager.showError("Failed to load '$displayName': Initialization timed out")
+        AppToastManager.showError("'$displayName' yüklenemedi: başlatma zaman aşımına uğradı")
         false
     } catch (e: CancellationException) {
         throw e
@@ -374,7 +366,7 @@ private suspend fun mountPluginWithRetryAndDiagnostics(
         unloadHalfMountedPlugin(jarFile)
         AppLogger.e("Failed to load plugin ${jarFile.name}", e)
         AppToastManager.showError(
-            "Failed to load '$displayName': ${ExtensionRetryUtils.formatFailureReason(e)}",
+            "'$displayName' yüklenemedi: ${ExtensionRetryUtils.formatFailureReason(e)}",
         )
         false
     }
@@ -444,7 +436,7 @@ internal suspend fun loadPluginForJarOnDemand(jarFile: File): Boolean {
     }
     ExtensionUpdateCoordinator.awaitIfUpdating(waitKeys) { flight ->
         AppToastManager.showInfo(
-            "Extension '${flight.displayName}' is being updated, please wait...",
+            "'${flight.displayName}' eklentisi güncelleniyor, lütfen bekle...",
             durationMs = 4000L,
         )
     }
@@ -546,7 +538,7 @@ object PluginWarmupState {
     fun setCheckingUpdates() {
         _status.value = ExtensionStatus(
             phase = ExtensionPhase.CHECKING_UPDATES,
-            message = "Checking for extension updates...",
+            message = "Eklenti güncellemeleri denetleniyor...",
             isWarmingUp = false,
             isComplete = false,
         )
@@ -555,7 +547,7 @@ object PluginWarmupState {
     fun setUpdateInstalling(pluginName: String, oldVersion: Int, newVersion: Int) {
         _status.value = ExtensionStatus(
             phase = ExtensionPhase.UPDATE_INSTALLING,
-            message = "Updating $pluginName (v$oldVersion → v$newVersion)...",
+            message = "$pluginName güncelleniyor (v$oldVersion → v$newVersion)...",
             isWarmingUp = false,
             isComplete = false,
         )
@@ -564,7 +556,7 @@ object PluginWarmupState {
     fun setUpdateSuccess(pluginName: String, newVersion: Int) {
         _status.value = ExtensionStatus(
             phase = ExtensionPhase.UPDATE_SUCCESS,
-            message = "$pluginName updated to v$newVersion",
+            message = "$pluginName v$newVersion sürümüne güncellendi",
             isWarmingUp = false,
             isComplete = false,
         )
@@ -573,7 +565,7 @@ object PluginWarmupState {
     fun setUpdateFailed(pluginName: String) {
         _status.value = ExtensionStatus(
             phase = ExtensionPhase.UPDATE_FAILED,
-            message = "Update failed for $pluginName",
+            message = "$pluginName güncellenemedi",
             isWarmingUp = false,
             isComplete = false,
         )

@@ -570,14 +570,14 @@ fun LinksSidePanel(
                                     )
                                     Spacer(modifier = Modifier.height(16.dp))
                                     Text(
-                                        "No Streams Found",
+                                        "Yayın bulunamadı",
                                         style = MaterialTheme.typography.titleLarge,
                                         fontWeight = FontWeight.Bold,
                                         color = MaterialTheme.colorScheme.onSurface,
                                     )
                                     Spacer(modifier = Modifier.height(8.dp))
                                     Text(
-                                        "No playable links match the selected filter criteria.",
+                                        "Seçili süzgece uyan oynatılabilir bağlantı yok.",
                                         style = MaterialTheme.typography.bodyMedium,
                                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                                     )

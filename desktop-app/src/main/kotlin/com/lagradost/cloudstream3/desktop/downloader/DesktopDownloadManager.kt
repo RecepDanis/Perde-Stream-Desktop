@@ -183,10 +183,10 @@ object DesktopDownloadManager {
         if (existingTask != null) {
             val dest = File(existingTask.filePath)
             if (existingTask.status == DownloadStatus.COMPLETED && dest.exists() && dest.length() > 0) {
-                com.lagradost.cloudstream3.desktop.ui.components.AppToastManager.showInfo("'$showName' is already downloaded.")
+                com.lagradost.cloudstream3.desktop.ui.components.AppToastManager.showInfo("'$showName' zaten indirilmiş.")
                 return existingTask.id
             } else if (existingTask.status == DownloadStatus.DOWNLOADING || existingTask.status == DownloadStatus.QUEUED) {
-                com.lagradost.cloudstream3.desktop.ui.components.AppToastManager.showInfo("'$showName' is already in download queue.")
+                com.lagradost.cloudstream3.desktop.ui.components.AppToastManager.showInfo("'$showName' zaten indirme sırasında.")
                 return existingTask.id
             } else {
                 // Stale or failed record - purge old DB entry
@@ -273,7 +273,7 @@ object DesktopDownloadManager {
                     dateCompleted = null,
                 )
                 _tasks.update { it + task }
-                com.lagradost.cloudstream3.desktop.ui.components.AppToastManager.showSuccess("Added '${task.displayTitle}' (${link.quality}p) to download queue")
+                com.lagradost.cloudstream3.desktop.ui.components.AppToastManager.showSuccess("'${task.displayTitle}' (${link.quality}p) indirme sırasına eklendi")
                 dispatchNextTasks()
             } catch (e: Exception) {
                 AppLogger.e("Failed to enqueue download task: ${e.message}", e)
@@ -402,21 +402,21 @@ object DesktopDownloadManager {
                             stagingDir.deleteRecursively()
                             val finalSize = destination.length()
                             updateTaskCompleted(taskId, finalSize)
-                            com.lagradost.cloudstream3.desktop.ui.components.AppToastManager.showSuccess("Finished download: ${currentTask.displayTitle}")
+                            com.lagradost.cloudstream3.desktop.ui.components.AppToastManager.showSuccess("İndirme bitti: ${currentTask.displayTitle}")
                             AppLogger.i("DesktopDownloadManager task completed: ${currentTask.displayTitle} ($finalSize bytes)")
                         } else {
                             updateTaskStatus(taskId, DownloadStatus.FAILED, "Failed to save file to destination folder")
-                            com.lagradost.cloudstream3.desktop.ui.components.AppToastManager.showError("Failed to save '${currentTask.displayTitle}' to disk.")
+                            com.lagradost.cloudstream3.desktop.ui.components.AppToastManager.showError("'${currentTask.displayTitle}' diske kaydedilemedi.")
                         }
                     } else {
                         updateTaskStatus(taskId, DownloadStatus.FAILED, "Empty downloaded file")
-                        com.lagradost.cloudstream3.desktop.ui.components.AppToastManager.showError("Download failed: empty stream for '${currentTask.displayTitle}'")
+                        com.lagradost.cloudstream3.desktop.ui.components.AppToastManager.showError("İndirme başarısız: '${currentTask.displayTitle}' yayını boş")
                     }
                 } else if (cancelledTasks.contains(taskId)) {
                     updateTaskStatus(taskId, DownloadStatus.PAUSED)
                 } else {
                     updateTaskStatus(taskId, DownloadStatus.FAILED, "Download failed")
-                    com.lagradost.cloudstream3.desktop.ui.components.AppToastManager.showError("Download failed for '${currentTask.displayTitle}'")
+                    com.lagradost.cloudstream3.desktop.ui.components.AppToastManager.showError("'${currentTask.displayTitle}' indirilemedi")
                 }
             } catch (e: CancellationException) {
                 AppLogger.d("Download task $taskId cancelled/paused: ${e.message}")

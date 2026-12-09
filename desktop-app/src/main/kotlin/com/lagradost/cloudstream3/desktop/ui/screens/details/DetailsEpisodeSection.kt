@@ -282,7 +282,7 @@ fun DetailsEpisodeSection(
                                 )
                             }
                         } else {
-                            Text("No episodes available for this season", color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            Text("Bu sezonda bölüm yok", color = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
                     }
                 } else {

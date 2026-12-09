@@ -347,7 +347,7 @@ private fun PersonHeroSidebar(
                 horizontalAlignment = Alignment.Start,
             ) {
                 Text(
-                    text = "Personal Info",
+                    text = "Kişisel bilgi",
                     style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
                     color = theme.TextPrimary,
                 )
@@ -359,7 +359,7 @@ private fun PersonHeroSidebar(
                     verticalArrangement = Arrangement.spacedBy(10.dp),
                 ) {
                     if (!detail.birthday.isNullOrBlank()) {
-                        DetailRow(label = "Born", value = detail.birthday)
+                        DetailRow(label = "Doğum", value = detail.birthday)
                     }
 
                     val age = calculateAge(detail.birthday, detail.deathday)
@@ -506,7 +506,7 @@ private fun FilmographySection(
                     color = theme.TextPrimary,
                 )
                 DesktopBadgePill(
-                    text = "${detail.allCredits.size} titles",
+                    text = "${detail.allCredits.size} yapım",
                     containerColor = Color.White.copy(alpha = 0.08f),
                     contentColor = theme.TextMuted,
                     shape = RoundedCornerShape(8.dp),
@@ -566,7 +566,7 @@ private fun FilmographySection(
                     contentAlignment = Alignment.Center,
                 ) {
                     Text(
-                        text = "No credits found in this category",
+                        text = "Bu kategoride yapım yok",
                         style = MaterialTheme.typography.bodyMedium,
                         color = theme.TextMuted,
                     )
@@ -766,7 +766,7 @@ private fun FilmographyCreditCard(
         // Character / Role
         if (!credit.characterOrJob.isNullOrBlank()) {
             Text(
-                text = "as ${credit.characterOrJob}",
+                text = "${credit.characterOrJob} rolünde",
                 style = MaterialTheme.typography.bodySmall,
                 color = theme.TextMuted.copy(alpha = 0.75f),
                 maxLines = 1,

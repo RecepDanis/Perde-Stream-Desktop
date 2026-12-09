@@ -300,7 +300,7 @@ internal fun DetailsMetadataCompact(
                             shadowElevation = 6.dp,
                         ) {
                             Text(
-                                text = "Open source page in browser",
+                                text = "Kaynak sayfasını tarayıcıda aç",
                                 modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
                                 style = MaterialTheme.typography.labelSmall,
                                 color = theme.TextPrimary,
@@ -458,7 +458,7 @@ internal fun DetailsMetadataCompact(
             confirmButton = {},
             dismissButton = {
                 com.lagradost.cloudstream3.desktop.ui.components.DesktopTextButton(onClick = { isEditingStatus = false }) {
-                    Text("Cancel")
+                    Text("Vazgeç")
                 }
             },
         )

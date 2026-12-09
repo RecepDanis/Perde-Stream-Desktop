@@ -93,7 +93,7 @@ fun ComposeLibraryScreen(
             ),
             verticalSpacing = 8.dp,
             header = {
-                DesktopTabHeader(title = "Library") {
+                DesktopTabHeader(title = "Kütüphane") {
                     if (uiState.connectedTrackers.isEmpty()) {
                         DesktopOutlinedButton(
                             onClick = {
@@ -316,13 +316,13 @@ fun ComposeLibraryScreen(
                 show = true,
                 onDismissRequest = { viewModel.onEvent(LibraryUiEvent.OnDismissRemoveTrackerConfirm) },
                 title = { Text("$providerName listesinden çıkarılsın mı?") },
-                text = { Text("Remove '${entry.title}' from your $providerName list? Your local bookmarks and watch history remain untouched.") },
+                text = { Text("'${entry.title}' $providerName listesinden çıkarılsın mı? Yer imlerin ve izleme geçmişin kalır.") },
                 confirmButton = {
                     DesktopButton(
                         onClick = { viewModel.onEvent(LibraryUiEvent.OnConfirmRemoveTrackerEntry) },
                         modifier = Modifier.height(40.dp),
                     ) {
-                        Text("Remove Entry")
+                        Text("Çıkar")
                     }
                 },
                 dismissButton = {
@@ -330,7 +330,7 @@ fun ComposeLibraryScreen(
                         onClick = { viewModel.onEvent(LibraryUiEvent.OnDismissRemoveTrackerConfirm) },
                         modifier = Modifier.height(40.dp),
                     ) {
-                        Text("Cancel")
+                        Text("Vazgeç")
                     }
                 },
             )
@@ -362,7 +362,7 @@ private fun LocalBookmarksContent(
                     modifier = Modifier.padding(bottom = 12.dp),
                 )
                 Text(
-                    text = "Bookmark any movie or show from an extension to keep it saved locally with your watch progress.",
+                    text = "Bir film ya da diziyi yer imine eklersen izleme ilerlemesiyle birlikte burada saklanır.",
                     style = MaterialTheme.typography.bodyMedium,
                     color = theme.TextMuted,
                     modifier = Modifier.padding(bottom = 18.dp),
@@ -549,7 +549,7 @@ private fun TrackerSectionContent(
                         verticalArrangement = Arrangement.spacedBy(12.dp),
                     ) {
                         Text(
-                            text = "Your $displayName watchlist is empty.",
+                            text = "$displayName izleme listen boş.",
                             style = MaterialTheme.typography.titleMedium,
                             color = theme.TextPrimary,
                         )
@@ -557,7 +557,7 @@ private fun TrackerSectionContent(
                             onClick = { onEvent(LibraryUiEvent.OnRefreshTrackers) },
                             modifier = Modifier.height(40.dp),
                         ) {
-                            Text("Refresh $displayName")
+                            Text("$displayName yenile")
                         }
                     }
                 }

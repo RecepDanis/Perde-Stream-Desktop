@@ -25,17 +25,17 @@ fun SettingsLayoutScreen(onNavigateToSubScreen: (SettingsSubScreen) -> Unit = {}
     ) {
         SettingsHubCard(
             icon = Icons.Default.Layers,
-            title = "Details Page Layout & Sections",
-            subtitle = "Modular drag-and-drop section ordering. Show or hide trailers, cast, watch history, and content recommendations on the details page.",
-            badge = "Modular Sections",
+            title = "Ayrıntı sayfası bölümleri",
+            subtitle = "Ayrıntı sayfasındaki bölümleri sürükleyerek sırala; fragman, oyuncular, geçmiş ve önerileri göster/gizle.",
+            badge = "Bölümlü",
             onClick = { onNavigateToSubScreen(SettingsSubScreen.DETAILS_LAYOUT) },
         )
 
         SettingsHubCard(
             icon = Icons.Default.Tune,
             title = "Explore & Catalog Shelves",
-            subtitle = "Modular drag-and-drop shelf ordering for installed add-ons. Toggle categories on or off and customise shelf titles.",
-            badge = "Modular Shelves",
+            subtitle = "Eklenti raflarını sürükleyerek sırala, aç/kapat ve adlarını değiştir.",
+            badge = "Raflar",
             onClick = { onNavigateToSubScreen(SettingsSubScreen.EXPLORE_CATALOGS) },
         )
     }

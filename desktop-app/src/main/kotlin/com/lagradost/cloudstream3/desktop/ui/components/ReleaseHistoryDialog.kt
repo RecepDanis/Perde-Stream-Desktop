@@ -97,7 +97,7 @@ fun ReleaseHistoryDialog(
                             color = MaterialTheme.colorScheme.onSurface,
                         )
                         Text(
-                            text = "Browse official GitHub releases. Rollback to any prior release or update forward.",
+                            text = "GitHub sürümlerine göz at. Eski bir sürüme dönebilir ya da güncelleyebilirsin.",
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
@@ -147,7 +147,7 @@ fun ReleaseHistoryDialog(
                     ) {
                         CircularProgressIndicator(modifier = Modifier.size(36.dp))
                         Text(
-                            "Fetching releases from GitHub...",
+                            "Sürümler GitHub'dan alınıyor...",
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
@@ -272,7 +272,7 @@ fun ReleaseHistoryDialog(
                                         Spacer(modifier = Modifier.height(2.dp))
                                         val publishedDate = release.published_at.orEmpty().substringBefore('T').ifBlank { "Unknown" }
                                         Text(
-                                            text = "Tag: ${release.tag_name} • Published: $publishedDate",
+                                            text = "Etiket: ${release.tag_name} • Yayın: $publishedDate",
                                             style = MaterialTheme.typography.bodySmall,
                                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                                         )
@@ -309,7 +309,7 @@ fun ReleaseHistoryDialog(
                                                 ) {
                                                     Icon(Icons.Default.Check, contentDescription = null, modifier = Modifier.size(16.dp))
                                                     Spacer(modifier = Modifier.width(4.dp))
-                                                    Text("Current", fontSize = 13.sp)
+                                                    Text("Şu anki", fontSize = 13.sp)
                                                 }
                                             }
                                             isNewer -> {
@@ -405,7 +405,7 @@ fun ReleaseHistoryDialog(
             onDismissRequest = { pendingRollbackRelease = null },
             title = {
                 Text(
-                    text = "Confirm Version Rollback",
+                    text = "Eski sürüme dönmeyi onayla",
                     fontWeight = FontWeight.Bold,
                 )
             },
@@ -424,12 +424,12 @@ fun ReleaseHistoryDialog(
                     },
                     colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error),
                 ) {
-                    Text("Download & Rollback", color = MaterialTheme.colorScheme.onError)
+                    Text("İndir ve geri dön", color = MaterialTheme.colorScheme.onError)
                 }
             },
             dismissButton = {
                 DesktopOutlinedButton(onClick = { pendingRollbackRelease = null }) {
-                    Text("Cancel")
+                    Text("Vazgeç")
                 }
             },
         )

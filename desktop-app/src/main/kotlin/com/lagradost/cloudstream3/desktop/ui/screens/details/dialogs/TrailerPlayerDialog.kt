@@ -169,7 +169,7 @@ fun TrailerPlayerDialog(
                                 0L
                             }
                             if (handle == 0L) {
-                                AppToastManager.showError("Could not open the trailer window.")
+                                AppToastManager.showError("Fragman penceresi açılamadı.")
                                 return@launch
                             }
                             session.ifCurrent {

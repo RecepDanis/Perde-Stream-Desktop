@@ -49,14 +49,14 @@ fun PreviewHeader(
                     color = theme.TextPrimary,
                 )
                 DesktopBadgePill(
-                    text = "Updates live",
+                    text = "Canlı güncellenir",
                     containerColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.12f),
                     contentColor = MaterialTheme.colorScheme.primary,
                     contentPadding = PaddingValues(horizontal = 6.dp, vertical = 2.dp),
                 )
             }
             Text(
-                text = "Adjust any control and watch the shelves respond instantly.",
+                text = "Bir ayarı değiştir, raflar anında değişsin.",
                 style = MaterialTheme.typography.bodySmall,
                 color = theme.TextMuted,
             )
@@ -111,13 +111,13 @@ fun PosterStudioPreview(
             Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
                     Text(
-                        text = "No preview content available",
+                        text = "Önizleme yok",
                         style = MaterialTheme.typography.titleSmall,
                         color = MaterialTheme.colorScheme.onSurface,
                     )
                     Spacer(modifier = Modifier.height(4.dp))
                     Text(
-                        text = "Install a content provider or retry loading the preview.",
+                        text = "Bir kaynak kur ya da önizlemeyi yeniden yükle.",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -135,7 +135,7 @@ fun PosterStudioPreview(
         ) {
             if (history.isNotEmpty()) {
                 CategoryRowWithHeader(
-                    title = "Continue Watching",
+                    title = "İzlemeye devam et",
                     itemCount = history.size,
                     rowContentPadding = PaddingValues(
                         horizontal = 10.dp,

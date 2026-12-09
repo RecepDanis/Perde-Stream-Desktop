@@ -56,7 +56,7 @@ fun SafeModeRecoveryBanner(
                 )
                 Column {
                     Text(
-                        text = "Safe Mode Active — Third-party plugins bypassed for crash recovery.",
+                        text = "Güvenli mod açık — eklentiler yüklenmedi.",
                         style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.SemiBold),
                         color = MaterialTheme.colorScheme.onErrorContainer,
                         fontSize = 13.sp,
@@ -97,7 +97,7 @@ fun SafeModeRecoveryBanner(
                 ) {
                     Icon(Icons.Default.Extension, contentDescription = null, modifier = Modifier.size(16.dp))
                     Spacer(Modifier.width(6.dp))
-                    Text("Manage Extensions", fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
+                    Text("Eklentileri yönet", fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
                 }
 
                 DesktopIconButton(

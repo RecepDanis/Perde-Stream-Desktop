@@ -93,7 +93,7 @@ internal fun CloudstreamRepoDetailScreen(
             },
             dismissButton = {
                 DesktopTextButton(onClick = { showRemoveRepoConfirm = false }) {
-                    Text("Cancel")
+                    Text("Vazgeç")
                 }
             },
         )
@@ -103,8 +103,8 @@ internal fun CloudstreamRepoDetailScreen(
         CloudstreamAlertDialog(
             show = true,
             onDismissRequest = { showDetailUninstallConfirm = false },
-            title = { Text("Confirm Uninstall") },
-            text = { Text("Uninstall ${selectedInstalled.size} selected extension(s) from ${repo.name}?") },
+            title = { Text("Kaldırmayı onayla") },
+            text = { Text("${repo.name} deposundan seçili ${selectedInstalled.size} eklenti kaldırılsın mı?") },
             confirmButton = {
                 DesktopTextButton(
                     onClick = {
@@ -117,11 +117,11 @@ internal fun CloudstreamRepoDetailScreen(
                         selectedDetailInternalNames = selectedDetailInternalNames - selectedInstalled.map { it.internalName }.toSet()
                     },
                 ) {
-                    Text("Uninstall", color = MaterialTheme.colorScheme.error, fontWeight = FontWeight.Bold)
+                    Text("Kaldır", color = MaterialTheme.colorScheme.error, fontWeight = FontWeight.Bold)
                 }
             },
             dismissButton = {
-                DesktopTextButton(onClick = { showDetailUninstallConfirm = false }) { Text("Cancel") }
+                DesktopTextButton(onClick = { showDetailUninstallConfirm = false }) { Text("Vazgeç") }
             },
         )
     }
@@ -266,7 +266,7 @@ internal fun CloudstreamRepoDetailScreen(
                     colors = ButtonDefaults.outlinedButtonColors(contentColor = MaterialTheme.colorScheme.error),
                     border = BorderStroke(1.dp, MaterialTheme.colorScheme.error.copy(alpha = 0.55f)),
                 ) {
-                    Text("Uninstall (${selectedInstalled.size})", fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
+                    Text("Kaldır (${selectedInstalled.size})", fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
                 }
             }
         },
@@ -274,7 +274,7 @@ internal fun CloudstreamRepoDetailScreen(
         if (repoPlugins.isEmpty()) {
             ExtensionEmptyStateCard(
                 icon = Icons.Outlined.FolderOpen,
-                title = "No plugins found",
+                title = "Eklenti bulunamadı",
                 description = if (repoSearchQuery.isBlank() && !showOnlyUninstalled) {
                     "This repository currently has no listed plugins."
                 } else {
@@ -397,7 +397,7 @@ fun RepositoriesTab(
             text = {
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text(
-                        text = "Enter a repository JSON URL or short code.",
+                        text = "Depo JSON adresini ya da kısa kodunu yaz.",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -405,7 +405,7 @@ fun RepositoriesTab(
                         value = repoUrl,
                         onValueChange = { repoUrl = it },
                         singleLine = true,
-                        placeholder = { Text("https://.../repo.json or short code") },
+                        placeholder = { Text("https://.../repo.json ya da kısa kod") },
                         modifier = Modifier
                             .fillMaxWidth()
                             .focusRequester(focusRequester)
@@ -439,7 +439,7 @@ fun RepositoriesTab(
                         repoUrl = ""
                     },
                 ) {
-                    Text("Cancel")
+                    Text("Vazgeç")
                 }
             },
         )
@@ -463,7 +463,7 @@ fun RepositoriesTab(
             },
             dismissButton = {
                 DesktopTextButton(onClick = { pendingRemoveRepo = null }) {
-                    Text("Cancel")
+                    Text("Vazgeç")
                 }
             },
         )
@@ -485,7 +485,7 @@ fun RepositoriesTab(
             onDismissRequest = { showBulkRemoveConfirm = false },
             title = { Text("${selectedRepos.size} depoyu kaldır") },
             text = {
-                Text("Remove ${selectedRepos.size} selected repositories from your profile? Plugins belonging exclusively to those repositories will also be uninstalled.")
+                Text("Seçili ${selectedRepos.size} depo kaldırılsın mı? Yalnızca bu depolardan gelen eklentiler de kaldırılır.")
             },
             confirmButton = {
                 DesktopTextButton(
@@ -499,7 +499,7 @@ fun RepositoriesTab(
                 }
             },
             dismissButton = {
-                DesktopTextButton(onClick = { showBulkRemoveConfirm = false }) { Text("Cancel") }
+                DesktopTextButton(onClick = { showBulkRemoveConfirm = false }) { Text("Vazgeç") }
             },
         )
     }
@@ -577,7 +577,7 @@ fun RepositoriesTab(
                             ) {
                                 Icon(Icons.Default.Refresh, contentDescription = null, modifier = Modifier.size(15.dp))
                                 Spacer(Modifier.width(5.dp))
-                                Text("Sync (${selectedRepos.size})", fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
+                                Text("Eşitle (${selectedRepos.size})", fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
                             }
                             DesktopOutlinedButton(
                                 onClick = { showBulkRemoveConfirm = true },
@@ -609,8 +609,8 @@ fun RepositoriesTab(
                 ExtensionEmptyStateCard(
                     icon = Icons.Outlined.FolderOpen,
                     title = "Henüz depo eklenmedi",
-                    description = "Add a repository JSON URL or short code to index and browse extensions.",
-                    actionLabel = "Add Repo",
+                    description = "Eklentilere göz atmak için bir depo JSON adresi ya da kısa kodu ekle.",
+                    actionLabel = "Depo ekle",
                     actionIcon = Icons.Default.Add,
                     onAction = { showAddRepoDialog = true },
                     modifier = Modifier.weight(1f),
@@ -618,9 +618,9 @@ fun RepositoriesTab(
             } else if (filteredRepos.isEmpty()) {
                 ExtensionEmptyStateCard(
                     icon = Icons.Outlined.FolderOpen,
-                    title = "No matching repositories",
+                    title = "Eşleşen depo yok",
                     description = "No repositories matched \"$repoFilterQuery\".",
-                    actionLabel = "Clear Filter",
+                    actionLabel = "Süzgeci temizle",
                     onAction = { repoFilterQuery = "" },
                     modifier = Modifier.weight(1f),
                 )

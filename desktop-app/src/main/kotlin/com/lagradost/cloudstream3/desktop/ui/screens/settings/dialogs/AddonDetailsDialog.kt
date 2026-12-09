@@ -115,7 +115,7 @@ fun AddonDetailsDialog(
 
                     Spacer(Modifier.height(4.dp))
                     Text(
-                        text = "Stremio Community Web Manifest",
+                        text = "Stremio manifesti",
                         style = MaterialTheme.typography.bodySmall,
                         color = Color(0xFF00B4D8),
                         fontWeight = FontWeight.SemiBold,
@@ -138,7 +138,7 @@ fun AddonDetailsDialog(
             ) {
                 Column(modifier = Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text(
-                        text = "Manifest Endpoint",
+                        text = "Manifest adresi",
                         style = MaterialTheme.typography.labelMedium,
                         fontWeight = FontWeight.SemiBold,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -180,7 +180,7 @@ fun AddonDetailsDialog(
                         ) {
                             Icon(imageVector = Icons.Default.OpenInBrowser, contentDescription = null, modifier = Modifier.size(16.dp))
                             Spacer(Modifier.width(6.dp))
-                            Text("Open")
+                            Text("Aç")
                         }
                     }
                 }
@@ -190,7 +190,7 @@ fun AddonDetailsDialog(
             if (addon.description.isNotBlank()) {
                 Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     Text(
-                        text = "Description",
+                        text = "Açıklama",
                         style = MaterialTheme.typography.titleSmall,
                         fontWeight = FontWeight.Bold,
                     )
@@ -205,7 +205,7 @@ fun AddonDetailsDialog(
             // Capabilities Overview Grid
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 Text(
-                    text = "Capabilities & Features",
+                    text = "Özellikler",
                     style = MaterialTheme.typography.titleSmall,
                     fontWeight = FontWeight.Bold,
                 )
@@ -215,7 +215,7 @@ fun AddonDetailsDialog(
                     horizontalArrangement = Arrangement.spacedBy(10.dp),
                 ) {
                     CapabilityCard(
-                        title = "Video Streams",
+                        title = "Video yayınları",
                         active = addon.providesStreams,
                         icon = Icons.Default.Bolt,
                         activeColor = MaterialTheme.colorScheme.primary,
@@ -229,7 +229,7 @@ fun AddonDetailsDialog(
                         modifier = Modifier.weight(1f),
                     )
                     CapabilityCard(
-                        title = "Metadata",
+                        title = "Bilgiler",
                         active = addon.providesMetadata,
                         icon = Icons.Default.Movie,
                         activeColor = MaterialTheme.colorScheme.tertiary,
@@ -249,7 +249,7 @@ fun AddonDetailsDialog(
             if (addon.catalogsSummary.isNotEmpty()) {
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text(
-                        text = "Provided Catalogs (${addon.catalogsSummary.size})",
+                        text = "Kataloglar (${addon.catalogsSummary.size})",
                         style = MaterialTheme.typography.titleSmall,
                         fontWeight = FontWeight.Bold,
                     )
@@ -283,7 +283,7 @@ fun AddonDetailsDialog(
                     if (addon.types.isNotEmpty()) {
                         Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                             Text(
-                                text = "Supported Media Types",
+                                text = "Desteklenen türler",
                                 style = MaterialTheme.typography.titleSmall,
                                 fontWeight = FontWeight.Bold,
                             )
@@ -298,7 +298,7 @@ fun AddonDetailsDialog(
                     if (addon.idPrefixes.isNotEmpty()) {
                         Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                             Text(
-                                text = "Supported ID Prefixes",
+                                text = "Desteklenen kimlik önekleri",
                                 style = MaterialTheme.typography.titleSmall,
                                 fontWeight = FontWeight.Bold,
                             )
@@ -323,18 +323,18 @@ fun AddonDetailsDialog(
                 DesktopTextButton(onClick = onDelete) {
                     Icon(imageVector = Icons.Default.Delete, contentDescription = null, tint = MaterialTheme.colorScheme.error)
                     Spacer(Modifier.width(6.dp))
-                    Text("Delete Addon", color = MaterialTheme.colorScheme.error)
+                    Text("Eklentiyi sil", color = MaterialTheme.colorScheme.error)
                 }
 
                 Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                     DesktopOutlinedButton(onClick = onRefresh) {
                         Icon(imageVector = Icons.Default.Refresh, contentDescription = null, modifier = Modifier.size(16.dp))
                         Spacer(Modifier.width(6.dp))
-                        Text("Refresh Manifest")
+                        Text("Manifesti yenile")
                     }
 
                     DesktopButton(onClick = onDismiss) {
-                        Text("Done")
+                        Text("Tamam")
                     }
                 }
             }

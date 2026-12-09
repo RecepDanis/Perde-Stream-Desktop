@@ -24,7 +24,7 @@ fun VideoEndedOverlay(
         verticalArrangement = Arrangement.Center,
     ) {
         Text(
-            text = "Video Ended",
+            text = "Video bitti",
             color = MaterialTheme.colorScheme.onSurface,
             style = MaterialTheme.typography.headlineMedium,
             fontWeight = FontWeight.Bold,

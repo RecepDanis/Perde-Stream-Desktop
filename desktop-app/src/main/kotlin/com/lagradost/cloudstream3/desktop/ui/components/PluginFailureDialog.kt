@@ -31,12 +31,12 @@ fun PluginFailureDialog() {
         show = true,
         onDismissRequest = { PluginFailureState.dismiss() },
         title = {
-            Text("Extension Failed to Load", fontWeight = FontWeight.Bold)
+            Text("Eklenti yüklenemedi", fontWeight = FontWeight.Bold)
         },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text(
-                    text = "The extension '${report.pluginName}' failed to initialize due to an internal bytecode or transpilation error:",
+                    text = "'${report.pluginName}' eklentisi iç bir hata yüzünden başlatılamadı:",
                     style = MaterialTheme.typography.bodyMedium,
                 )
                 Surface(
@@ -52,7 +52,7 @@ fun PluginFailureDialog() {
                     )
                 }
                 Text(
-                    text = "It has been quarantined to prevent application crashes. Would you like to uninstall this extension?",
+                    text = "Uygulama çökmesin diye devre dışı bırakıldı. Bu eklenti kaldırılsın mı?",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -103,21 +103,21 @@ fun PluginFailureDialog() {
                                 com.lagradost.runtime.loader.ExtensionLoader.filterActiveProviders()
                                 com.lagradost.cloudstream3.desktop.repo.ActiveProviderRepository.refreshProviders()
                             }
-                            AppToastManager.showSuccess("Uninstalled '${report.pluginName}'")
+                            AppToastManager.showSuccess("'${report.pluginName}' kaldırıldı")
                         } catch (t: Throwable) {
-                            AppToastManager.showError("Failed to remove extension: ${t.message}")
+                            AppToastManager.showError("Eklenti kaldırılamadı: ${t.message}")
                         }
                     }
                     PluginFailureState.dismiss()
                 },
                 colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error),
             ) {
-                Text("Uninstall Extension")
+                Text("Eklentiyi kaldır")
             }
         },
         dismissButton = {
             DesktopTextButton(onClick = { PluginFailureState.dismiss() }) {
-                Text("Keep Quarantined")
+                Text("Kapalı kalsın")
             }
         },
     )

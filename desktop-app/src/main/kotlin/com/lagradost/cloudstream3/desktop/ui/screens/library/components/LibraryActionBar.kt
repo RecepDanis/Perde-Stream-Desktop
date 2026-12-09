@@ -278,7 +278,7 @@ private fun ProviderFilterMenu(
         DesktopDropdownMenuItem(
             text = {
                 Text(
-                    "All Extensions",
+                    "Tüm eklentiler",
                     fontWeight = if (selectedProvider == null) FontWeight.Bold else FontWeight.Normal,
                 )
             },

@@ -262,7 +262,7 @@ class MihonSandboxedHost(
         }
         ExtensionUpdateCoordinator.awaitIfUpdating(waitKeys) { flight ->
             AppToastManager.showInfo(
-                "Extension '${flight.displayName}' is being updated, please wait...",
+                "'${flight.displayName}' eklentisi güncelleniyor, lütfen bekle...",
                 durationMs = 4000L,
             )
         }

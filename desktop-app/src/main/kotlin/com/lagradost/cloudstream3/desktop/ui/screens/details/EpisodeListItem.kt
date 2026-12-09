@@ -135,7 +135,7 @@ fun EpisodeListItem(
                 com.lagradost.cloudstream3.desktop.ui.components.AppToastManager.showWarning(msg)
             } else {
                 val dateText = releaseStatus.formattedDate ?: releaseStatus.statusBadgeText ?: "a future date"
-                com.lagradost.cloudstream3.desktop.ui.components.AppToastManager.showInfo("Episode is unreleased (Scheduled for $dateText)")
+                com.lagradost.cloudstream3.desktop.ui.components.AppToastManager.showInfo("Bölüm henüz çıkmadı ($dateText)")
             }
         } else {
             currentOnPlay(ep)

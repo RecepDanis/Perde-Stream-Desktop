@@ -86,7 +86,7 @@ fun AppUpdateDialog() {
                 Spacer(modifier = Modifier.width(12.dp))
                 Column {
                     Text(
-                        "Update Available",
+                        "Güncelleme var",
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.Bold,
                         color = LocalContentColor.current,
@@ -160,7 +160,7 @@ fun AppUpdateDialog() {
                     showUpdateDialog = false
                 }) {
                     Text(
-                        "Don't show again",
+                        "Bir daha gösterme",
                         color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.8f),
                     )
                 }
@@ -170,7 +170,7 @@ fun AppUpdateDialog() {
                     horizontalArrangement = Arrangement.spacedBy(16.dp),
                 ) {
                     DesktopTextButton(onClick = { showUpdateDialog = false }) {
-                        Text("Ignore")
+                        Text("Yoksay")
                     }
                     DesktopButton(onClick = {
                         try {
@@ -180,7 +180,7 @@ fun AppUpdateDialog() {
                         }
                         showUpdateDialog = false
                     }) {
-                        Text("Download Update")
+                        Text("Güncellemeyi indir")
                     }
                 }
             }

@@ -267,7 +267,7 @@ fun MihonExtensionsTab(
         },
         dismissButton = {
             DesktopTextButton(onClick = { pendingRepoRemoval = null }) {
-                Text("Cancel")
+                Text("Vazgeç")
             }
         },
         confirmButton = {
@@ -344,7 +344,7 @@ private fun MihonInstalledSubTab(
     CloudstreamAlertDialog(
         show = showBatchDeleteConfirm,
         onDismissRequest = { showBatchDeleteConfirm = false },
-        title = { Text("Confirm Uninstall") },
+        title = { Text("Kaldırmayı onayla") },
         text = { Text("Are you sure you want to uninstall ${validSelected.size} Mihon extension(s)? This action cannot be undone.") },
         confirmButton = {
             DesktopTextButton(
@@ -357,12 +357,12 @@ private fun MihonInstalledSubTab(
                     }
                 },
             ) {
-                Text("Uninstall", color = MaterialTheme.colorScheme.error, fontWeight = FontWeight.Bold)
+                Text("Kaldır", color = MaterialTheme.colorScheme.error, fontWeight = FontWeight.Bold)
             }
         },
         dismissButton = {
             DesktopTextButton(onClick = { showBatchDeleteConfirm = false }) {
-                Text("Cancel")
+                Text("Vazgeç")
             }
         },
     )
@@ -430,9 +430,9 @@ private fun MihonInstalledSubTab(
             installed.isEmpty() -> {
                 ExtensionEmptyStateCard(
                     icon = Icons.Outlined.ExtensionOff,
-                    title = "Nothing Installed",
+                    title = "Kurulu eklenti yok",
                     description = "Install Mihon manga extensions from your repositories or load a local .jar / .apk archive.",
-                    actionLabel = "Browse Catalog",
+                    actionLabel = "Kataloğa göz at",
                     actionIcon = Icons.AutoMirrored.Filled.ArrowForward,
                     onAction = onNavigateToBrowse,
                 )
@@ -442,7 +442,7 @@ private fun MihonInstalledSubTab(
                     icon = Icons.Outlined.FolderOpen,
                     title = "No matching extensions",
                     description = "No installed Mihon extensions matched \"$searchQuery\".",
-                    actionLabel = "Clear Search",
+                    actionLabel = "Aramayı temizle",
                     onAction = { searchQuery = "" },
                 )
             }
@@ -1028,7 +1028,7 @@ private fun MihonExtensionConfigDialogContent(
                 onClick = onClose,
                 modifier = Modifier.height(40.dp),
             ) {
-                Text("Done")
+                Text("Tamam")
             }
         }
     }

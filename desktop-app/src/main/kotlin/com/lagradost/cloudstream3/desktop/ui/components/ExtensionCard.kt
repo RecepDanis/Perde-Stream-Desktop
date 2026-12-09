@@ -50,8 +50,8 @@ fun ExtensionCard(
     com.lagradost.cloudstream3.desktop.ui.components.CloudstreamAlertDialog(
         show = showConfirmDialog && onUninstallClick != null,
         onDismissRequest = { showConfirmDialog = false },
-        title = { Text("Confirm Uninstall") },
-        text = { Text("Are you sure you want to uninstall '$name'? This will remove the extension from your app.") },
+        title = { Text("Kaldırmayı onayla") },
+        text = { Text("'$name' kaldırılsın mı? Eklenti uygulamadan silinir.") },
         confirmButton = {
             DesktopTextButton(
                 onClick = {
@@ -59,12 +59,12 @@ fun ExtensionCard(
                     if (onUninstallClick != null) onUninstallClick()
                 },
             ) {
-                Text("Uninstall", color = MaterialTheme.colorScheme.error, fontWeight = FontWeight.Bold)
+                Text("Kaldır", color = MaterialTheme.colorScheme.error, fontWeight = FontWeight.Bold)
             }
         },
         dismissButton = {
             DesktopTextButton(onClick = { showConfirmDialog = false }) {
-                Text("Cancel")
+                Text("Vazgeç")
             }
         },
     )
@@ -325,11 +325,11 @@ fun ExtensionCard(
                                 border = androidx.compose.foundation.BorderStroke(1.dp, MaterialTheme.colorScheme.error.copy(alpha = 0.6f)),
                                 shape = com.lagradost.cloudstream3.desktop.ui.theme.LocalDesktopButtonShapes.current.compact,
                             ) {
-                                Text("Uninstall", style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.SemiBold)
+                                Text("Kaldır", style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.SemiBold)
                             }
                         } else if (isInstalled || installStatus == "Installed") {
                             DesktopBadgePill(
-                                text = "Installed ✓",
+                                text = "Kurulu ✓",
                                 containerColor = Color(0xFF1B4D2E).copy(alpha = 0.6f),
                                 contentColor = Color(0xFF81C784),
                                 shape = RoundedCornerShape(8.dp),
@@ -346,7 +346,7 @@ fun ExtensionCard(
                                 shape = com.lagradost.cloudstream3.desktop.ui.theme.LocalDesktopButtonShapes.current.compact,
                             ) {
                                 Text(
-                                    "+ Install",
+                                    "+ Kur",
                                     style = MaterialTheme.typography.labelMedium,
                                     fontWeight = FontWeight.Bold,
                                 )

@@ -54,7 +54,7 @@ fun DockItemsList(
     val dockOrder by AppearanceConfig.dockItemOrder.collectAsState()
     val dockDisabled by AppearanceConfig.dockDisabledItems.collectAsState()
 
-    dockOrder.filter { it !in dockDisabled && it.name !in setOf("EXPLORE", "MANGA", "DOWNLOADS", "HISTORY") }.forEach { itemKey ->
+    dockOrder.filter { (it !in dockDisabled || it.name == "EXTENSIONS") && it.name !in setOf("EXPLORE", "MANGA", "DOWNLOADS", "HISTORY") }.forEach { itemKey ->
         when (itemKey) {
             com.lagradost.cloudstream3.desktop.ui.theme.DockItemKey.HOME -> {
                 DockItem(
@@ -149,7 +149,7 @@ fun DockItemsList(
             com.lagradost.cloudstream3.desktop.ui.theme.DockItemKey.HISTORY -> {
                 DockItem(
                     icon = PremiumIcons.History,
-                    label = "Watch History",
+                    label = "İzleme Geçmişi",
                     selected = currentTitle == "Watch History",
                     isHorizontal = isHorizontal,
                     indicatorAtTop = indicatorAtTop,
@@ -824,7 +824,7 @@ fun DockProfileAvatar(
                 ) {
                     Icon(androidx.compose.material.icons.Icons.Default.Settings, contentDescription = null, modifier = Modifier.size(15.dp))
                     Spacer(Modifier.width(4.dp))
-                    Text("Manage", fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
+                    Text("Yönet", fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
                 }
             }
         }

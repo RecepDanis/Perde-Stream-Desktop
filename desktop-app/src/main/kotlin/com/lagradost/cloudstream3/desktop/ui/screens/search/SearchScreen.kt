@@ -569,7 +569,7 @@ fun ComposeSearchScreen(
                             ) {
                                 Icon(Icons.Default.Extension, contentDescription = null, modifier = Modifier.size(16.dp))
                                 Spacer(modifier = Modifier.width(6.dp))
-                                Text("Install Plugins", fontSize = 12.5.sp)
+                                Text("Eklenti kur", fontSize = 12.5.sp)
                             }
                         }
                         Text(text = "", modifier = Modifier.size(0.dp)

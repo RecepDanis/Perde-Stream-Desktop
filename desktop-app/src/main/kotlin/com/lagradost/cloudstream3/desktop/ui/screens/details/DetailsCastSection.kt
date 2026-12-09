@@ -205,7 +205,7 @@ fun DetailsCastSection(
                                     onDismissRequest = { seasonMenuExpanded = false },
                                 ) {
                                     DesktopDropdownMenuItem(
-                                        text = { Text("All Seasons (Series Cast)") },
+                                        text = { Text("Tüm sezonlar (dizi oyuncuları)") },
                                         onClick = {
                                             seasonMenuExpanded = false
                                             onSeasonChange(null)

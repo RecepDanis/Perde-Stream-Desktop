@@ -52,7 +52,7 @@ import com.lagradost.cloudstream3.newMovieSearchResponse
 enum class CardStylePreset(val label: String, val desc: String) {
     MINIMALIST("Minimalist", "Clean art, hover badges, clean titles"),
     STANDARD("Standard", "Gold star pill, 4K tag, SUB/DUB badges"),
-    COMPACT("Sıkı", "1-line title, high-density compact cards"),
+    COMPACT("Compact", "1-line title, high-density compact cards"),
     CUSTOM("Custom", "Customized in fine-tuning drawer"),
 }
 
@@ -201,7 +201,7 @@ fun SettingsCardsLayoutScreen() {
                             modifier = Modifier.size(18.dp),
                         )
                         Text(
-                            text = "Live Interactive Card Preview",
+                            text = "Canlı kart önizlemesi",
                             style = MaterialTheme.typography.titleMedium,
                             fontWeight = FontWeight.Bold,
                         )
@@ -318,10 +318,10 @@ fun SettingsCardsLayoutScreen() {
         }
 
         // ── 3. Direct Poster Geometry & Sizing Sliders ────────────────────────
-        SettingsGroupCard(title = "Poster Geometry & Dimensions") {
+        SettingsGroupCard(title = "Afiş boyutları") {
             SettingsSliderItem(
                 label = "Afiş genişliği",
-                subtitle = "${posterWidthDp} dp — Controls poster card size across catalog grids",
+                subtitle = "${posterWidthDp} dp — katalogdaki afiş boyutu",
                 value = posterWidthDp.toFloat(),
                 onValueChange = { AppearanceConfig.setPosterWidthDp(it.toInt()) },
                 valueRange = 130f..220f,
@@ -331,8 +331,8 @@ fun SettingsCardsLayoutScreen() {
             HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f))
 
             SettingsSliderItem(
-                label = "Card Corner Rounding",
-                subtitle = "${posterRoundingDp} dp — Corner curve radius for poster artwork and cards",
+                label = "Köşe yuvarlaklığı",
+                subtitle = "${posterRoundingDp} dp — afiş köşelerinin yuvarlaklığı",
                 value = posterRoundingDp.toFloat(),
                 onValueChange = { AppearanceConfig.setPosterRoundingDp(it.toInt()) },
                 valueRange = 4f..24f,
@@ -342,8 +342,8 @@ fun SettingsCardsLayoutScreen() {
             HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f))
 
             SettingsSliderItem(
-                label = "Grid Horizontal Spacing",
-                subtitle = "${homeSpacingDp} dp — Gap spacing between adjacent cards on shelves and grids",
+                label = "Kartlar arası boşluk",
+                subtitle = "${homeSpacingDp} dp — raflardaki kartlar arası boşluk",
                 value = homeSpacingDp.toFloat(),
                 onValueChange = { AppearanceConfig.setHomeSpacingDp(it.toInt()) },
                 valueRange = 8f..24f,
@@ -353,18 +353,18 @@ fun SettingsCardsLayoutScreen() {
             HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f))
 
             SettingsToggleItem(
-                label = "Hover Ambient Glow",
-                subtitle = "Subtle accent-tinted glow backlight behind cards when hovered",
+                label = "Üzerine gelince ışıma",
+                subtitle = "Üzerine gelince kartın arkasında hafif ışıma",
                 checked = posterHoverGlowEnabled,
                 onCheckedChange = { AppearanceConfig.setPosterHoverGlowEnabled(it) },
             )
         }
 
         // ── 4. Continue Watching Feed ─────────────────────────────────────────
-        SettingsGroupCard(title = "Continue Watching Row") {
+        SettingsGroupCard(title = "İzlemeye devam et satırı") {
             SettingsToggleItem(
-                label = "Show Continue Watching",
-                subtitle = "Display in-progress movies and series at the top of the Home feed",
+                label = "İzlemeye devam et'i göster",
+                subtitle = "Yarım kalan film ve dizileri ana sayfanın üstünde göster",
                 checked = showContinueWatching,
                 onCheckedChange = { AppearanceConfig.setShowContinueWatching(it) },
             )
@@ -392,8 +392,8 @@ fun SettingsCardsLayoutScreen() {
         // ── 5. Home Spotlight Hero Carousel ──────────────────────────────────
         SettingsGroupCard(title = "Ana sayfa öne çıkanlar") {
             SettingsToggleItem(
-                label = "Enable Hero Slider",
-                subtitle = "Display featured trending media spotlight banner at the top of Home",
+                label = "Öne çıkanlar kaydırıcısı",
+                subtitle = "Ana sayfanın üstünde öne çıkan yapımları göster",
                 checked = heroEnabled,
                 onCheckedChange = { AppearanceConfig.setHeroEnabled(it) },
             )
@@ -401,8 +401,8 @@ fun SettingsCardsLayoutScreen() {
             if (heroEnabled) {
                 HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f))
                 SettingsDropdownItem(
-                    label = "Hero Banner Layout Style",
-                    subtitle = "Choose between cinema peeking edges, fullscreen banner, and filmstrip",
+                    label = "Öne çıkanlar yerleşimi",
+                    subtitle = "Sinema, tam ekran ya da film şeridi arasında seç",
                     options = listOf(
                         HeroBannerStyle.CINEMA_PEEKING to "Cinema (Peeking Rails)",
                         HeroBannerStyle.FULLSCREEN_IMMERSIVE to "Fullscreen Immersive",
@@ -416,7 +416,7 @@ fun SettingsCardsLayoutScreen() {
                 HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f))
                 SettingsDropdownItem(
                     label = "Öne çıkanlar geçiş süresi",
-                    subtitle = "How long each spotlight item stays visible before transitioning",
+                    subtitle = "Her öne çıkan yapımın ekranda kalma süresi",
                     options = listOf(
                         0 to "Off (Manual Only)",
                         4 to "4 seconds",
@@ -430,8 +430,8 @@ fun SettingsCardsLayoutScreen() {
 
                 HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f))
                 SettingsToggleItem(
-                    label = "Dynamic Backdrop Blur",
-                    subtitle = "Applies frosted glass backdrop blur behind the spotlight banner",
+                    label = "Arka plan bulanıklığı",
+                    subtitle = "Öne çıkanların arkasını buzlu cam gibi bulanıklaştırır",
                     checked = heroBackgroundBlurEnabled,
                     onCheckedChange = { AppearanceConfig.setHeroBackgroundBlurEnabled(it) },
                 )
@@ -440,7 +440,7 @@ fun SettingsCardsLayoutScreen() {
                     HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f))
                     SettingsSliderItem(
                         label = "Arka plan bulanıklığı",
-                        subtitle = "${heroBackdropBlurRadius.toInt()} px blur",
+                        subtitle = "${heroBackdropBlurRadius.toInt()} px bulanıklık",
                         value = heroBackdropBlurRadius,
                         onValueChange = { AppearanceConfig.setHeroBackdropBlurRadius(it) },
                         valueRange = 8f..64f,
@@ -449,8 +449,8 @@ fun SettingsCardsLayoutScreen() {
 
                     HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f))
                     SettingsSliderItem(
-                        label = "Backdrop Darkening",
-                        subtitle = "${(heroBackdropDarkening * 100).toInt()}% scrim opacity",
+                        label = "Arka plan karartma",
+                        subtitle = "%${(heroBackdropDarkening * 100).toInt()} karartma",
                         value = heroBackdropDarkening,
                         onValueChange = { AppearanceConfig.setHeroBackdropDarkening(it) },
                         valueRange = 0.1f..0.9f,
@@ -461,7 +461,7 @@ fun SettingsCardsLayoutScreen() {
         }
 
         // ── 6. Details Page Modular Sections ─────────────────────────────────
-        SettingsGroupCard(title = "Details Page Modular Sections") {
+        SettingsGroupCard(title = "Ayrıntı sayfası bölümleri") {
             Row(
                 modifier = Modifier.fillMaxWidth().padding(bottom = 8.dp),
                 horizontalArrangement = Arrangement.SpaceBetween,
@@ -469,13 +469,13 @@ fun SettingsCardsLayoutScreen() {
             ) {
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
-                        text = "Arrange Details Page Sections",
+                        text = "Ayrıntı sayfası bölümlerini düzenle",
                         style = MaterialTheme.typography.titleMedium,
                         color = MaterialTheme.colorScheme.onSurface,
                         fontWeight = FontWeight.SemiBold,
                     )
                     Text(
-                        text = "Drag handles to reorder sections, or toggle them on and off",
+                        text = "Bölümleri sürükleyerek sırala ya da aç/kapat",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -651,7 +651,7 @@ fun SettingsCardsLayoutScreen() {
                         }
                         Column {
                             Text(
-                                text = "Advanced Card Tweaks & Clean Mode",
+                                text = "Gelişmiş kart ayarları ve sade mod",
                                 style = MaterialTheme.typography.titleMedium,
                                 fontWeight = FontWeight.Bold,
                             )
@@ -684,8 +684,8 @@ fun SettingsCardsLayoutScreen() {
 
                         // Clean Mode Master
                         SettingsToggleItem(
-                            label = "Cinematic Clean Mode (Master)",
-                            subtitle = "One-click switch to strip all scraper branding and release noise (Shortcut: Ctrl+Shift+C)",
+                            label = "Sade mod",
+                            subtitle = "Kaynak adlarını ve sürüm etiketlerini tek tıkla gizler (Ctrl+Shift+C)",
                             checked = cleanModeEnabled,
                             onCheckedChange = { AppearanceConfig.setCleanModeEnabled(it) },
                         )
@@ -694,7 +694,7 @@ fun SettingsCardsLayoutScreen() {
 
                         SettingsToggleItem(
                             label = "Kaynak adlarını her yerde gizle",
-                            subtitle = "Suppresses provider names in context menus, cards, and list subtitles",
+                            subtitle = "Menülerde, kartlarda ve listelerde kaynak adlarını gizler",
                             checked = hideProviderNames,
                             onCheckedChange = { AppearanceConfig.setHideProviderNames(it) },
                         )
@@ -702,7 +702,7 @@ fun SettingsCardsLayoutScreen() {
                         HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.3f))
 
                         SettingsToggleItem(
-                            label = "Auto-Clean Messy Release Titles",
+                            label = "Karışık başlıkları temizle",
                             subtitle = "Strips raw release tags (WEB-DL, Dual Audio, codecs) to show pure titles",
                             checked = autoCleanTitles,
                             onCheckedChange = { CardMetadataConfig.setAutoCleanTitles(it) },
@@ -711,8 +711,8 @@ fun SettingsCardsLayoutScreen() {
                         HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.3f))
 
                         SettingsToggleItem(
-                            label = "Hide Source on Details Page",
-                            subtitle = "Omits the 'Source' provider name from the technical specs sidebar",
+                            label = "Ayrıntı sayfasında kaynağı gizle",
+                            subtitle = "Teknik bilgilerde kaynak adını göstermez",
                             checked = hideDetailsSource,
                             onCheckedChange = { AppearanceConfig.setHideDetailsSource(it) },
                         )
@@ -720,8 +720,8 @@ fun SettingsCardsLayoutScreen() {
                         HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.3f))
 
                         SettingsDropdownItem(
-                            label = "Metadata Placement",
-                            subtitle = "Position of specs and tags on the card",
+                            label = "Bilgilerin yeri",
+                            subtitle = "Etiketlerin karttaki yeri",
                             options = listOf(
                                 PosterMetadataPosition.BELOW_POSTER to "Below Poster (Clean Artwork)",
                                 PosterMetadataPosition.ON_POSTER to "On Poster (Floating Pills)",
@@ -735,8 +735,8 @@ fun SettingsCardsLayoutScreen() {
                         HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.3f))
 
                         SettingsDropdownItem(
-                            label = "Poster Text Alignment",
-                            subtitle = "Alignment of title and metadata under poster",
+                            label = "Afiş yazısı hizası",
+                            subtitle = "Afiş altındaki başlığın hizası",
                             options = listOf(
                                 PosterTextAlignment.LEFT to "Left (Apple TV+ / Infuse)",
                                 PosterTextAlignment.CENTER to "Center (Classic)",
@@ -748,8 +748,8 @@ fun SettingsCardsLayoutScreen() {
                         HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.3f))
 
                         SettingsDropdownItem(
-                            label = "Title Line Clamping",
-                            subtitle = "Maximum lines displayed for long titles before truncating",
+                            label = "Başlık satır sayısı",
+                            subtitle = "Uzun başlıklar için en çok satır",
                             options = listOf(
                                 1 to "1 Line (Ultra Compact)",
                                 2 to "2 Lines (Standard)",
@@ -761,8 +761,8 @@ fun SettingsCardsLayoutScreen() {
                         HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.3f))
 
                         SettingsToggleItem(
-                            label = "Show Rating Badges (★)",
-                            subtitle = "Displays star score indicator on media cards",
+                            label = "Puan rozetlerini göster (★)",
+                            subtitle = "Kartlarda yıldız puanı gösterir",
                             checked = showRatingBadges,
                             onCheckedChange = { CardMetadataConfig.setShowRatingBadges(it) },
                         )
@@ -770,8 +770,8 @@ fun SettingsCardsLayoutScreen() {
                         HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.3f))
 
                         SettingsToggleItem(
-                            label = "Show Resolution / Quality Badges",
-                            subtitle = "Detects and displays 4K, 1080p, HD resolution tags",
+                            label = "Kalite rozetlerini göster",
+                            subtitle = "4K, 1080p, HD etiketlerini gösterir",
                             checked = autoDetectQuality,
                             onCheckedChange = { CardMetadataConfig.setAutoDetectQuality(it) },
                         )
@@ -780,7 +780,7 @@ fun SettingsCardsLayoutScreen() {
 
                         SettingsToggleItem(
                             label = "Altyazılı / dublaj rozetlerini göster",
-                            subtitle = "Displays subtitle and dubbed audio availability tags",
+                            subtitle = "Altyazı ve dublaj etiketlerini gösterir",
                             checked = autoDetectSubDub,
                             onCheckedChange = { CardMetadataConfig.setAutoDetectSubDub(it) },
                         )
@@ -788,8 +788,8 @@ fun SettingsCardsLayoutScreen() {
                         HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.3f))
 
                         SettingsToggleItem(
-                            label = "UI Element Drop Shadows",
-                            subtitle = "Adds visual depth and elevation shadows under cards and floating panels",
+                            label = "Gölgeler",
+                            subtitle = "Kartların ve panellerin altına gölge ekler",
                             checked = elementShadowsEnabled,
                             onCheckedChange = { AppearanceConfig.setElementShadowsEnabled(it) },
                         )
@@ -797,7 +797,7 @@ fun SettingsCardsLayoutScreen() {
                         if (elementShadowsEnabled) {
                             HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.3f))
                             SettingsSliderItem(
-                                label = "Shadow Intensity Multiplier",
+                                label = "Gölge yoğunluğu",
                                 subtitle = "%.1fx strength".format(elementShadowMultiplier),
                                 value = elementShadowMultiplier,
                                 onValueChange = { AppearanceConfig.setElementShadowMultiplier(it) },
@@ -810,7 +810,7 @@ fun SettingsCardsLayoutScreen() {
 
                         SettingsToggleItem(
                             label = "Yazı gölgeleri",
-                            subtitle = "Soft subtle drop shadows behind titles and badges for enhanced readability",
+                            subtitle = "Okunurluk için başlık ve rozetlerin arkasına hafif gölge",
                             checked = textDropShadowEnabled,
                             onCheckedChange = { AppearanceConfig.setTextDropShadowEnabled(it) },
                         )
@@ -819,7 +819,7 @@ fun SettingsCardsLayoutScreen() {
                             HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.3f))
                             SettingsSliderItem(
                                 label = "Yazı gölgesi bulanıklığı",
-                                subtitle = "${textDropShadowBlur.toInt()} dp blur",
+                                subtitle = "${textDropShadowBlur.toInt()} dp bulanıklık",
                                 value = textDropShadowBlur,
                                 onValueChange = { AppearanceConfig.setTextDropShadowBlur(it) },
                                 valueRange = 2f..24f,

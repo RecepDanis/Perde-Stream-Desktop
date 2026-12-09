@@ -475,7 +475,7 @@ internal fun TorboxCloudItemCard(
                                 if (isCurrentResolving) {
                                     CircularProgressIndicator(modifier = Modifier.size(12.dp), strokeWidth = 2.dp)
                                     Spacer(Modifier.width(6.dp))
-                                    Text("Loading...", style = MaterialTheme.typography.labelSmall)
+                                    Text("Yükleniyor...", style = MaterialTheme.typography.labelSmall)
                                 } else {
                                     Icon(Icons.Default.PlayArrow, contentDescription = null, modifier = Modifier.size(14.dp))
                                     Spacer(Modifier.width(4.dp))
@@ -494,7 +494,7 @@ internal fun TorboxCloudItemCard(
                                 if (isCurrentResolving) {
                                     CircularProgressIndicator(modifier = Modifier.size(12.dp), strokeWidth = 2.dp)
                                     Spacer(Modifier.width(6.dp))
-                                    Text("Loading...", style = MaterialTheme.typography.labelSmall)
+                                    Text("Yükleniyor...", style = MaterialTheme.typography.labelSmall)
                                 } else {
                                     Icon(Icons.Default.Folder, contentDescription = null, modifier = Modifier.size(14.dp))
                                     Spacer(Modifier.width(4.dp))
@@ -515,7 +515,7 @@ internal fun TorboxCloudItemCard(
                             if (isCurrentResolving) {
                                 CircularProgressIndicator(modifier = Modifier.size(12.dp), strokeWidth = 2.dp)
                                 Spacer(Modifier.width(6.dp))
-                                Text("Loading...", style = MaterialTheme.typography.labelSmall)
+                                Text("Yükleniyor...", style = MaterialTheme.typography.labelSmall)
                             } else {
                                 Icon(Icons.Default.PlayArrow, contentDescription = null, modifier = Modifier.size(14.dp))
                                 Spacer(Modifier.width(4.dp))

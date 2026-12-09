@@ -176,7 +176,7 @@ fun DetailsLibraryStatusDialog(
         },
         dismissButton = {
             com.lagradost.cloudstream3.desktop.ui.components.DesktopTextButton(onClick = onDismissRequest) {
-                Text("Cancel", fontSize = 13.sp)
+                Text("Vazgeç", fontSize = 13.sp)
             }
         },
     )

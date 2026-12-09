@@ -121,7 +121,7 @@ fun StreamLoadingOverlay(
                     Spacer(modifier = Modifier.height(24.dp))
 
                     Text(
-                        text = "Loading Stream",
+                        text = "Yayın yükleniyor",
                         color = DesktopUi.TextMuted,
                         fontSize = 13.sp,
                         fontWeight = FontWeight.Medium,

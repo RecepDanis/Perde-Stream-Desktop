@@ -40,7 +40,7 @@ fun SettingsShortcutsScreen() {
     val categories = remember {
         listOf(
             ShortcutCategory(
-                title = "Core System & Quick Actions",
+                title = "Genel ve hızlı işlemler",
                 icon = Icons.Default.Bolt,
                 shortcuts = listOf(
                     ShortcutEntry(listOf("Ctrl", "Shift", "C"), "Toggle Cinematic Clean Mode (Master Key)", "Global", Icons.Default.AutoAwesome),
@@ -59,7 +59,7 @@ fun SettingsShortcutsScreen() {
                 ),
             ),
             ShortcutCategory(
-                title = "Video Player & Playback Engine",
+                title = "Video oynatıcı",
                 icon = Icons.Default.PlayCircle,
                 shortcuts = listOf(
                     ShortcutEntry(listOf("Space"), "Play / Pause Video", "Player", Icons.Default.PlayArrow),
@@ -87,7 +87,7 @@ fun SettingsShortcutsScreen() {
                 ),
             ),
             ShortcutCategory(
-                title = "Search & Navigation",
+                title = "Arama ve gezinme",
                 icon = Icons.Default.Search,
                 shortcuts = listOf(
                     ShortcutEntry(listOf("/"), "Quick Focus Search Input", "Navigation", Icons.Default.Search),
@@ -124,15 +124,15 @@ fun SettingsShortcutsScreen() {
     ) {
         SettingsIntroBannerCard(
             icon = Icons.Default.Keyboard,
-            title = "Keyboard Shortcuts & Controls",
-            subtitle = "Master keybindings for lightning-fast playback control, zooming, navigation, and Clean Mode toggling without touching the mouse.",
+            title = "Klavye kısayolları",
+            subtitle = "Fareye dokunmadan oynatma, yakınlaştırma ve gezinme için klavye kısayolları.",
         )
 
         // Search Filter Field
         OutlinedTextField(
             value = searchQuery,
             onValueChange = { searchQuery = it },
-            placeholder = { Text("Filter shortcuts (e.g. clean mode, seek, volume, zoom, screenshot)...") },
+            placeholder = { Text("Kısayollarda ara (ör. sarma, ses, ekran görüntüsü)...") },
             leadingIcon = {
                 Icon(Icons.Default.Search, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
             },

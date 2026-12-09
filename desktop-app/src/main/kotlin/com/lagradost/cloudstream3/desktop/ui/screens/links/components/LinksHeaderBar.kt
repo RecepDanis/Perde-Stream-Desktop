@@ -87,7 +87,7 @@ fun LinksHeaderBar(
             }
 
             DesktopBadgePill(
-                text = "$streamCount Streams",
+                text = "$streamCount yayın",
                 containerColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.15f),
                 contentColor = MaterialTheme.colorScheme.primary,
                 border = BorderStroke(

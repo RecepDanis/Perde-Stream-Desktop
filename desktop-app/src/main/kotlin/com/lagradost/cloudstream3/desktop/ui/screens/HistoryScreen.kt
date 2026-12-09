@@ -58,7 +58,7 @@ fun ComposeHistoryScreen(
 
     DesktopTabScaffold(
         header = {
-            DesktopTabHeader(title = "Continue Watching") {
+            DesktopTabHeader(title = "İzlemeye devam et") {
                 if (!uiState.isLoading && historyList.isNotEmpty()) {
                     com.lagradost.cloudstream3.desktop.ui.components.DesktopTextButton(
                         onClick = { showClearConfirmDialog = true },
@@ -74,7 +74,7 @@ fun ComposeHistoryScreen(
                 show = showClearConfirmDialog,
                 onDismissRequest = { showClearConfirmDialog = false },
                 title = { Text("İzleme geçmişi silinsin mi?") },
-                text = { Text("This will permanently remove all your watch history. You won't be able to resume anything.") },
+                text = { Text("Tüm izleme geçmişin kalıcı olarak silinir. Hiçbir şeye kaldığın yerden devam edemezsin.") },
                 confirmButton = {
                     com.lagradost.cloudstream3.desktop.ui.components.DesktopTextButton(
                         onClick = {
@@ -85,7 +85,7 @@ fun ComposeHistoryScreen(
                     ) { Text("Tümünü temizle") }
                 },
                 dismissButton = {
-                    com.lagradost.cloudstream3.desktop.ui.components.DesktopTextButton(onClick = { showClearConfirmDialog = false }) { Text("Cancel") }
+                    com.lagradost.cloudstream3.desktop.ui.components.DesktopTextButton(onClick = { showClearConfirmDialog = false }) { Text("Vazgeç") }
                 },
             )
 

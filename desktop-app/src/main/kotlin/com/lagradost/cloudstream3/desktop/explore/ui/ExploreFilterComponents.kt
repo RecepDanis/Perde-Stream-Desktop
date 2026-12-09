@@ -412,7 +412,7 @@ internal fun ExploreSearchField(
                     shape = cancelShape,
                 ) {
                     Text(
-                        text = "Cancel",
+                        text = "Vazgeç",
                         fontSize = 11.5.sp,
                         fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.primary,
@@ -470,7 +470,7 @@ internal fun EmptyCatalogState(
                 colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary),
                 shape = com.lagradost.cloudstream3.desktop.ui.theme.LocalDesktopButtonShapes.current.compact,
             ) {
-                Text("Install Add-ons", color = Color.Black, fontWeight = FontWeight.Bold, fontSize = 12.sp)
+                Text("Eklenti kur", color = Color.Black, fontWeight = FontWeight.Bold, fontSize = 12.sp)
             }
         }
     }

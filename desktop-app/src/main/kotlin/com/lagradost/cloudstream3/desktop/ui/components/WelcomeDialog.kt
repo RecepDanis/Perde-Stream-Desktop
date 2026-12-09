@@ -129,7 +129,7 @@ fun WelcomeDialog() {
                     )
                     Spacer(Modifier.width(8.dp))
                     Text(
-                        text = "Don't show this again",
+                        text = "Bir daha gösterme",
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurface,
                     )
@@ -149,7 +149,7 @@ fun WelcomeDialog() {
                     modifier = Modifier.size(16.dp),
                 )
                 Spacer(Modifier.width(6.dp))
-                Text("Join Discord")
+                Text("Discord'a katıl")
             }
         },
         dismissButton = {

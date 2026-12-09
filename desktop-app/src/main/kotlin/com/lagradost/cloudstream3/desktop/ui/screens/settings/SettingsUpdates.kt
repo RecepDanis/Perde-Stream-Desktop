@@ -85,7 +85,7 @@ fun SettingsUpdates(viewModel: SettingsViewModel) {
         verticalArrangement = Arrangement.spacedBy(20.dp),
     ) {
         // Card 1: Application Updates
-        SettingsGroupCard(title = "Application Updates") {
+        SettingsGroupCard(title = "Uygulama güncellemeleri") {
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -132,7 +132,7 @@ fun SettingsUpdates(viewModel: SettingsViewModel) {
                             )
                         }
                         Text(
-                            text = "Installed: v${AppConfig.APP_VERSION}",
+                            text = "Kurulu: v${AppConfig.APP_VERSION}",
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
@@ -152,7 +152,7 @@ fun SettingsUpdates(viewModel: SettingsViewModel) {
                                 modifier = Modifier.size(16.dp),
                             )
                             Spacer(modifier = Modifier.width(6.dp))
-                            Text("About Version", fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
+                            Text("Sürüm hakkında", fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
                         }
 
                         DesktopOutlinedButton(
@@ -165,7 +165,7 @@ fun SettingsUpdates(viewModel: SettingsViewModel) {
                                 modifier = Modifier.size(16.dp),
                             )
                             Spacer(modifier = Modifier.width(6.dp))
-                            Text("Version History", fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
+                            Text("Sürüm geçmişi", fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
                         }
 
                         DesktopFilledTonalButton(
@@ -242,7 +242,7 @@ fun SettingsUpdates(viewModel: SettingsViewModel) {
                 } else if (showCheckedFeedback) {
                     Spacer(modifier = Modifier.height(4.dp))
                     Text(
-                        text = "Everything is up to date.",
+                        text = "Her şey güncel.",
                         style = MaterialTheme.typography.bodySmall,
                         color = Color(0xFF4CAF50),
                         fontWeight = FontWeight.SemiBold,
@@ -252,7 +252,7 @@ fun SettingsUpdates(viewModel: SettingsViewModel) {
         }
 
         // Card 2: External Binary Packages & Transparency
-        SettingsGroupCard(title = "External Streaming Packages") {
+        SettingsGroupCard(title = "Dış yayın paketleri") {
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -269,7 +269,7 @@ fun SettingsUpdates(viewModel: SettingsViewModel) {
                 // Package 1: TorrServer Engine
                 BinaryPackageItem(
                     name = "TorrServer Streaming Engine",
-                    description = "Torrent streaming & memory-caching daemon for P2P playback",
+                    description = "P2P oynatma için torrent yayın motoru",
                     sourceUrl = "https://github.com/YouROK/TorrServer",
                     sourceDisplayName = "github.com/YouROK/TorrServer",
                     installPath = torrBinary.getBinaryFile().absolutePath,
@@ -307,7 +307,7 @@ fun SettingsUpdates(viewModel: SettingsViewModel) {
                 // Package 2: yt-dlp Stream Resolver
                 BinaryPackageItem(
                     name = "yt-dlp Stream Resolver",
-                    description = "Command-line media extractor for web links and online video services",
+                    description = "Web bağlantılarından video çıkaran araç",
                     sourceUrl = "https://github.com/yt-dlp/yt-dlp",
                     sourceDisplayName = "github.com/yt-dlp/yt-dlp",
                     installPath = ytdlBinary.getBinaryFile().absolutePath,
@@ -319,7 +319,7 @@ fun SettingsUpdates(viewModel: SettingsViewModel) {
                         ytdlBinary.downloadWithManager {
                             ytdlInstalled = ytdlBinary.isInstalled()
                             ytdlFileSize = ytdlBinary.getFileSizeMB()
-                            AppToastManager.showSuccess("yt-dlp installed successfully")
+                            AppToastManager.showSuccess("yt-dlp kuruldu")
                         }
                     },
                     onOpenFolderClick = {
@@ -349,7 +349,7 @@ fun SettingsUpdates(viewModel: SettingsViewModel) {
         onDismissRequest = { showDeleteTorrConfirm = false },
         title = {
             Text(
-                text = "Delete TorrServer Engine?",
+                text = "TorrServer silinsin mi?",
                 fontWeight = FontWeight.Bold,
             )
         },
@@ -374,12 +374,12 @@ fun SettingsUpdates(viewModel: SettingsViewModel) {
                 },
                 colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error),
             ) {
-                Text("Delete Binary", color = MaterialTheme.colorScheme.onError)
+                Text("Sil", color = MaterialTheme.colorScheme.onError)
             }
         },
         dismissButton = {
             DesktopOutlinedButton(onClick = { showDeleteTorrConfirm = false }) {
-                Text("Cancel")
+                Text("Vazgeç")
             }
         },
     )
@@ -408,18 +408,18 @@ fun SettingsUpdates(viewModel: SettingsViewModel) {
                         ytdlInstalled = ytdlBinary.isInstalled()
                         ytdlFileSize = ytdlBinary.getFileSizeMB()
                         if (deleted) {
-                            AppToastManager.showInfo("yt-dlp removed from disk")
+                            AppToastManager.showInfo("yt-dlp silindi")
                         }
                     }
                 },
                 colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error),
             ) {
-                Text("Delete Binary", color = MaterialTheme.colorScheme.onError)
+                Text("Sil", color = MaterialTheme.colorScheme.onError)
             }
         },
         dismissButton = {
             DesktopOutlinedButton(onClick = { showDeleteYtdlConfirm = false }) {
-                Text("Cancel")
+                Text("Vazgeç")
             }
         },
     )
@@ -507,7 +507,7 @@ private fun BinaryPackageItem(
 
                 // Local Install Path
                 Text(
-                    text = "Path: $installPath",
+                    text = "Yol: $installPath",
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.8f),
                     maxLines = 1,
@@ -531,7 +531,7 @@ private fun BinaryPackageItem(
                     )
                 } else {
                     Text(
-                        text = "Status: Not Installed (0.0 MB)",
+                        text = "Durum: kurulu değil (0.0 MB)",
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         fontWeight = FontWeight.Medium,
@@ -558,7 +558,7 @@ private fun BinaryPackageItem(
                             modifier = Modifier.size(15.dp),
                         )
                         Spacer(modifier = Modifier.width(6.dp))
-                        Text("Download & Install", fontSize = 12.5.sp, fontWeight = FontWeight.SemiBold)
+                        Text("İndir ve kur", fontSize = 12.5.sp, fontWeight = FontWeight.SemiBold)
                     }
                 } else if (isInstalled && !isDownloading) {
                     Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -611,7 +611,7 @@ private fun BinaryPackageItem(
                     horizontalArrangement = Arrangement.SpaceBetween,
                 ) {
                     Text(
-                        text = "Downloading... ${downloadTask.downloadedMB} / ${downloadTask.totalMB} MB",
+                        text = "İndiriliyor... ${downloadTask.downloadedMB} / ${downloadTask.totalMB} MB",
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.primary,
                         fontWeight = FontWeight.SemiBold,

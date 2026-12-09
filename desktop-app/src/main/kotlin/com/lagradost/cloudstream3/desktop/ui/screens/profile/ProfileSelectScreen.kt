@@ -215,7 +215,7 @@ fun ProfileSelectScreen(
                             onClick = { viewModel.onEvent(ProfileUiEvent.OnToggleManageMode(false)) },
                             contentPadding = PaddingValues(horizontal = 32.dp, vertical = 12.dp),
                         ) {
-                            Text("Done", fontWeight = FontWeight.Bold)
+                            Text("Tamam", fontWeight = FontWeight.Bold)
                         }
                     } else {
                         DesktopOutlinedButton(
@@ -230,7 +230,7 @@ fun ProfileSelectScreen(
                         ) {
                             Icon(Icons.Default.Edit, contentDescription = null, modifier = Modifier.size(16.dp))
                             Spacer(modifier = Modifier.width(8.dp))
-                            Text("Manage Profiles", fontWeight = FontWeight.SemiBold)
+                            Text("Profilleri yönet", fontWeight = FontWeight.SemiBold)
                         }
                     }
                 }

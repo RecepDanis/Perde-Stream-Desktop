@@ -109,7 +109,7 @@ fun AppStartupSplashScreen() {
             if (networkHealth.isSlow) {
                 Spacer(Modifier.height(6.dp))
                 Text(
-                    text = "Slow network — ${networkHealth.reason}",
+                    text = "Ağ yavaş — ${networkHealth.reason}",
                     color = Color(0xFFFFB74D).copy(alpha = 0.90f),
                     fontSize = 11.sp,
                     letterSpacing = 0.4.sp,

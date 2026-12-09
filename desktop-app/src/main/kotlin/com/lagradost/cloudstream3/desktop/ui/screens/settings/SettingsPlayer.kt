@@ -71,8 +71,8 @@ fun SettingsPlayerHubScreen(
         // Card 1: Video & Hardware Engine
         SettingsHubCard(
             icon = Icons.Outlined.PlayCircle,
-            title = "Video & Hardware Engine",
-            subtitle = "GPU hardware decoding acceleration, smooth display resample interpolation, pause metadata overlays, and yt-dlp format streams.",
+            title = "Video ve donanım",
+            subtitle = "Donanım hızlandırma, akıcı görüntü, duraklatınca bilgi ve yt-dlp ayarları.",
             badge = hwdecBadge,
             onClick = { onNavigateToSubScreen(SettingsSubScreen.PLAYER_RENDERING_ENGINE) },
         )
@@ -80,8 +80,8 @@ fun SettingsPlayerHubScreen(
         // Card 2: Audio Processing & Equalizer
         SettingsHubCard(
             icon = Icons.Outlined.GraphicEq,
-            title = "Audio Processing & Equalizer",
-            subtitle = "Volume normalization (dynamic range compression), dialogue boost, multi-channel downmixing, audio sync offset delay, and EQ sound presets.",
+            title = "Ses ve ekolayzer",
+            subtitle = "Ses dengeleme, konuşma güçlendirme, ses gecikmesi ve ekolayzer.",
             badge = audioBadge,
             onClick = { onNavigateToSubScreen(SettingsSubScreen.PLAYER_AUDIO_EQ) },
         )
@@ -89,8 +89,8 @@ fun SettingsPlayerHubScreen(
         // Card 3: Subtitle Styling Studio
         SettingsHubCard(
             icon = Icons.Outlined.Subtitles,
-            title = "Subtitle Styling Studio",
-            subtitle = "Interactive preview studio for font typography, font size, text colors, border outlines, drop shadow blur, and background opacity.",
+            title = "Altyazı görünümü",
+            subtitle = "Altyazı yazı tipi, boyutu, rengi, kenarlığı, gölgesi ve arka planı (önizlemeli).",
             badge = subtitleBadge,
             onClick = { onNavigateToSubScreen(SettingsSubScreen.SUBTITLES) },
         )
@@ -98,17 +98,17 @@ fun SettingsPlayerHubScreen(
         // Card 4: Stream Scraping & Priorities
         SettingsHubCard(
             icon = Icons.Outlined.Tune,
-            title = "Stream Scraping & Priorities",
-            subtitle = "Video quality resolution priority order (4K/1080p/720p), preferred audio language stack, and fallback subtitle language stack.",
-            badge = "Priority Stack",
+            title = "Yayın kaynakları ve öncelikler",
+            subtitle = "Kalite önceliği (4K/1080p/720p), tercih edilen ses ve altyazı dilleri.",
+            badge = "Öncelik sırası",
             onClick = { onNavigateToSubScreen(SettingsSubScreen.STREAM_PRIORITIES) },
         )
 
         // Card 5: Auto-Play & Skip Automation
         SettingsHubCard(
             icon = Icons.Default.FastForward,
-            title = "Auto-Play & Skip Automation",
-            subtitle = "Automatic next episode stream connection, provider connection timeout, AniSkip opening/ending intro and outro skipping.",
+            title = "Otomatik oynatma ve atlama",
+            subtitle = "Sonraki bölüme otomatik geçiş, bağlantı zaman aşımı, giriş/bitiş atlama.",
             badge = autoPlayBadge,
             onClick = { onNavigateToSubScreen(SettingsSubScreen.PLAYER_AUTOPLAY_SKIP) },
         )
@@ -116,8 +116,8 @@ fun SettingsPlayerHubScreen(
         // Card 6: Downloads & Offline Storage
         SettingsHubCard(
             icon = Icons.Outlined.Download,
-            title = "Downloads & Storage Engine",
-            subtitle = "Offline downloads directory, multi-threaded parallel download chunks, concurrent task limits, and screenshot export path.",
+            title = "İndirmeler ve depolama",
+            subtitle = "İndirme klasörü, paralel indirme ve ekran görüntüsü klasörü.",
             badge = downloadBadge,
             onClick = { onNavigateToSubScreen(SettingsSubScreen.PLAYER_DOWNLOADS) },
         )
@@ -126,8 +126,8 @@ fun SettingsPlayerHubScreen(
         SettingsHubCard(
             icon = Icons.Outlined.Keyboard,
             title = "Klavye kısayolları",
-            subtitle = "Complete desktop keyboard reference for cinematic clean mode, borderless fullscreen, volume leveling, seek intervals, and subtitle sync hotkeys.",
-            badge = "30+ Shortcuts",
+            subtitle = "Tam ekran, ses, ileri/geri sarma ve altyazı eşitleme kısayollarının tam listesi.",
+            badge = "30+ kısayol",
             onClick = { onNavigateToSubScreen(SettingsSubScreen.KEYBOARD_SHORTCUTS) },
         )
     }
@@ -141,11 +141,11 @@ fun SettingsPlayerRenderingScreen(viewModel: SettingsViewModel) {
     val uiState by viewModel.uiState.collectAsState()
 
     SettingsScrollablePage {
-        SettingsGroupCard(title = "Hardware Acceleration & Frame Pacing") {
+        SettingsGroupCard(title = "Donanım hızlandırma ve kare zamanlaması") {
             MviSettingsDropdown(
                 key = PlayerConfig.PREF_HWDEC,
-                label = "Hardware Acceleration",
-                subtitle = "Choose how video decoding is handled by your GPU hardware",
+                label = "Donanım hızlandırma",
+                subtitle = "Videonun ekran kartında nasıl çözüleceğini seç",
                 options = listOf(
                     "auto-safe" to "Auto Safe (Recommended)",
                     "auto-copy" to "Auto Copy (Fallback for older GPUs)",
@@ -160,8 +160,8 @@ fun SettingsPlayerRenderingScreen(viewModel: SettingsViewModel) {
 
             MviSettingsDropdown(
                 key = PlayerConfig.PREF_GPU_API,
-                label = "Graphics Rendering API",
-                subtitle = "Low-level graphics pipeline (switch to OpenGL if you experience black screens on fullscreen)",
+                label = "Grafik arabirimi",
+                subtitle = "Tam ekranda siyah ekran görürsen OpenGL'e geç",
                 options = listOf(
                     "d3d11" to "Direct3D 11 (Recommended / Fast)",
                     "opengl" to "OpenGL (Fallback for older GPUs)",
@@ -177,7 +177,7 @@ fun SettingsPlayerRenderingScreen(viewModel: SettingsViewModel) {
             MviSettingsDropdown(
                 key = PlayerConfig.PREF_VO_DRIVER,
                 label = "Video çıkış sürücüsü",
-                subtitle = "Underlying video presentation engine (switch to gpu-next for advanced gamut mapping and HDR)",
+                subtitle = "Video gösterim motoru (HDR için gpu-next)",
                 options = listOf(
                     "gpu" to "Standard GPU (Direct3D 11 / OpenGL - Stable Default)",
                     "gpu-next" to "Next-Gen libplacebo (Advanced Gamut & Native HDR Passthrough)",
@@ -192,7 +192,7 @@ fun SettingsPlayerRenderingScreen(viewModel: SettingsViewModel) {
             MviSettingsToggle(
                 key = PlayerConfig.PREF_INTERPOLATION,
                 label = "Akıcı video (ekrana uydur)",
-                subtitle = "Eliminates frame pacing judder on high-refresh-rate desktop displays",
+                subtitle = "Yüksek yenileme hızlı ekranlarda takılmayı giderir",
                 uiState = uiState,
                 onEvent = viewModel::onEvent,
                 defaultValue = false,
@@ -202,8 +202,8 @@ fun SettingsPlayerRenderingScreen(viewModel: SettingsViewModel) {
 
             MviSettingsToggle(
                 key = PlayerConfig.PREF_AMBIENT_MODE,
-                label = "Ambient Mode (Blurred Borders)",
-                subtitle = "Fills letterbox and pillarbox bars with blurred video edge colors via MPV (forces gpu-next; reopen player if active)",
+                label = "Ortam modu (bulanık kenarlar)",
+                subtitle = "Siyah şeritleri videonun bulanık renkleriyle doldurur (gpu-next gerekir; oynatıcıyı yeniden aç)",
                 uiState = uiState,
                 onEvent = viewModel::onEvent,
                 defaultValue = false,
@@ -213,8 +213,8 @@ fun SettingsPlayerRenderingScreen(viewModel: SettingsViewModel) {
 
             MviSettingsDropdown(
                 key = PlayerConfig.PREF_AMBIENT_BLUR_RADIUS,
-                label = "Ambient Blur Intensity",
-                subtitle = "Controls how softly blurred video colors spread across letterbox bars",
+                label = "Ortam bulanıklığı",
+                subtitle = "Şeritlerdeki bulanıklığın yumuşaklığı",
                 options = listOf(
                     "10" to "Subtle (10px)",
                     "20" to "Balanced (20px — Default)",
@@ -230,8 +230,8 @@ fun SettingsPlayerRenderingScreen(viewModel: SettingsViewModel) {
         SettingsGroupCard(title = "Image Scalers & Color Fidelity") {
             MviSettingsDropdown(
                 key = PlayerConfig.PREF_VIDEO_QUALITY_PROFILE,
-                label = "Rendering Quality Profile",
-                subtitle = "Balancing upscaling algorithms between performance and image sharpness",
+                label = "Görüntü kalitesi profili",
+                subtitle = "Performans ile netlik arasında denge",
                 options = listOf(
                     "balanced" to "Balanced (Spline36 - Clean Sharp Upscaling)",
                     "high_quality" to "High Quality (EWA-Lanczos / GPU-HQ - Max Sharpness)",
@@ -246,8 +246,8 @@ fun SettingsPlayerRenderingScreen(viewModel: SettingsViewModel) {
 
             MviSettingsDropdown(
                 key = PlayerConfig.PREF_DITHERING,
-                label = "Dithering Engine",
-                subtitle = "Smooths out 10-bit to 8-bit color gradients to eliminate step-banding artifacts",
+                label = "Titreştirme (dithering)",
+                subtitle = "Renk geçişlerindeki basamaklanmayı yumuşatır",
                 options = listOf(
                     "fruit" to "Fruit (Error Diffusion - Recommended for 8-bit SDR)",
                     "ordered" to "Ordered Dithering",
@@ -259,11 +259,11 @@ fun SettingsPlayerRenderingScreen(viewModel: SettingsViewModel) {
             )
         }
 
-        SettingsGroupCard(title = "HDR Tone-Mapping & Banding Correction") {
+        SettingsGroupCard(title = "HDR ton eşleme ve bant düzeltme") {
             MviSettingsDropdown(
                 key = PlayerConfig.PREF_HDR_TONE_MAPPING,
-                label = "HDR Tone-Mapping Curve",
-                subtitle = "Algorithm used to compress high-dynamic-range luminance into SDR color gamut",
+                label = "HDR ton eşleme eğrisi",
+                subtitle = "HDR parlaklığını normal ekrana uydurma yöntemi",
                 options = listOf(
                     "spline" to "Spline (Natural Contrast & Color Balance - Recommended)",
                     "bt.2446a" to "BT.2446 Method A (Broad Dynamic Range)",
@@ -280,8 +280,8 @@ fun SettingsPlayerRenderingScreen(viewModel: SettingsViewModel) {
 
             MviSettingsToggle(
                 key = PlayerConfig.PREF_HDR_COMPUTE_PEAK,
-                label = "Compute Dynamic Scene Peak",
-                subtitle = "Measures per-frame peak brightness to avoid washed-out grey tones on SDR desktop monitors",
+                label = "Sahne parlaklığını ölç",
+                subtitle = "Normal ekranlarda soluk gri görüntüyü önler",
                 uiState = uiState,
                 onEvent = viewModel::onEvent,
                 defaultValue = true,
@@ -291,8 +291,8 @@ fun SettingsPlayerRenderingScreen(viewModel: SettingsViewModel) {
 
             MviSettingsDropdown(
                 key = PlayerConfig.PREF_DEBAND_QUALITY,
-                label = "Debanding Filter",
-                subtitle = "Smoothes compression macroblocks and color banding across sky and gradient scenes",
+                label = "Bant giderme süzgeci",
+                subtitle = "Gökyüzü gibi geçişlerdeki bantlaşmayı yumuşatır",
                 options = listOf(
                     "off" to "Disabled (Raw Stream Bitstream)",
                     "light" to "Light (Fast - removes subtle banding)",
@@ -305,11 +305,11 @@ fun SettingsPlayerRenderingScreen(viewModel: SettingsViewModel) {
             )
         }
 
-        SettingsGroupCard(title = "Buffer Engine & Seeking") {
+        SettingsGroupCard(title = "Ön bellek ve sarma") {
             MviSettingsDropdown(
                 key = PlayerConfig.PREF_VIDEO_BUFFER_SIZE,
                 label = "Video ön belleği (RAM)",
-                subtitle = "Maximum memory allocated to demuxer stream cache (enforced 100 MB safe minimum)",
+                subtitle = "Yayın ön belleği için en çok bellek (en az 100 MB)",
                 options = listOf(
                     "100000000" to "100 MB (Default / Safe Minimum)",
                     "250000000" to "250 MB (Recommended for 1080p)",
@@ -325,8 +325,8 @@ fun SettingsPlayerRenderingScreen(viewModel: SettingsViewModel) {
 
             MviSettingsDropdown(
                 key = PlayerConfig.PREF_VIDEO_BUFFER_LENGTH,
-                label = "Forward Buffer Duration",
-                subtitle = "Seconds of video stream demuxer reads ahead into RAM (enforced 30s minimum)",
+                label = "İleri ön bellek süresi",
+                subtitle = "Önceden belleğe alınan süre (en az 30 sn)",
                 options = listOf(
                     "30" to "30 Seconds (Default / Safe Minimum)",
                     "60" to "60 Seconds (1 Minute)",
@@ -342,8 +342,8 @@ fun SettingsPlayerRenderingScreen(viewModel: SettingsViewModel) {
 
             MviSettingsDropdown(
                 key = PlayerConfig.PREF_SEEK_DURATION,
-                label = "Seek Step Duration",
-                subtitle = "Time jumped when pressing Left/Right arrow keys, J/L keys, or mouse side buttons",
+                label = "Sarma adımı",
+                subtitle = "Sol/sağ ok, J/L tuşları ya da fare yan tuşlarıyla atlanan süre",
                 options = listOf(
                     "5" to "5 Seconds",
                     "10" to "10 Seconds (Default)",
@@ -356,11 +356,11 @@ fun SettingsPlayerRenderingScreen(viewModel: SettingsViewModel) {
             )
         }
 
-        SettingsGroupCard(title = "On-Screen Display & Overlays") {
+        SettingsGroupCard(title = "Ekran bilgileri") {
             MviSettingsDropdown(
                 key = PlayerConfig.PREF_PAUSE_INFO_MODE,
                 label = "Duraklatınca bilgi göster",
-                subtitle = "Control if and when title, episode synopsis, and age rating badges appear on pause",
+                subtitle = "Duraklatınca başlık, özet ve yaş sınırı gösterilsin mi",
                 options = listOf(
                     "delay_5s" to "After 5 Seconds Idle (Recommended)",
                     "delay_10s" to "After 10 Seconds Idle",
@@ -377,8 +377,8 @@ fun SettingsPlayerRenderingScreen(viewModel: SettingsViewModel) {
 
             MviSettingsToggle(
                 key = PlayerConfig.PREF_PAUSE_SHOW_CAST,
-                label = "Show Starring Cast on Pause",
-                subtitle = "Displays lead actors and character roles alongside synopsis when paused",
+                label = "Duraklatınca oyuncuları göster",
+                subtitle = "Duraklatınca başrol oyuncularını özetle birlikte gösterir",
                 uiState = uiState,
                 onEvent = viewModel::onEvent,
                 defaultValue = true,
@@ -388,8 +388,8 @@ fun SettingsPlayerRenderingScreen(viewModel: SettingsViewModel) {
 
             MviSettingsToggle(
                 key = PlayerConfig.PREF_SHOW_CLOCK,
-                label = "Show Clock in Player",
-                subtitle = "Displays current real-world time in the top bar during playback",
+                label = "Oynatıcıda saati göster",
+                subtitle = "Oynatırken üst çubukta saati gösterir",
                 uiState = uiState,
                 onEvent = viewModel::onEvent,
                 defaultValue = false,
@@ -399,8 +399,8 @@ fun SettingsPlayerRenderingScreen(viewModel: SettingsViewModel) {
 
             MviSettingsToggle(
                 key = PlayerConfig.PREF_SHOW_END_TIME,
-                label = "Show Estimated End Time",
-                subtitle = "Displays when the current video will finish playing",
+                label = "Bitiş saatini göster",
+                subtitle = "Videonun ne zaman biteceğini gösterir",
                 uiState = uiState,
                 onEvent = viewModel::onEvent,
                 defaultValue = false,
@@ -411,18 +411,18 @@ fun SettingsPlayerRenderingScreen(viewModel: SettingsViewModel) {
             MviSettingsToggle(
                 key = PlayerConfig.PREF_SHOW_SERVER_QUALITY,
                 label = "Sunucu ve kaliteyi göster",
-                subtitle = "Displays the active streaming server and video quality in the player top bar",
+                subtitle = "Üst çubukta sunucuyu ve kaliteyi gösterir",
                 uiState = uiState,
                 onEvent = viewModel::onEvent,
                 defaultValue = false,
             )
         }
 
-        SettingsGroupCard(title = "Advanced Engine") {
+        SettingsGroupCard(title = "Gelişmiş") {
             MviSettingsDropdown(
                 key = PlayerConfig.PREF_YTDL_FORMAT,
-                label = "yt-dlp Format / Quality",
-                subtitle = "Applies only to external YouTube and yt-dlp extracted stream links",
+                label = "yt-dlp biçimi / kalitesi",
+                subtitle = "Yalnızca YouTube ve yt-dlp bağlantıları için",
                 options = listOf(
                     "bestvideo[height<=?1080]+bestaudio/best" to "1080p (Full HD)",
                     "bestvideo[height<=?720]+bestaudio/best" to "720p (HD)",
@@ -435,13 +435,13 @@ fun SettingsPlayerRenderingScreen(viewModel: SettingsViewModel) {
             )
         }
 
-        SettingsGroupCard(title = "Custom MPV Configuration") {
+        SettingsGroupCard(title = "Özel MPV ayarı") {
             val mpvConfPath = remember { File(PlatformPaths.appDataDir, "mpv.conf").absolutePath }
 
             MviSettingsToggle(
                 key = PlayerConfig.PREF_ENABLE_CUSTOM_MPV_CONF,
-                label = "Load Custom mpv.conf",
-                subtitle = "Applies advanced options from $mpvConfPath if the file exists",
+                label = "Özel mpv.conf yükle",
+                subtitle = "Varsa $mpvConfPath dosyasındaki ayarları uygular",
                 uiState = uiState,
                 onEvent = viewModel::onEvent,
                 defaultValue = false,
@@ -466,7 +466,7 @@ fun SettingsPlayerAutoPlayScreen(
             MviSettingsToggle(
                 key = PlayerConfig.PREF_AUTO_PLAY,
                 label = "Yayınları otomatik oynat",
-                subtitle = "Automatically select and stream the highest scoring seekable source when clicking an episode or movie",
+                subtitle = "Bir bölüme ya da filme tıklayınca en iyi kaynağı kendiliğinden seçip oynatır",
                 uiState = uiState,
                 onEvent = viewModel::onEvent,
                 defaultValue = true,
@@ -476,7 +476,7 @@ fun SettingsPlayerAutoPlayScreen(
             MviSettingsDropdown(
                 key = PlayerConfig.PREF_AUTO_PLAY_TIMEOUT,
                 label = "Yayın deneme zaman aşımı",
-                subtitle = "Maximum duration to wait for a candidate stream connection before failing over to the next mirror",
+                subtitle = "Sonraki kaynağa geçmeden önce beklenecek en uzun süre",
                 options = listOf(
                     "12000" to "12 Seconds (Aggressive)",
                     "15000" to "15 Seconds (Quick)",
@@ -492,11 +492,11 @@ fun SettingsPlayerAutoPlayScreen(
             )
         }
 
-        SettingsGroupCard(title = "Intro & Outro Skipping (AniSkip)") {
+        SettingsGroupCard(title = "Giriş ve bitiş atlama (AniSkip)") {
             MviSettingsToggle(
                 key = PlayerConfig.PREF_ENABLE_SKIP_INTERVALS,
-                label = "Enable Intro & Outro Discovery",
-                subtitle = "Discovers openings, endings, and recaps using AniSkip and embedded chapter markers",
+                label = "Giriş ve bitişi bul",
+                subtitle = "AniSkip ve bölüm işaretleriyle giriş, bitiş ve özetleri bulur",
                 uiState = uiState,
                 onEvent = viewModel::onEvent,
                 defaultValue = true,
@@ -506,8 +506,8 @@ fun SettingsPlayerAutoPlayScreen(
                 HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f))
                 MviSettingsToggle(
                     key = PlayerConfig.PREF_AUTO_SKIP_INTRO,
-                    label = "Auto-Skip Openings & Intros",
-                    subtitle = "Automatically skips intros without needing to press the on-screen skip button",
+                    label = "Girişleri kendiliğinden atla",
+                    subtitle = "Atla düğmesine basmadan girişi atlar",
                     uiState = uiState,
                     onEvent = viewModel::onEvent,
                     defaultValue = false,
@@ -516,8 +516,8 @@ fun SettingsPlayerAutoPlayScreen(
                 HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f))
                 MviSettingsToggle(
                     key = PlayerConfig.PREF_AUTO_SKIP_OUTRO,
-                    label = "Auto-Skip Endings & Outros",
-                    subtitle = "Automatically jumps past ending theme songs and credits",
+                    label = "Bitişleri kendiliğinden atla",
+                    subtitle = "Bitiş müziğini ve jeneriği atlar",
                     uiState = uiState,
                     onEvent = viewModel::onEvent,
                     defaultValue = false,
@@ -525,13 +525,13 @@ fun SettingsPlayerAutoPlayScreen(
             }
         }
 
-        SettingsGroupCard(title = "Episode Protection & Spoilers") {
+        SettingsGroupCard(title = "Bölüm koruması ve sürpriz bozanlar") {
             val lockUnreleasedEpisodes by com.lagradost.cloudstream3.desktop.ui.theme.AppearanceConfig.lockUnreleasedEpisodes.collectAsState()
             val antiSpoilerEnabled by com.lagradost.cloudstream3.desktop.ui.theme.AppearanceConfig.antiSpoilerEnabled.collectAsState()
 
             SettingsToggleItem(
-                label = "Lock Unreleased Episodes",
-                subtitle = "Prevent clicking and playing future/unreleased episodes and display countdown/air date badges",
+                label = "Çıkmamış bölümleri kilitle",
+                subtitle = "Çıkmamış bölümler açılmaz, yayın tarihi gösterilir",
                 checked = lockUnreleasedEpisodes,
                 onCheckedChange = { com.lagradost.cloudstream3.desktop.ui.theme.AppearanceConfig.setLockUnreleasedEpisodes(it) },
             )
@@ -539,8 +539,8 @@ fun SettingsPlayerAutoPlayScreen(
             HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f))
 
             SettingsToggleItem(
-                label = "Anti-Spoiler Mode",
-                subtitle = "Hide episode thumbnails, titles, and descriptions until watched",
+                label = "Sürpriz bozan koruması",
+                subtitle = "İzlenene kadar bölüm resmini, adını ve özetini gizle",
                 checked = antiSpoilerEnabled,
                 onCheckedChange = { com.lagradost.cloudstream3.desktop.ui.theme.AppearanceConfig.setAntiSpoilerEnabled(it) },
             )

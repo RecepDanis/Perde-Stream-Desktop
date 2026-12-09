@@ -398,7 +398,7 @@ fun ExploreCatalogSettingsDialog(
                     colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary),
                 ) {
                     Text(
-                        text = "Done",
+                        text = "Tamam",
                         color = Color.Black,
                         fontWeight = FontWeight.Bold,
                         fontSize = 13.sp,

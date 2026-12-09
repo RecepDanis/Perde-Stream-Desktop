@@ -495,7 +495,7 @@ fun MangaHomeScreen(
                         icon = Icons.AutoMirrored.Filled.MenuBook,
                         title = "Failed Loading Manga",
                         subtitle = state.errorMessage ?: "Unknown source error",
-                        actionLabel = "Retry",
+                        actionLabel = "Tekrar dene",
                         onAction = { viewModel.onEvent(MangaHomeUiEvent.OnRetry) },
                         modifier = Modifier.padding(top = contentTopPadding, bottom = bottomInset),
                     )
@@ -511,7 +511,7 @@ fun MangaHomeScreen(
                             icon = Icons.AutoMirrored.Filled.MenuBook,
                             title = "Nothing Found on $sourceName",
                             subtitle = "Try refreshing the source or switching to another Mihon source.",
-                            actionLabel = "Retry",
+                            actionLabel = "Tekrar dene",
                             onAction = { viewModel.onEvent(MangaHomeUiEvent.OnRetry) },
                             modifier = Modifier.padding(top = contentTopPadding, bottom = bottomInset),
                         )
@@ -944,7 +944,7 @@ fun MangaHomeScreen(
         },
         dismissButton = {
             DesktopTextButton(onClick = { showClearContinueConfirm = false }) {
-                Text("Cancel")
+                Text("Vazgeç")
             }
         },
     )

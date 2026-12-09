@@ -116,12 +116,12 @@ data class StremioStreamItem(
 
 @JsonIgnoreProperties(ignoreUnknown = true)
 enum class StremioAddonType(val label: String, val badge: String) {
-    ALL("Tümü", "All"),
-    STREAMING("Yayınlar", "Streams"),
-    SUBTITLES("Altyazılar", "Subtitles"),
+    ALL("All", "All"),
+    STREAMING("Streams", "Streams"),
+    SUBTITLES("Subtitles", "Subtitles"),
     METADATA("Metadata", "Metadata"),
-    CATALOG("Kataloglar", "Catalogs"),
-    OTHER("Diğer", "Addon");
+    CATALOG("Catalogs", "Catalogs"),
+    OTHER("Other", "Addon");
 }
 
 val ManagedStremioAddon.primaryType: StremioAddonType

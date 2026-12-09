@@ -15,11 +15,11 @@ import com.lagradost.common.storage.DesktopWatchType
 
 enum class SortOption(val title: String) {
     RECENTLY_UPDATED("Recently Updated / Added"),
-    DATE_ADDED_ASC("Eklenme tarihi (eski)"),
-    ALPHA_ASC("Alfabetik (A-Z)"),
-    ALPHA_DESC("Alfabetik (Z-A)"),
-    SCORE_DESC("Puanım (yüksekten)"),
-    YEAR_DESC("Çıkış yılı (yeni)"),
+    DATE_ADDED_ASC("Date Added (Oldest)"),
+    ALPHA_ASC("Alphabetical (A-Z)"),
+    ALPHA_DESC("Alphabetical (Z-A)"),
+    SCORE_DESC("My Score (High-Low)"),
+    YEAR_DESC("Release Year (Newest)"),
 }
 
 @Immutable
@@ -30,12 +30,12 @@ sealed interface LibrarySection {
 }
 
 enum class LibraryWatchTab(val label: String, val filterStatus: UnifiedWatchStatus?) {
-    ALL("Tümü", null),
+    ALL("All", null),
     WATCHING("Watching", UnifiedWatchStatus.WATCHING),
     PLAN_TO_WATCH("Plan to Watch", UnifiedWatchStatus.PLAN_TO_WATCH),
-    COMPLETED("Tamamlandı", UnifiedWatchStatus.COMPLETED),
+    COMPLETED("Completed", UnifiedWatchStatus.COMPLETED),
     ON_HOLD("On Hold", UnifiedWatchStatus.PAUSED),
-    DROPPED("Bırakıldı", UnifiedWatchStatus.DROPPED),
+    DROPPED("Dropped", UnifiedWatchStatus.DROPPED),
     REWATCHING("Re-watching", UnifiedWatchStatus.REWATCHING),
 }
 

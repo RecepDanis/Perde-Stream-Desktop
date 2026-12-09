@@ -273,7 +273,7 @@ fun AvatarCropperDialog(
                     onClick = onDismiss,
                     enabled = !uiState.isCropping,
                 ) {
-                    Text("Cancel")
+                    Text("Vazgeç")
                 }
                 Spacer(Modifier.width(8.dp))
                 DesktopButton(

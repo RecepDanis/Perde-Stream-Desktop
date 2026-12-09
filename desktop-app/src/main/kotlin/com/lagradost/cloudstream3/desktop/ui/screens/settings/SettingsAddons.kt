@@ -85,9 +85,9 @@ fun SettingsAddons(
         CloudstreamAlertDialog(
             show = true,
             onDismissRequest = { addonToDelete = null },
-            title = { Text("Remove Stremio Addon") },
+            title = { Text("Stremio eklentisini kaldır") },
             text = {
-                Text("Are you sure you want to remove '${addon.name}'? You can re-install this manifest anytime.")
+                Text("'${addon.name}' kaldırılsın mı? İstediğin zaman yeniden kurabilirsin.")
             },
             confirmButton = {
                 DesktopTextButton(
@@ -101,7 +101,7 @@ fun SettingsAddons(
             },
             dismissButton = {
                 DesktopTextButton(onClick = { addonToDelete = null }) {
-                    Text("Cancel")
+                    Text("Vazgeç")
                 }
             },
         )
@@ -138,9 +138,9 @@ fun SettingsAddons(
             verticalArrangement = Arrangement.spacedBy(if (isCompactHeight) 10.dp else 12.dp),
         ) {
             ExtensionSectionHeader(
-                title = "Stremio Addons & Manifests",
+                title = "Stremio eklentileri",
                 count = addons.size,
-                subtitle = "Install community web manifests to expand video stream sources, subtitles, and catalogs",
+                subtitle = "Manifest adresi ekleyerek yeni yayın kaynakları, altyazılar ve kataloglar kur",
                 leadingIcon = Icons.Default.Public,
                 actions = {
                     DesktopOutlinedButton(
@@ -185,7 +185,7 @@ fun SettingsAddons(
                         viewModel.onEvent(ExtensionsUiEvent.OnClearStremioAddonStatus)
                     }
                 },
-                placeholder = "Paste manifest URL (https://.../manifest.json or stremio://...)",
+                placeholder = "Manifest adresini yapıştır (https://.../manifest.json ya da stremio://...)",
                 buttonLabel = "Install Addon",
                 buttonIcon = Icons.Default.Add,
                 isSubmitting = uiState.isInstallingStremioAddon,
@@ -230,7 +230,7 @@ fun SettingsAddons(
                 ExtensionSearchToolbar(
                     query = searchQuery,
                     onQueryChange = { searchQuery = it },
-                    placeholder = "Search ${addons.size} installed manifests...",
+                    placeholder = "Kurulu ${addons.size} eklentide ara...",
                     matchCount = filteredAddons.size,
                     trailingControls = {
                         if (!isCompactWidth) {
@@ -254,17 +254,17 @@ fun SettingsAddons(
                 addons.isEmpty() -> {
                     ExtensionEmptyStateCard(
                         icon = Icons.Default.Public,
-                        title = "No Stremio Addons Installed",
-                        description = "Paste a community web manifest URL above to add stream sources, subtitles, metadata, or catalogs.",
+                        title = "Kurulu Stremio eklentisi yok",
+                        description = "Yayın kaynağı, altyazı ya da katalog eklemek için yukarıya bir manifest adresi yapıştır.",
                         modifier = Modifier.weight(1f),
                     )
                 }
                 filteredAddons.isEmpty() -> {
                     ExtensionEmptyStateCard(
                         icon = Icons.Outlined.FolderOpen,
-                        title = "No matching Stremio addons",
-                        description = "No addons matched your current search or '${selectedTypeFilter.label}' filter.",
-                        actionLabel = "Reset Filters",
+                        title = "Eşleşen Stremio eklentisi yok",
+                        description = "Aramana ya da '${selectedTypeFilter.label}' süzgecine uyan eklenti yok.",
+                        actionLabel = "Süzgeçleri sıfırla",
                         onAction = {
                             searchQuery = ""
                             selectedTypeFilter = StremioAddonType.ALL
@@ -548,11 +548,11 @@ internal fun AddonItemCard(
                     CapabilityChip(label = "Altyazılar", color = MaterialTheme.colorScheme.secondary, icon = Icons.Default.Subtitles)
                 }
                 if (addon.providesMetadata) {
-                    CapabilityChip(label = "Metadata", color = MaterialTheme.colorScheme.tertiary, icon = Icons.Default.Movie)
+                    CapabilityChip(label = "Bilgiler", color = MaterialTheme.colorScheme.tertiary, icon = Icons.Default.Movie)
                 }
                 if (addon.providesCatalogs || addon.catalogsSummary.isNotEmpty()) {
                     CapabilityChip(
-                        label = "${addon.catalogsSummary.size.coerceAtLeast(1)} Catalogs",
+                        label = "${addon.catalogsSummary.size.coerceAtLeast(1)} katalog",
                         color = Color(0xFF4CAF50),
                         icon = Icons.Default.Folder,
                     )

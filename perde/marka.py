@@ -59,7 +59,6 @@ def main():
         elif new not in s:
             print('BULUNAMADI:', rel, repr(old[:70]), n); bad += 1
     installer()
-    icons()
     for wf in ('ci.yml', 'release.yml'):  # yerine .github/workflows/perde-derle.yml
         p = os.path.join(ROOT, '.github', 'workflows', wf)
         if os.path.exists(p):

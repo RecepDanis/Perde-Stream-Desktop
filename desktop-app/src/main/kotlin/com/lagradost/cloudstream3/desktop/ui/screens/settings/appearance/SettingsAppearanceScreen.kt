@@ -46,7 +46,7 @@ fun SettingsAppearanceScreen(onNavigateToSubScreen: (SettingsSubScreen) -> Unit 
         SettingsHubCard(
             icon = Icons.Default.Palette,
             title = "Tema ve renkler",
-            subtitle = "Light/Dark/AMOLED mode, button & profile shapes, accent color, canvas background, and curated presets.",
+            subtitle = "Açık/koyu/AMOLED tema, düğme ve profil şekilleri, vurgu rengi ve hazır temalar.",
             badge = themeBadge,
             onClick = { onNavigateToSubScreen(SettingsSubScreen.APPEARANCE_THEME_WALLPAPER) },
         )
@@ -55,7 +55,7 @@ fun SettingsAppearanceScreen(onNavigateToSubScreen: (SettingsSubScreen) -> Unit 
         SettingsHubCard(
             icon = Icons.Default.TextFields,
             title = "Yazı tipi",
-            subtitle = "App-wide font family selection and custom font file installer (.ttf / .otf).",
+            subtitle = "Uygulamanın yazı tipi ve özel yazı tipi kurma (.ttf / .otf).",
             badge = selectedFont,
             onClick = { onNavigateToSubScreen(SettingsSubScreen.APPEARANCE_TYPOGRAPHY) },
         )
@@ -63,8 +63,8 @@ fun SettingsAppearanceScreen(onNavigateToSubScreen: (SettingsSubScreen) -> Unit 
         // 3 — Wallpaper & Ambience
         SettingsHubCard(
             icon = Icons.Default.Wallpaper,
-            title = "Wallpaper & Ambience",
-            subtitle = "Custom background image, ambient glow, blur and vignette controls, and performance mode for lower-end hardware.",
+            title = "Duvar kâğıdı ve ortam",
+            subtitle = "Arka plan resmi, ışıma, bulanıklık ve zayıf bilgisayarlar için performans modu.",
             badge = ambienceBadge,
             onClick = { onNavigateToSubScreen(SettingsSubScreen.APPEARANCE_WALLPAPER_AMBIENCE) },
         )
@@ -73,7 +73,7 @@ fun SettingsAppearanceScreen(onNavigateToSubScreen: (SettingsSubScreen) -> Unit 
         SettingsHubCard(
             icon = Icons.Default.Dashboard,
             title = "Afişler ve kartlar",
-            subtitle = "Clean mode, provider badges, title auto-cleaning, quality tags, card shadows, and Poster Studio.",
+            subtitle = "Sade mod, kaynak rozetleri, başlık temizleme, kalite etiketleri ve kart gölgeleri.",
             badge = providerBadgeDisplayMode.label,
             onClick = { onNavigateToSubScreen(SettingsSubScreen.APPEARANCE_POSTERS_BADGES) },
         )
@@ -81,8 +81,8 @@ fun SettingsAppearanceScreen(onNavigateToSubScreen: (SettingsSubScreen) -> Unit 
         // 5 — Home Screen
         SettingsHubCard(
             icon = Icons.Default.PlayArrow,
-            title = "Home Screen",
-            subtitle = "Hero spotlight carousel, Continue Watching row, banner layout style, auto-slide delay, and backdrop blur.",
+            title = "Ana sayfa",
+            subtitle = "Öne çıkanlar, İzlemeye devam et satırı, afiş yerleşimi ve arka plan bulanıklığı.",
             badge = if (heroEnabled) "Hero Active" else "Hero Off",
             onClick = { onNavigateToSubScreen(SettingsSubScreen.APPEARANCE_HOME_FEED) },
         )
@@ -91,17 +91,17 @@ fun SettingsAppearanceScreen(onNavigateToSubScreen: (SettingsSubScreen) -> Unit 
         SettingsHubCard(
             icon = Icons.Default.Layers,
             title = "Ayrıntı sayfası yerleşimi",
-            subtitle = "Modular drag-and-drop section ordering. Show or hide trailers, cast, watch history, and recommendations.",
-            badge = "Modular Sections",
+            subtitle = "Bölümleri sürükleyerek sırala. Fragman, oyuncular, geçmiş ve önerileri göster/gizle.",
+            badge = "Bölümlü",
             onClick = { onNavigateToSubScreen(SettingsSubScreen.DETAILS_LAYOUT) },
         )
 
         // 7 — Navigation & Dock
         SettingsHubCard(
             icon = Icons.Default.GridView,
-            title = "Navigation & Dock",
-            subtitle = "Dock position, floating vs edge style, button reorder, global UI zoom scale, and clock format.",
-            badge = "${dockPosition.label} Dock",
+            title = "Menü ve yerleşim",
+            subtitle = "Menü konumu ve stili, düğme sırası, arayüz boyutu ve saat biçimi.",
+            badge = "${dockPosition.label} menü",
             onClick = { onNavigateToSubScreen(SettingsSubScreen.APPEARANCE_NAV_DOCK) },
         )
     }

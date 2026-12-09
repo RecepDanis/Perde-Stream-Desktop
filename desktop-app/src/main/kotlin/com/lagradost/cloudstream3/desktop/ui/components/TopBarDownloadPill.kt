@@ -92,7 +92,7 @@ fun TopBarDownloadPill() {
                             modifier = Modifier.size(18.dp),
                         )
                         Text(
-                            text = "${activeTask.title}: Done",
+                            text = "${activeTask.title}: bitti",
                             style = MaterialTheme.typography.bodySmall,
                             fontWeight = FontWeight.SemiBold,
                             color = if (isLightMode) Color(0xFF2E7D32) else Color(0xFF81C784),
@@ -259,11 +259,11 @@ fun TopBarDownloadPill() {
                             },
                             colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.error),
                         ) {
-                            Text("Cancel Download")
+                            Text("İndirmeyi iptal et")
                         }
                         Spacer(modifier = Modifier.width(8.dp))
                         DesktopButton(onClick = { showDetailsDialog = false }) {
-                            Text("Hide to Background")
+                            Text("Arka plana al")
                         }
                     } else {
                         DesktopButton(
@@ -272,7 +272,7 @@ fun TopBarDownloadPill() {
                                 showDetailsDialog = false
                             },
                         ) {
-                            Text("Done")
+                            Text("Tamam")
                         }
                     }
                 }

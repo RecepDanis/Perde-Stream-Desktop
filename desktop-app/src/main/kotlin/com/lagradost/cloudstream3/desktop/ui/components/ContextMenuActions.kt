@@ -162,7 +162,7 @@ internal fun WatchHistoryContextMenuActions(
 
     state.onReLink?.let { relink ->
         ActionMenuItem(
-            text = "Relink source…",
+            text = "Kaynağı yeniden bağla…",
             icon = Icons.Default.Sync,
             onClick = {
                 state.dismiss()
@@ -172,7 +172,7 @@ internal fun WatchHistoryContextMenuActions(
     }
 
     ActionMenuItem(
-        text = "Remove from Continue Watching",
+        text = "İzlemeye devam et listesinden çıkar",
         icon = Icons.Default.Delete,
         color = MaterialTheme.colorScheme.error,
         onClick = {
@@ -257,7 +257,7 @@ internal fun BookmarkContextMenuActions(state: GlobalContextMenuState) {
     }
 
     ActionMenuItem(
-        text = "Re-link to Provider...",
+        text = "Kaynağa yeniden bağla...",
         icon = Icons.Default.Sync,
         onClick = {
             state.dismiss()
@@ -266,7 +266,7 @@ internal fun BookmarkContextMenuActions(state: GlobalContextMenuState) {
     )
 
     ActionMenuItem(
-        text = "Search on Other Providers...",
+        text = "Başka kaynaklarda ara...",
         icon = Icons.Default.Search,
         onClick = {
             state.dismiss()
@@ -299,7 +299,7 @@ internal fun DownloadContextMenuActions(state: GlobalContextMenuState) {
 
     if (state.onOpenInExplorer != null) {
         ActionMenuItem(
-            text = "Show in File Explorer",
+            text = "Klasörde göster",
             icon = Icons.Default.FolderOpen,
             onClick = {
                 state.dismiss()
@@ -309,7 +309,7 @@ internal fun DownloadContextMenuActions(state: GlobalContextMenuState) {
     }
 
     ActionMenuItem(
-        text = "Delete This File (${formatBytes(task.downloadedBytes)})",
+        text = "Bu dosyayı sil (${formatBytes(task.downloadedBytes)})",
         icon = Icons.Default.Delete,
         color = MaterialTheme.colorScheme.error,
         onClick = {
@@ -320,7 +320,7 @@ internal fun DownloadContextMenuActions(state: GlobalContextMenuState) {
 
     if (state.showTaskCount > 1 && state.onDeleteShow != null) {
         ActionMenuItem(
-            text = "Delete Entire Show (${state.showTaskCount} episodes • ${formatBytes(state.showTotalBytes)})",
+            text = "Tüm diziyi sil (${state.showTaskCount} bölüm • ${formatBytes(state.showTotalBytes)})",
             icon = Icons.Default.DeleteSweep,
             color = MaterialTheme.colorScheme.error,
             onClick = {
@@ -441,7 +441,7 @@ internal fun EpisodeContextMenuActions(
 
     if (!isEpisodeLocked && state.enableDownloadButtons && state.onDownloadEpisode != null) {
         ActionMenuItem(
-            text = "Download episode",
+            text = "Bölümü indir",
             icon = Icons.Default.Download,
             onClick = {
                 state.dismiss()

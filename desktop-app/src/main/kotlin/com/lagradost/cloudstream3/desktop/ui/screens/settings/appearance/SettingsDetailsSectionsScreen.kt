@@ -77,7 +77,7 @@ fun SettingsDetailsSectionsScreen() {
     }
 
     SettingsScrollablePage(verticalSpacing = 24.dp) {
-        SettingsGroupCard(title = "Modular Sections & Drag Reorder") {
+        SettingsGroupCard(title = "Bölümler ve sıralama") {
             Row(
                 modifier = Modifier.fillMaxWidth().padding(bottom = 8.dp),
                 horizontalArrangement = Arrangement.SpaceBetween,
@@ -85,13 +85,13 @@ fun SettingsDetailsSectionsScreen() {
             ) {
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
-                        text = "Arrange Details Page Sections",
+                        text = "Ayrıntı sayfası bölümlerini düzenle",
                         style = MaterialTheme.typography.titleMedium,
                         color = MaterialTheme.colorScheme.onSurface,
                         fontWeight = FontWeight.SemiBold,
                     )
                     Text(
-                        text = "Drag the handles (⠿) to reorder sections, or toggle them on and off",
+                        text = "Bölümleri tutamaçlardan (⠿) sürükleyerek sırala ya da aç/kapat",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )

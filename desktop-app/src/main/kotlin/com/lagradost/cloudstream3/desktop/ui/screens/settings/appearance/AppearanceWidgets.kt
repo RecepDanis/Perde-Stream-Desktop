@@ -346,7 +346,7 @@ fun CustomColorStudioDialog(
                     DesktopOutlinedButton(
                         onClick = onDismiss,
                     ) {
-                        Text("Cancel")
+                        Text("Vazgeç")
                     }
                     DesktopButton(
                         onClick = {

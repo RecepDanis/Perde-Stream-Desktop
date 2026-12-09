@@ -288,7 +288,7 @@ fun LocalBookmarkCard(
                         }
                     } else if (hasConnectedTrackers) {
                         DesktopBadgePill(
-                            text = "Not Synced",
+                            text = "Eşitlenmedi",
                             containerColor = Color.Black.copy(alpha = 0.72f),
                             contentColor = Color.White.copy(alpha = 0.72f),
                             fontWeight = FontWeight.Normal,
@@ -348,7 +348,7 @@ fun LocalBookmarkCard(
                     ) {
                         Icon(Icons.Default.Warning, contentDescription = null, tint = Color.White, modifier = Modifier.size(10.dp))
                         Text(
-                            text = "${bookmark.apiName} (Missing)",
+                            text = "${bookmark.apiName} (yok)",
                             fontSize = 9.sp,
                             fontWeight = FontWeight.Bold,
                             color = Color.White,

@@ -59,7 +59,7 @@ fun SeasonSelectionDialog(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Text(
-                    text = "Select Season",
+                    text = "Sezon seç",
                     style = MaterialTheme.typography.titleLarge,
                     fontWeight = FontWeight.Bold,
                 )
@@ -156,7 +156,7 @@ fun SeasonSelectionDialog(
 
                             if (epCount > 0) {
                                 Text(
-                                    text = "$epCount Episodes",
+                                    text = "$epCount bölüm",
                                     style = MaterialTheme.typography.labelSmall.copy(fontSize = 12.sp),
                                     color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.65f),
                                 )

@@ -84,7 +84,7 @@ fun SettingsPlayerDownloadsScreen(viewModel: SettingsViewModel) {
                         onClick = {
                             scope.launch(Dispatchers.IO) {
                                 val selected = NativeFileDialog.chooseDirectory(
-                                    title = "Select Download Directory",
+                                    title = "İndirme klasörü seç",
                                     category = NativeFileDialog.Category.DOWNLOADS,
                                     initialDirectory = currentPath,
                                 )
@@ -106,12 +106,12 @@ fun SettingsPlayerDownloadsScreen(viewModel: SettingsViewModel) {
                                     java.awt.Desktop.getDesktop().open(File(currentPath))
                                 } catch (e: Exception) {
                                     AppLogger.e("Failed to open download folder in explorer", e)
-                                    AppToastManager.showError("Unable to open folder in system explorer")
+                                    AppToastManager.showError("Klasör açılamadı")
                                 }
                             }
                         },
                     ) {
-                        Text("Open in Explorer")
+                        Text("Klasörde aç")
                     }
                 }
             }
@@ -210,12 +210,12 @@ fun SettingsPlayerDownloadsScreen(viewModel: SettingsViewModel) {
                                     java.awt.Desktop.getDesktop().open(File(currentScreenshotPath))
                                 } catch (e: Exception) {
                                     AppLogger.e("Failed to open screenshot folder in explorer", e)
-                                    AppToastManager.showError("Unable to open folder in system explorer")
+                                    AppToastManager.showError("Klasör açılamadı")
                                 }
                             }
                         },
                     ) {
-                        Text("Open in Explorer")
+                        Text("Klasörde aç")
                     }
                 }
             }

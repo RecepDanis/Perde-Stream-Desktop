@@ -70,7 +70,7 @@ object CrashRecoveryManager {
         com.lagradost.common.logging.LogBuffer.record(
             level = com.lagradost.common.logging.LogLevel.ERROR,
             tag = "PreviousCrash",
-            message = "Previous session crashed. Full report & stack trace:\n${reportText.take(6000)}",
+            message = "Önceki oturum çöktü. Tam rapor:\n${reportText.take(6000)}",
         )
     }
 

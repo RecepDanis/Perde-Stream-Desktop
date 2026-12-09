@@ -41,11 +41,11 @@ import com.lagradost.cloudstream3.desktop.ui.components.desktopInteractiveFocus
 import com.lagradost.cloudstream3.fixUrlNull
 
 enum class CastFilterCategory(val label: String) {
-    ALL("Tümü"),
-    CAST("Oyuncular"),
-    DIRECTORS("Yönetmenler"),
-    WRITERS("Yazarlar ve yaratıcılar"),
-    PRODUCERS("Yapımcılar"),
+    ALL("All"),
+    CAST("Cast"),
+    DIRECTORS("Directors"),
+    WRITERS("Writers & Creators"),
+    PRODUCERS("Producers"),
 }
 
 @Composable
@@ -138,7 +138,7 @@ fun FullCastDialog(
                     value = searchQuery,
                     onValueChange = { searchQuery = it },
                     placeholder = {
-                        Text("Search cast & crew...", fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f))
+                        Text("Oyuncu ya da ekip ara...", fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f))
                     },
                     leadingIcon = {
                         Icon(Icons.Default.Search, contentDescription = null, modifier = Modifier.size(16.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f))

@@ -789,7 +789,7 @@ fun InAppLoginDialog(api: AuthAPI, onDismiss: () -> Unit, onSuccess: (AuthData) 
                 }
 
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-                    DesktopTextButton(onClick = onDismiss) { Text("Cancel") }
+                    DesktopTextButton(onClick = onDismiss) { Text("Vazgeç") }
                     DesktopButton(onClick = {
                         val cleanKey = apiKeyStr.trim()
                         if (isApiKeyOnly && cleanKey.isBlank()) {

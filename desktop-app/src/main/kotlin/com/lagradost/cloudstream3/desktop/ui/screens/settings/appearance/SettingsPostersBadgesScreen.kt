@@ -88,7 +88,7 @@ fun SettingsPostersBadgesScreen(onNavigateToSubScreen: (SettingsSubScreen) -> Un
                 Spacer(Modifier.width(16.dp))
                 Column(modifier = Modifier.weight(1f)) {
                     DesktopTitleBadgeRow(
-                        title = "Cinematic Clean Mode (Master)",
+                        title = "Sade mod",
                         titleStyle = MaterialTheme.typography.titleMedium,
                         spacing = 8.dp,
                     ) {
@@ -102,7 +102,7 @@ fun SettingsPostersBadgesScreen(onNavigateToSubScreen: (SettingsSubScreen) -> Un
                     }
                     Spacer(Modifier.height(4.dp))
                     Text(
-                        text = "One-click master switch to strip all plugin/provider names, hide scraper tags, and auto-clean messy release strings across the entire app. Shortcut: Ctrl+Shift+C.",
+                        text = "Tüm uygulamada kaynak adlarını ve sürüm etiketlerini tek tıkla gizler. Kısayol: Ctrl+Shift+C.",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -156,7 +156,7 @@ fun SettingsPostersBadgesScreen(onNavigateToSubScreen: (SettingsSubScreen) -> Un
                             color = MaterialTheme.colorScheme.onSurface,
                         )
                         Text(
-                            text = "Design poster sizing, spacing, typography, and badges with a live preview",
+                            text = "Afiş boyutu, boşluklar, yazı ve rozetleri canlı önizlemeyle ayarla",
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
@@ -165,14 +165,14 @@ fun SettingsPostersBadgesScreen(onNavigateToSubScreen: (SettingsSubScreen) -> Un
                 DesktopFilledTonalButton(
                     onClick = { onNavigateToSubScreen(SettingsSubScreen.POSTER_EDITOR) },
                 ) {
-                    Text("Open Studio")
+                    Text("Aç")
                 }
             }
         }
 
-        SettingsGroupCard(title = "Card Metadata & Badges Placement") {
+        SettingsGroupCard(title = "Kart bilgileri ve rozetler") {
             SettingsDropdownItem(
-                label = "Metadata Placement",
+                label = "Bilgilerin yeri",
                 subtitle = when (posterMetadataPosition) {
                     PosterMetadataPosition.BELOW_POSTER -> "Clean artwork; specs & tags row displayed under title"
                     PosterMetadataPosition.ON_POSTER -> "Rating and tags floating in poster top corners"
@@ -192,8 +192,8 @@ fun SettingsPostersBadgesScreen(onNavigateToSubScreen: (SettingsSubScreen) -> Un
             HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f))
 
             SettingsDropdownItem(
-                label = "Title & Metadata Alignment",
-                subtitle = "Align titles, tags, and rating stars to the card edge or center",
+                label = "Başlık hizası",
+                subtitle = "Başlıkları ve etiketleri kenara ya da ortaya hizala",
                 options = listOf(
                     PosterTextAlignment.LEFT to "Left Aligned",
                     PosterTextAlignment.CENTER to "Center Aligned",
@@ -205,8 +205,8 @@ fun SettingsPostersBadgesScreen(onNavigateToSubScreen: (SettingsSubScreen) -> Un
             HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f))
 
             SettingsDropdownItem(
-                label = "Title Line Clamping",
-                subtitle = "How many lines of title to show before truncating with ellipsis",
+                label = "Başlık satır sayısı",
+                subtitle = "Başlığın kaç satır gösterileceği",
                 options = listOf(
                     1 to "1 Line (Compact & Clean)",
                     2 to "2 Lines (Standard)",
@@ -217,10 +217,10 @@ fun SettingsPostersBadgesScreen(onNavigateToSubScreen: (SettingsSubScreen) -> Un
             )
         }
 
-        SettingsGroupCard(title = "Active Badge Display Modes") {
+        SettingsGroupCard(title = "Rozet gösterimi") {
             SettingsToggleItem(
-                label = "Rating Badges (★ Gold Pill)",
-                subtitle = "Displays star rating pill when metadata is available",
+                label = "Puan rozetleri (★)",
+                subtitle = "Bilgi varsa yıldız puanı gösterir",
                 checked = showRatingBadges,
                 onCheckedChange = { CardMetadataConfig.setShowRatingBadges(it) },
             )
@@ -229,7 +229,7 @@ fun SettingsPostersBadgesScreen(onNavigateToSubScreen: (SettingsSubScreen) -> Un
 
             SettingsToggleItem(
                 label = "Kalite rozetleri (4K / 1080p)",
-                subtitle = "Ultra-HD & Full-HD resolution badges on media cards",
+                subtitle = "Kartlarda 4K ve 1080p rozetleri",
                 checked = autoDetectQuality,
                 onCheckedChange = { CardMetadataConfig.setAutoDetectQuality(it) },
             )
@@ -237,8 +237,8 @@ fun SettingsPostersBadgesScreen(onNavigateToSubScreen: (SettingsSubScreen) -> Un
             HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f))
 
             SettingsToggleItem(
-                label = "SUB / DUB Language Badges",
-                subtitle = "Detects subtitle and dubbed audio tracks automatically from stream tags",
+                label = "Altyazı / dublaj rozetleri",
+                subtitle = "Altyazı ve dublajı yayın etiketlerinden bulur",
                 checked = autoDetectSubDub,
                 onCheckedChange = { CardMetadataConfig.setAutoDetectSubDub(it) },
             )
@@ -246,8 +246,8 @@ fun SettingsPostersBadgesScreen(onNavigateToSubScreen: (SettingsSubScreen) -> Un
             HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f))
 
             SettingsDropdownItem(
-                label = "Provider Badges on Cards",
-                subtitle = "Shows provider source pills in the top-right corner of movie and series posters",
+                label = "Kartlarda kaynak rozeti",
+                subtitle = "Afişlerin sağ üstünde kaynak adını gösterir",
                 options = listOf(
                     com.lagradost.cloudstream3.desktop.ui.theme.ProviderBadgeDisplayMode.HIDDEN to "Hidden (Clean)",
                     com.lagradost.cloudstream3.desktop.ui.theme.ProviderBadgeDisplayMode.ICON_ONLY to "Icon Only (Minimal)",
@@ -260,8 +260,8 @@ fun SettingsPostersBadgesScreen(onNavigateToSubScreen: (SettingsSubScreen) -> Un
             HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f))
 
             SettingsToggleItem(
-                label = "Auto-Clean Messy Release Titles",
-                subtitle = "Automatically strips release tags like [4K], [HDR], [1080p], and codec tags from card titles",
+                label = "Karışık başlıkları temizle",
+                subtitle = "Kart başlıklarından [4K], [HDR], [1080p] gibi etiketleri kaldırır",
                 checked = autoCleanTitles,
                 onCheckedChange = { CardMetadataConfig.setAutoCleanTitles(it) },
             )
@@ -269,17 +269,17 @@ fun SettingsPostersBadgesScreen(onNavigateToSubScreen: (SettingsSubScreen) -> Un
             HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f))
 
             SettingsToggleItem(
-                label = "Hide Details Source Pill",
-                subtitle = "Hides provider name tags on the details page hero banner",
+                label = "Ayrıntı sayfasında kaynağı gizle",
+                subtitle = "Ayrıntı sayfasının üstünde kaynak adını gizler",
                 checked = hideDetailsSource,
                 onCheckedChange = { AppearanceConfig.setHideDetailsSource(it) },
             )
         }
 
-        SettingsGroupCard(title = "Legibility & Drop Shadows") {
+        SettingsGroupCard(title = "Okunurluk ve gölgeler") {
             SettingsToggleItem(
-                label = "UI Element Drop Shadows",
-                subtitle = "Adds cinematic depth shadows under movie cards, badges, and overlay headers",
+                label = "Gölgeler",
+                subtitle = "Kartların, rozetlerin ve başlıkların altına gölge ekler",
                 checked = elementShadowsEnabled,
                 onCheckedChange = { AppearanceConfig.setElementShadowsEnabled(it) },
             )
@@ -287,8 +287,8 @@ fun SettingsPostersBadgesScreen(onNavigateToSubScreen: (SettingsSubScreen) -> Un
             if (elementShadowsEnabled) {
                 HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f))
                 SettingsSliderItem(
-                    label = "Shadow Intensity Multiplier",
-                    subtitle = "${(elementShadowMultiplier * 10).toInt() / 10.0}x intensity",
+                    label = "Gölge yoğunluğu",
+                    subtitle = "${(elementShadowMultiplier * 10).toInt() / 10.0}x yoğunluk",
                     value = elementShadowMultiplier,
                     onValueChange = { AppearanceConfig.setElementShadowMultiplier(it) },
                     valueRange = 0.5f..2.5f,
@@ -300,7 +300,7 @@ fun SettingsPostersBadgesScreen(onNavigateToSubScreen: (SettingsSubScreen) -> Un
 
             SettingsToggleItem(
                 label = "Yazı gölgeleri",
-                subtitle = "Soft subtle drop shadows behind titles and badges for enhanced readability",
+                subtitle = "Okunurluk için başlık ve rozetlerin arkasına hafif gölge",
                 checked = textDropShadowEnabled,
                 onCheckedChange = { AppearanceConfig.setTextDropShadowEnabled(it) },
             )
@@ -309,7 +309,7 @@ fun SettingsPostersBadgesScreen(onNavigateToSubScreen: (SettingsSubScreen) -> Un
                 HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f))
                 SettingsSliderItem(
                     label = "Yazı gölgesi bulanıklığı",
-                    subtitle = "${textDropShadowBlur.toInt()} dp blur",
+                    subtitle = "${textDropShadowBlur.toInt()} dp bulanıklık",
                     value = textDropShadowBlur,
                     onValueChange = { AppearanceConfig.setTextDropShadowBlur(it) },
                     valueRange = 2f..24f,

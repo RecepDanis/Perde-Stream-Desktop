@@ -6,7 +6,7 @@ import com.lagradost.cloudstream3.desktop.ui.screens.StreamFormatFilter
 import com.lagradost.cloudstream3.utils.ExtractorLink
 
 enum class StreamSpecFilter(val label: String) {
-    ALL("Tümü"),
+    ALL("All"),
     DEBRID("⚡ Debrid"),
     REMUX("REMUX"),
     BLURAY("BluRay"),

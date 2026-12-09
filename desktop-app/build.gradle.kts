@@ -606,7 +606,7 @@ val nativeTest by tasks.registering(Test::class) {
 fun registerDistributableSmokeTask(taskName: String, distTaskName: String, distSubdir: String) =
     tasks.register(taskName) {
         group = "verification"
-        description = "Verifies packaged jpackage distributable ($distSubdir) layout and runs Perde-Stream-Desktop.exe --smoke-test."
+        description = "Verifies packaged jpackage distributable ($distSubdir) layout and runs CloudStream-Desktop.exe --smoke-test."
         dependsOn(distTaskName)
 
         doLast {

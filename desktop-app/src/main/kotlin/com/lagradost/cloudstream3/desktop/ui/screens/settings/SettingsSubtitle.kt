@@ -153,11 +153,11 @@ fun SettingsSubtitleEditorScreen(viewModel: SettingsViewModel) {
         }
 
     SettingsScrollablePage(modifier = Modifier.weight(1f).fillMaxWidth()) {
-                SettingsGroupCard(title = "Subtitle Playback & Filtering") {
+                SettingsGroupCard(title = "Altyazı oynatma ve süzme") {
                     MviSettingsToggle(
                         key = PlayerConfig.PREF_SUB_ENABLED,
-                        label = "Enable Subtitles by Default",
-                        subtitle = "Automatically displays the highest-ranking subtitle track matching your Stream Priorities",
+                        label = "Altyazı varsayılan olarak açık",
+                        subtitle = "Önceliklerine uyan en iyi altyazıyı kendiliğinden açar",
                         uiState = uiState,
                         onEvent = viewModel::onEvent,
                         defaultValue = true,
@@ -168,7 +168,7 @@ fun SettingsSubtitleEditorScreen(viewModel: SettingsViewModel) {
                     MviSettingsToggle(
                         key = PlayerConfig.PREF_ENABLE_SUB_OVERRIDE,
                         label = "Gömülü altyazıyı geçersiz kıl",
-                        subtitle = "Forces your custom typography and colors over embedded styles (e.g. ASS/anime subtitles)",
+                        subtitle = "Gömülü altyazı stillerinin yerine kendi yazı tipini ve renklerini kullan",
                         uiState = uiState,
                         onEvent = viewModel::onEvent,
                         defaultValue = true,
@@ -178,8 +178,8 @@ fun SettingsSubtitleEditorScreen(viewModel: SettingsViewModel) {
 
                     MviSettingsToggle(
                         key = PlayerConfig.PREF_SUB_REMOVE_CAPTIONS,
-                        label = "Remove Closed Captions (CC / SDH)",
-                        subtitle = "Automatically filters out hearing-impaired sound effects (e.g. [MUSIC], (screaming)) and speaker tags",
+                        label = "İşitme engelli açıklamalarını kaldır (CC / SDH)",
+                        subtitle = "[MÜZİK], (çığlık) gibi ses açıklamalarını ve konuşmacı etiketlerini kaldırır",
                         uiState = uiState,
                         onEvent = viewModel::onEvent,
                         defaultValue = false,
@@ -189,15 +189,15 @@ fun SettingsSubtitleEditorScreen(viewModel: SettingsViewModel) {
 
                     MviSettingsToggle(
                         key = PlayerConfig.PREF_SUB_REMOVE_BLOAT,
-                        label = "Remove Promotional Bloat",
-                        subtitle = "Strips website advertisements, encoder credits, and sync watermarks from subtitles",
+                        label = "Reklam satırlarını kaldır",
+                        subtitle = "Altyazıdaki site reklamlarını ve çevirmen imzalarını kaldırır",
                         uiState = uiState,
                         onEvent = viewModel::onEvent,
                         defaultValue = true,
                     )
                 }
 
-                SettingsGroupCard(title = "Typography & Text Styling") {
+                SettingsGroupCard(title = "Yazı tipi ve stil") {
                     MviSubtitleColorPickerRow(
                         label = "Yazı rengi",
                         key = PlayerConfig.PREF_SUB_COLOR,
@@ -214,7 +214,7 @@ fun SettingsSubtitleEditorScreen(viewModel: SettingsViewModel) {
                     }
                     MviSettingsDropdown(
                         key = PlayerConfig.PREF_SUB_FONT,
-                        label = "Subtitle Font",
+                        label = "Altyazı yazı tipi",
                         options = fontOptions,
                         uiState = uiState,
                         onEvent = viewModel::onEvent,
@@ -232,7 +232,7 @@ fun SettingsSubtitleEditorScreen(viewModel: SettingsViewModel) {
                                 scope.launch(Dispatchers.IO) {
                                     try {
                                         val chosenFile = com.lagradost.cloudstream3.desktop.utils.NativeFileDialog.open(
-                                            title = "Select Subtitle Font (.ttf, .otf, .woff)",
+                                            title = "Altyazı yazı tipi seç (.ttf, .otf, .woff)",
                                             allowedExtensions = listOf("ttf", "otf", "woff"),
                                             category = com.lagradost.cloudstream3.desktop.utils.NativeFileDialog.Category.FONT,
                                         )
@@ -250,7 +250,7 @@ fun SettingsSubtitleEditorScreen(viewModel: SettingsViewModel) {
                             shape = com.lagradost.cloudstream3.desktop.ui.theme.LocalDesktopButtonShapes.current.compact,
                             contentPadding = PaddingValues(horizontal = 10.dp, vertical = 4.dp),
                         ) {
-                            Text("Install Font (.ttf / .otf)", style = MaterialTheme.typography.labelMedium)
+                            Text("Yazı tipi kur (.ttf / .otf)", style = MaterialTheme.typography.labelMedium)
                         }
 
                         DesktopOutlinedButton(
@@ -262,14 +262,14 @@ fun SettingsSubtitleEditorScreen(viewModel: SettingsViewModel) {
                             shape = com.lagradost.cloudstream3.desktop.ui.theme.LocalDesktopButtonShapes.current.compact,
                             contentPadding = PaddingValues(horizontal = 10.dp, vertical = 4.dp),
                         ) {
-                            Text("Open Fonts Folder", style = MaterialTheme.typography.labelMedium)
+                            Text("Yazı tipi klasörünü aç", style = MaterialTheme.typography.labelMedium)
                         }
                     }
 
                     HorizontalDivider(color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.1f))
 
                     MviSubtitleSliderRow(
-                        label = "Font Size",
+                        label = "Yazı boyutu",
                         key = PlayerConfig.PREF_SUB_SIZE,
                         range = 20f..100f,
                         uiState = uiState,
@@ -281,7 +281,7 @@ fun SettingsSubtitleEditorScreen(viewModel: SettingsViewModel) {
 
                     MviSettingsDropdown(
                         key = PlayerConfig.PREF_SUB_BG,
-                        label = "Background Style",
+                        label = "Arka plan stili",
                         options = listOf("#00000000" to "Transparent", "#80000000" to "Semi-transparent Black", "#FF000000" to "Solid Black"),
                         uiState = uiState,
                         onEvent = viewModel::onEvent,
@@ -295,7 +295,7 @@ fun SettingsSubtitleEditorScreen(viewModel: SettingsViewModel) {
                         horizontalArrangement = Arrangement.SpaceBetween,
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
-                        Text("Font Style", style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.Medium)
+                        Text("Yazı stili", style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.Medium)
                         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                             val subBold = uiState.stringSettings[PlayerConfig.PREF_SUB_BOLD] ?: "no"
                             val subItalic = uiState.stringSettings[PlayerConfig.PREF_SUB_ITALIC] ?: "no"
@@ -327,7 +327,7 @@ fun SettingsSubtitleEditorScreen(viewModel: SettingsViewModel) {
                     MviSettingsToggle(
                         key = PlayerConfig.PREF_SUB_UPPERCASE,
                         label = "Altyazıyı büyük harf yap",
-                        subtitle = "Converts dialogue text into all-caps (UPPERCASE) for high visibility",
+                        subtitle = "Daha iyi okunsun diye altyazıyı büyük harfe çevirir",
                         uiState = uiState,
                         onEvent = viewModel::onEvent,
                         defaultValue = false,
@@ -336,7 +336,7 @@ fun SettingsSubtitleEditorScreen(viewModel: SettingsViewModel) {
                     HorizontalDivider(color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.1f))
 
                     MviSubtitleSliderRow(
-                        label = "Vertical Position",
+                        label = "Dikey konum",
                         key = PlayerConfig.PREF_SUB_POS,
                         range = 70f..100f,
                         uiState = uiState,

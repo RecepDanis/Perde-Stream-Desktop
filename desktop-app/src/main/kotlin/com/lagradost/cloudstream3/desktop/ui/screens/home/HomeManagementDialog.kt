@@ -143,7 +143,7 @@ fun HomeManagementDialog(
                             onClick = { com.lagradost.cloudstream3.desktop.perde.Perde.karisikSec(allProviders); onDismissRequest() },
                         ) { Text("Karışık (rastgele ${com.lagradost.cloudstream3.desktop.perde.Perde.KARISIK_SAYI} kaynak)") }
                         Spacer(modifier = Modifier.width(16.dp))
-                        Text("Enable Multi-Provider Feed", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurface)
+                        Text("Çoklu kaynak akışı", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurface)
                         Spacer(modifier = Modifier.width(8.dp))
                         com.lagradost.cloudstream3.desktop.ui.components.DesktopSwitch(
                             checked = isAdvancedMode,
@@ -320,7 +320,7 @@ fun HomeManagementDialog(
                     pendingTorrentProviderName = null
                 },
             ) {
-                Text("Enable P2P & Use All Sources", color = MaterialTheme.colorScheme.primary)
+                Text("P2P'yi aç ve tüm kaynakları kullan", color = MaterialTheme.colorScheme.primary)
             }
         },
         dismissButton = {
@@ -332,13 +332,13 @@ fun HomeManagementDialog(
                         pendingTorrentProviderName = null
                     },
                 ) {
-                    Text("Cancel")
+                    Text("Vazgeç")
                 }
                 com.lagradost.cloudstream3.desktop.ui.components.DesktopTextButton(
                     onClick = {
                         showHybridTorrentDialog = false
                         val key = pendingTorrentProviderKey
-                        AppToastManager.showInfo("Using direct streams only (torrents skipped)")
+                        AppToastManager.showInfo("Yalnızca doğrudan yayınlar (torrentler atlandı)")
                         if (key != null) {
                             if (isAdvancedMode) {
                                 onToggleProviderActive(key, true)
@@ -351,7 +351,7 @@ fun HomeManagementDialog(
                         pendingTorrentProviderName = null
                     },
                 ) {
-                    Text("Direct Streams Only")
+                    Text("Yalnızca doğrudan yayınlar")
                 }
             }
         },

@@ -136,7 +136,7 @@ fun UniversalUpdateDialog() {
                         }
                         Spacer(modifier = Modifier.height(3.dp))
                         Text(
-                            "Installed: ${activeUpdate.currentVersion}",
+                            "Kurulu: ${activeUpdate.currentVersion}",
                             style = MaterialTheme.typography.bodySmall,
                             color = LocalContentColor.current.copy(alpha = 0.65f),
                         )
@@ -160,7 +160,7 @@ fun UniversalUpdateDialog() {
                             modifier = Modifier.size(15.dp),
                         )
                         Spacer(modifier = Modifier.width(6.dp))
-                        Text("View on GitHub", style = MaterialTheme.typography.labelMedium)
+                        Text("GitHub'da aç", style = MaterialTheme.typography.labelMedium)
                     }
                 }
             }
@@ -287,7 +287,7 @@ fun UniversalUpdateDialog() {
                         )
                         Column {
                             Text(
-                                "Download Interrupted",
+                                "İndirme yarıda kaldı",
                                 style = MaterialTheme.typography.titleSmall,
                                 fontWeight = FontWeight.Bold,
                                 color = MaterialTheme.colorScheme.error,
@@ -371,7 +371,7 @@ fun UniversalUpdateDialog() {
                     onClick = {
                         scope.launch(Dispatchers.IO) {
                             UnifiedUpdateManager.ignoreUpdate(activeUpdate)
-                            AppToastManager.showInfo("Skipped ${activeUpdate.title} ${activeUpdate.newVersion}")
+                            AppToastManager.showInfo("${activeUpdate.title} ${activeUpdate.newVersion} atlandı")
                         }
                     },
                 ) {
@@ -383,7 +383,7 @@ fun UniversalUpdateDialog() {
                     )
                     Spacer(modifier = Modifier.width(6.dp))
                     Text(
-                        "Skip this version",
+                        "Bu sürümü atla",
                         style = MaterialTheme.typography.labelMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.85f),
                     )
@@ -406,9 +406,9 @@ fun UniversalUpdateDialog() {
                                         try {
                                             if (downloadsDir.exists()) {
                                                 sourceFile.copyTo(targetFile, overwrite = true)
-                                                AppToastManager.showSuccess("Saved update to Downloads folder")
+                                                AppToastManager.showSuccess("Güncelleme İndirilenler klasörüne kaydedildi")
                                             } else {
-                                                AppToastManager.showError("Downloads folder not found")
+                                                AppToastManager.showError("İndirilenler klasörü bulunamadı")
                                             }
                                         } catch (e: Exception) {
                                             AppToastManager.showError("Güncelleme kaydedilemedi: ${e.message}")
@@ -416,7 +416,7 @@ fun UniversalUpdateDialog() {
                                     }
                                 },
                             ) {
-                                Text("Save to Downloads")
+                                Text("İndirilenler'e kaydet")
                             }
                             DesktopOutlinedButton(
                                 onClick = {
@@ -428,7 +428,7 @@ fun UniversalUpdateDialog() {
                                     }
                                 },
                             ) {
-                                Text("Open in Folder")
+                                Text("Klasörde aç")
                             }
                             if (isPortable) {
                                 DesktopButton(
@@ -448,7 +448,7 @@ fun UniversalUpdateDialog() {
                                         modifier = Modifier.size(18.dp),
                                     )
                                     Spacer(modifier = Modifier.width(8.dp))
-                                    Text("Open Archive")
+                                    Text("Arşivi aç")
                                 }
                             } else {
                                 DesktopButton(
@@ -464,7 +464,7 @@ fun UniversalUpdateDialog() {
                                         modifier = Modifier.size(18.dp),
                                     )
                                     Spacer(modifier = Modifier.width(8.dp))
-                                    Text("Install & Restart")
+                                    Text("Kur ve yeniden başlat")
                                 }
                             }
                         }
@@ -475,14 +475,14 @@ fun UniversalUpdateDialog() {
                                     AppDownloadManager.cancelDownload("app_update")
                                 },
                             ) {
-                                Text("Cancel")
+                                Text("Vazgeç")
                             }
                             DesktopButton(
                                 onClick = {
                                     UnifiedUpdateManager.dismissDialog()
                                 },
                             ) {
-                                Text("Background")
+                                Text("Arka plan")
                             }
                         }
 
@@ -495,7 +495,7 @@ fun UniversalUpdateDialog() {
                                     UnifiedUpdateManager.downloadAppUpdate(activeUpdate)
                                 },
                             ) {
-                                Text("Retry Download")
+                                Text("İndirmeyi yeniden dene")
                             }
                         }
 

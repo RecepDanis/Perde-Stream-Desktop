@@ -142,10 +142,10 @@ object GlobalMediaLauncher {
         com.lagradost.cloudstream3.desktop.ui.components.CloudstreamAlertDialog(
             show = showNetworkStreamDialog,
             onDismissRequest = { showNetworkStreamDialog = false },
-            title = { androidx.compose.material3.Text("Open Network Stream") },
+            title = { androidx.compose.material3.Text("Ağ yayını aç") },
             text = {
                 androidx.compose.foundation.layout.Column {
-                    androidx.compose.material3.Text("Paste a direct HTTP / HLS .m3u8 stream link below:")
+                    androidx.compose.material3.Text("Doğrudan HTTP / HLS .m3u8 yayın adresini aşağıya yapıştır:")
                     androidx.compose.foundation.layout.Spacer(modifier = androidx.compose.ui.Modifier.height(16.dp))
                     androidx.compose.material3.OutlinedTextField(
                         value = streamUrl,
@@ -170,7 +170,7 @@ object GlobalMediaLauncher {
             },
             dismissButton = {
                 com.lagradost.cloudstream3.desktop.ui.components.DesktopTextButton(onClick = { showNetworkStreamDialog = false }) {
-                    androidx.compose.material3.Text("Cancel")
+                    androidx.compose.material3.Text("Vazgeç")
                 }
             },
         )

@@ -46,20 +46,20 @@ fun SettingsWallpaperAmbienceScreen() {
 
     SettingsScrollablePage {
         // ── Performance ───────────────────────────────────────────────────────
-        SettingsGroupCard(title = "Performance") {
+        SettingsGroupCard(title = "Performans") {
             SettingsToggleItem(
-                label = "Performance Mode",
-                subtitle = "Disables GPU blur effects (backdrop blur, glassmorphism, ambient glow). Recommended for integrated graphics and low-RAM systems.",
+                label = "Performans modu",
+                subtitle = "Bulanıklık ve ışıma efektlerini kapatır. Zayıf ekran kartı ve az belleği olan bilgisayarlar için önerilir.",
                 checked = performanceModeEnabled,
                 onCheckedChange = { AppearanceConfig.setPerformanceModeEnabled(it) },
             )
         }
 
         // ── Ambient Glow ──────────────────────────────────────────────────────
-        SettingsGroupCard(title = "Ambient Glow") {
+        SettingsGroupCard(title = "Ortam ışıması") {
             SettingsToggleItem(
-                label = "Ambient Glow",
-                subtitle = "Soft adaptive backlight projected from active hero content onto the canvas",
+                label = "Ortam ışıması",
+                subtitle = "Öne çıkan yapımın renginden arka plana hafif ışık",
                 checked = ambientGlowEnabled,
                 onCheckedChange = { AppearanceConfig.setAmbientGlowEnabled(it) },
             )
@@ -76,7 +76,7 @@ fun SettingsWallpaperAmbienceScreen() {
             if (ambientGlowEnabled && !isLightMode && !amoledMode) {
                 HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f))
                 SettingsSliderItem(
-                    label = "Intensity",
+                    label = "Yoğunluk",
                     subtitle = "${(ambientGlowIntensity * 100).toInt()}%",
                     value = ambientGlowIntensity,
                     onValueChange = { AppearanceConfig.setAmbientGlowIntensity(it) },
@@ -91,12 +91,12 @@ fun SettingsWallpaperAmbienceScreen() {
                     verticalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
                     Text(
-                        text = "Projection Positions",
+                        text = "Işıma köşeleri",
                         style = MaterialTheme.typography.bodyMedium,
                         fontWeight = FontWeight.SemiBold,
                     )
                     Text(
-                        text = "Select one or more screen corners to project ambient glow",
+                        text = "Işımanın geleceği köşeleri seç",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -126,7 +126,7 @@ fun SettingsWallpaperAmbienceScreen() {
         }
 
         // ── Custom Wallpaper ──────────────────────────────────────────────────
-        SettingsGroupCard(title = "Custom Background Wallpaper") {
+        SettingsGroupCard(title = "Duvar kâğıdı") {
             Column(
                 modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp, horizontal = 4.dp),
                 verticalArrangement = Arrangement.spacedBy(12.dp),
@@ -139,7 +139,7 @@ fun SettingsWallpaperAmbienceScreen() {
                     Column(modifier = Modifier.weight(1f).padding(end = 16.dp)) {
                         Text("Duvar kâğıdı resmi", style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.Medium)
                         Text(
-                            "Set a custom local image as the app background with blur and tint controls",
+                            "Bilgisayarındaki bir resmi arka plan yap; bulanıklık ve renk ayarıyla",
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
@@ -219,7 +219,7 @@ fun SettingsWallpaperAmbienceScreen() {
                                     },
                                     contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp),
                                 ) {
-                                    Text("Change Image")
+                                    Text("Resmi değiştir")
                                 }
                             }
                         }
@@ -248,7 +248,7 @@ fun SettingsWallpaperAmbienceScreen() {
                                 fontWeight = FontWeight.SemiBold,
                             )
                             Text(
-                                text = "Select a high-resolution image to use as your desktop app canvas backdrop",
+                                text = "Arka plan için yüksek çözünürlüklü bir resim seç",
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
@@ -265,7 +265,7 @@ fun SettingsWallpaperAmbienceScreen() {
                             ) {
                                 Icon(Icons.Default.Add, contentDescription = null, modifier = Modifier.size(16.dp))
                                 Spacer(modifier = Modifier.width(6.dp))
-                                Text("Choose Wallpaper (.png, .jpg, .webp)")
+                                Text("Duvar kâğıdı seç (.png, .jpg, .webp)")
                             }
                         }
                     }
@@ -282,7 +282,7 @@ fun SettingsWallpaperAmbienceScreen() {
                         steps = 10,
                     )
                     SettingsSliderItem(
-                        label = "Brightness",
+                        label = "Parlaklık",
                         subtitle = "${(bgImageBrightness * 100).toInt()}%",
                         value = bgImageBrightness,
                         onValueChange = { AppearanceConfig.setBackgroundImageBrightness(it) },
@@ -298,14 +298,14 @@ fun SettingsWallpaperAmbienceScreen() {
                         steps = 9,
                     )
                     SettingsToggleItem(
-                        label = "Vignette",
-                        subtitle = "Darkens image edges for a focused cinema look",
+                        label = "Kenar karartma",
+                        subtitle = "Sinema havası için kenarları karartır",
                         checked = bgImageVignetteEnabled,
                         onCheckedChange = { AppearanceConfig.setBackgroundImageVignetteEnabled(it) },
                     )
                     if (bgImageVignetteEnabled) {
                         SettingsSliderItem(
-                            label = "Vignette Intensity",
+                            label = "Kenar karartma gücü",
                             subtitle = "${(bgImageVignetteIntensity * 100).toInt()}%",
                             value = bgImageVignetteIntensity,
                             onValueChange = { AppearanceConfig.setBackgroundImageVignetteIntensity(it) },
@@ -314,14 +314,14 @@ fun SettingsWallpaperAmbienceScreen() {
                         )
                     }
                     SettingsToggleItem(
-                        label = "Color Tint",
-                        subtitle = "Blends accent color overlay onto wallpaper",
+                        label = "Renk tonu",
+                        subtitle = "Duvar kâğıdına vurgu rengini katar",
                         checked = bgImageTintEnabled,
                         onCheckedChange = { AppearanceConfig.setBackgroundImageTintEnabled(it) },
                     )
                     if (bgImageTintEnabled) {
                         SettingsSliderItem(
-                            label = "Tint Opacity",
+                            label = "Ton saydamlığı",
                             subtitle = "${(bgImageTintAlpha * 100).toInt()}%",
                             value = bgImageTintAlpha,
                             onValueChange = { AppearanceConfig.setBackgroundImageTintAlpha(it) },

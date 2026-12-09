@@ -400,7 +400,7 @@ fun TorboxCloudLibraryView(
                 onClick = { showAddDialog = false },
                 enabled = !isAddingItem,
             ) {
-                Text("Cancel")
+                Text("Vazgeç")
             }
         },
     )
@@ -443,7 +443,7 @@ fun TorboxCloudLibraryView(
                     onClick = { itemToDelete = null },
                     enabled = !isDeleting,
                 ) {
-                    Text("Cancel")
+                    Text("Vazgeç")
                 }
             },
         )

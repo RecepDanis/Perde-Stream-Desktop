@@ -217,7 +217,7 @@ fun EmbeddedVerificationHost() {
                                         EmbeddedVerificationState.dismiss()
                                     },
                                 ) {
-                                    Text("Dismiss for now", style = MaterialTheme.typography.labelMedium)
+                                    Text("Şimdilik kapat", style = MaterialTheme.typography.labelMedium)
                                 }
 
                                 DesktopButton(
@@ -232,7 +232,7 @@ fun EmbeddedVerificationHost() {
                                         contentColor = colorScheme.onError,
                                     ),
                                 ) {
-                                    Text("Don't ask again", style = MaterialTheme.typography.labelMedium)
+                                    Text("Bir daha sorma", style = MaterialTheme.typography.labelMedium)
                                 }
                             }
                         }

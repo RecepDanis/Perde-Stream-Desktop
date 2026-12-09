@@ -59,9 +59,9 @@ fun SettingsNetwork(viewModel: SettingsViewModel) {
             onEvent = viewModel::onEvent,
         )
 
-        SettingsGroupCard(title = "Experimental & Scraper Engine") {
+        SettingsGroupCard(title = "Deneysel ayarlar") {
             Text(
-                text = "Advanced network resolution options for providers and scraping.",
+                text = "Kaynaklar için gelişmiş ağ ayarları.",
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -69,8 +69,8 @@ fun SettingsNetwork(viewModel: SettingsViewModel) {
 
             MviSettingsToggle(
                 key = DesktopDataStore.PREF_ALLOW_CF_BYPASS,
-                label = "Experimental Cloudflare Solver",
-                subtitle = "Resolves Cloudflare Turnstile challenges using the embedded in-app WebView2 engine when required by a source.",
+                label = "Cloudflare çözücü (deneysel)",
+                subtitle = "Bir kaynak isterse Cloudflare doğrulamasını uygulama içinde WebView2 ile çözer.",
                 uiState = uiState,
                 onEvent = viewModel::onEvent,
                 defaultValue = false,
@@ -90,12 +90,12 @@ fun SettingsNetwork(viewModel: SettingsViewModel) {
                 ) {
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
-                            text = "Saved Cookies & Clearance",
+                            text = "Kayıtlı çerezler",
                             style = MaterialTheme.typography.titleMedium,
                             color = MaterialTheme.colorScheme.onSurface,
                         )
                         Text(
-                            text = "Inspect active provider domains, clear stale tokens, or solve Cloudflare challenges manually.",
+                            text = "Kaynak alan adlarını gör, eski çerezleri temizle ya da Cloudflare doğrulamasını elle çöz.",
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
@@ -107,13 +107,13 @@ fun SettingsNetwork(viewModel: SettingsViewModel) {
                         DesktopOutlinedButton(
                             onClick = { showManualSolverDialog = true },
                         ) {
-                            Text("Solve Manually")
+                            Text("Elle çöz")
                         }
 
                         DesktopButton(
                             onClick = { showCookiesDialog = true },
                         ) {
-                            Text("Manage Cookies")
+                            Text("Çerezleri yönet")
                         }
                     }
                 }
@@ -129,12 +129,12 @@ fun SettingsNetwork(viewModel: SettingsViewModel) {
                 ) {
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
-                            text = "Ignored Verification Sites",
+                            text = "Yoksayılan doğrulama siteleri",
                             style = MaterialTheme.typography.titleMedium,
                             color = MaterialTheme.colorScheme.onSurface,
                         )
                         Text(
-                            text = "Sites configured with 'Don't ask again'. Challenge popups are permanently suppressed for these domains.",
+                            text = "'Bir daha sorma' denen siteler. Bu sitelerde doğrulama penceresi açılmaz.",
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
@@ -145,7 +145,7 @@ fun SettingsNetwork(viewModel: SettingsViewModel) {
                     DesktopOutlinedButton(
                         onClick = { showIgnoredDomainsDialog = true },
                     ) {
-                        Box { Text("Manage Ignored Sites") }
+                        Box { Text("Yoksayılan siteleri yönet") }
                     }
                 }
             }

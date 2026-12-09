@@ -443,7 +443,7 @@ fun SettingsAbout() {
                         badgeContainerColor = MaterialTheme.colorScheme.errorContainer.copy(alpha = 0.85f),
                         badgeContentColor = MaterialTheme.colorScheme.onErrorContainer,
                         badgeBorderColor = MaterialTheme.colorScheme.error.copy(alpha = 0.35f),
-                        description = "Unofficial desktop fork source code, alpha releases, native playback layer, and desktop-specific bug tracker.",
+                        description = "Temel alınan masaüstü uygulamasının kaynak kodu, sürümleri ve hata kayıtları.",
                         footerNote = "Report desktop bugs & view releases here",
                         ctaLabel = "Open Desktop GitHub",
                         ctaColor = MaterialTheme.colorScheme.primary,
@@ -484,7 +484,7 @@ fun SettingsAbout() {
 
         // 3. Community Discord (Consolidated Single Entry)
         Column(modifier = Modifier.fillMaxWidth()) {
-            AboutSectionHeader(title = "Community & Support")
+            AboutSectionHeader(title = "Topluluk ve destek")
             AboutThemedSurface(borderOverride = DiscordBlurple.copy(alpha = 0.42f)) {
                 Row(
                     modifier = Modifier
@@ -551,7 +551,7 @@ fun SettingsAbout() {
                             modifier = Modifier.size(16.dp),
                         )
                         Spacer(modifier = Modifier.width(8.dp))
-                        Text("Join Discord", fontWeight = FontWeight.SemiBold)
+                        Text("Discord'a katıl", fontWeight = FontWeight.SemiBold)
                         Spacer(modifier = Modifier.width(6.dp))
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.OpenInNew,
@@ -566,7 +566,7 @@ fun SettingsAbout() {
         // 4. Diagnostics & Logs (Dedicated Action Grid)
         Column(modifier = Modifier.fillMaxWidth()) {
             AboutSectionHeader(
-                title = "Diagnostics & Logs",
+                title = "Tanılama ve kayıtlar",
                 subtitleHint = "Include system summary and logs when reporting desktop bugs",
             )
             AboutThemedSurface {
@@ -574,7 +574,7 @@ fun SettingsAbout() {
                     AboutDiagnosticSpec(
                         icon = if (copiedDiagnostics) Icons.Default.Check else Icons.Default.Info,
                         title = "Sistem özetini kopyala",
-                        subtitle = "App version, OS architecture, JVM runtime & desktop repo",
+                        subtitle = "Uygulama sürümü, işletim sistemi, Java ve depo",
                         trailingLabel = if (copiedDiagnostics) "Copied" else "Copy",
                         onClick = {
                             val summary = buildString {
@@ -595,22 +595,22 @@ fun SettingsAbout() {
                     ),
                     AboutDiagnosticSpec(
                         icon = Icons.Default.Description,
-                        title = "Copy Full Diagnostic Logs",
-                        subtitle = "Recent application log buffer and engine traces",
+                        title = "Tüm tanılama kayıtlarını kopyala",
+                        subtitle = "Son uygulama kayıtları",
                         trailingLabel = if (copyingLogs) "Working..." else "Copy",
                         onClick = { copyLogs(savedCrash = false) },
                     ),
                     AboutDiagnosticSpec(
                         icon = Icons.Default.BugReport,
                         title = "Son çökme raporunu kopyala",
-                        subtitle = "Redacted crash report and previous session logs",
+                        subtitle = "Kişisel bilgisi silinmiş çökme raporu ve önceki oturum kayıtları",
                         trailingLabel = if (copyingLogs) "Working..." else "Copy",
                         onClick = { copyLogs(savedCrash = true) },
                     ),
                     AboutDiagnosticSpec(
                         icon = Icons.Default.FolderOpen,
-                        title = "Open Logs Folder",
-                        subtitle = "Open the directory containing app.log and crash reports",
+                        title = "Kayıt klasörünü aç",
+                        subtitle = "app.log ve çökme raporlarının klasörünü aç",
                         trailingLabel = "Open",
                         onClick = {
                             if (openingFolder) return@AboutDiagnosticSpec
@@ -619,9 +619,9 @@ fun SettingsAbout() {
                                 try {
                                     val opened = withContext(Dispatchers.IO) { openLogsFolder() }
                                     if (opened) {
-                                        AppToastManager.showInfo("Opened logs folder")
+                                        AppToastManager.showInfo("Kayıt klasörü açıldı")
                                     } else {
-                                        AppToastManager.showError("Failed to open logs folder")
+                                        AppToastManager.showError("Kayıt klasörü açılamadı")
                                     }
                                 } finally {
                                     openingFolder = false
@@ -642,7 +642,7 @@ fun SettingsAbout() {
         // 5. Attributions & Tools Used
         Column(modifier = Modifier.fillMaxWidth()) {
             AboutSectionHeader(
-                title = "Attributions & Tools Used",
+                title = "Kullanılan araçlar ve lisanslar",
                 subtitleHint = "Open-source upstream layers, playback engines, shaders & bundled assets",
             )
             AboutThemedSurface {
@@ -690,7 +690,7 @@ fun SettingsAbout() {
                         horizontalArrangement = Arrangement.SpaceBetween,
                     ) {
                         Text(
-                            text = "Complete component notices and derivative terms are maintained in repository docs.",
+                            text = "Tüm lisans bildirimleri depodaki belgelerde.",
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             modifier = Modifier.weight(1f).padding(end = 12.dp),
@@ -768,7 +768,7 @@ fun SettingsAbout() {
                                     AboutRuntimeChip(text = "GNU GPL v3.0")
                                 }
                                 Text(
-                                    text = "Terms, boundaries, and disclaimers governing CloudStream Desktop",
+                                    text = "Kullanım koşulları ve sorumluluk reddi",
                                     style = MaterialTheme.typography.bodySmall,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 )
@@ -780,7 +780,7 @@ fun SettingsAbout() {
                                 onClick = { openUrl("$desktopRepoUrl/blob/main/LEGAL.md") },
                                 contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp),
                             ) {
-                                Text("Open LEGAL.md", fontSize = 12.sp)
+                                Text("LEGAL.md aç", fontSize = 12.sp)
                                 Spacer(modifier = Modifier.width(6.dp))
                                 Icon(Icons.AutoMirrored.Filled.OpenInNew, contentDescription = null, modifier = Modifier.size(13.dp))
                             }
@@ -1495,11 +1495,11 @@ private fun openUrl(url: String) {
             if (Desktop.isDesktopSupported() && Desktop.getDesktop().isSupported(Desktop.Action.BROWSE)) {
                 Desktop.getDesktop().browse(URI(url))
             } else {
-                AppToastManager.showError("Desktop browser action is unavailable on this platform")
+                AppToastManager.showError("Bu sistemde tarayıcı açılamıyor")
             }
         } catch (e: Exception) {
             AppLogger.e("Error opening link $url", e)
-            AppToastManager.showError("Failed to open link")
+            AppToastManager.showError("Bağlantı açılamadı")
         }
     }
 }

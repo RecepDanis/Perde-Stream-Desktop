@@ -116,7 +116,7 @@ fun ProfileWelcomeToast() {
                             verticalArrangement = Arrangement.spacedBy(3.dp),
                         ) {
                             Text(
-                                text = "Welcome back, ${profile.name}!",
+                                text = "Tekrar hoş geldin, ${profile.name}!",
                                 style = MaterialTheme.typography.titleMedium,
                                 fontWeight = FontWeight.Bold,
                                 color = Color.White,

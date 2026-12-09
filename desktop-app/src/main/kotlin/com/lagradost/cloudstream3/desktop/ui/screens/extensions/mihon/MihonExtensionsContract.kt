@@ -14,7 +14,7 @@ import java.io.File
 enum class MihonExtensionsSubTab(val label: String) {
     BROWSE("Browse"),
     INSTALLED("Installed"),
-    REPOSITORIES("Depolar"),
+    REPOSITORIES("Repositories"),
 }
 
 @Immutable

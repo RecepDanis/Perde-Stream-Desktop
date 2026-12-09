@@ -447,7 +447,7 @@ internal fun EmbeddedVideoPlayer(
                     text = {
                         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                             Text(
-                                text = "All stream sources failed or could not be loaded.",
+                                text = "Hiçbir yayın kaynağı çalışmadı.",
                                 style = MaterialTheme.typography.bodyMedium,
                             )
                             if (exhaustedPhase.reason.isNotBlank()) {

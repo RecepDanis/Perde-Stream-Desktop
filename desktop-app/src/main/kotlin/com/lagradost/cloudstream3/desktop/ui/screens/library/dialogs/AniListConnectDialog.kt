@@ -527,7 +527,7 @@ private fun TrackerAccountInlineContent(
                                     onClick = { onEvent(LibraryTrackerUiEvent.OnCancelBrowserAuth) },
                                     modifier = Modifier.height(40.dp),
                                 ) {
-                                    Text("Cancel")
+                                    Text("Vazgeç")
                                 }
                             }
 
@@ -803,7 +803,7 @@ fun TrackerDisconnectConfirmDialog(
                 onClick = { onEvent(LibraryTrackerUiEvent.OnDismissDisconnectConfirm) },
                 modifier = Modifier.height(40.dp),
             ) {
-                Text("Cancel")
+                Text("Vazgeç")
             }
         },
     )

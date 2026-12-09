@@ -196,7 +196,6 @@ class DesktopHomeViewModel(
                 activeProviderRepository.setActiveProviders(current)
             }
             is HomeUiEvent.OnSetSingleProvider -> {
-                com.lagradost.cloudstream3.desktop.perde.Perde.karisikKapat()
                 activeProviderRepository.setActiveProviders(listOf(event.providerName))
             }
             is HomeUiEvent.OnMoveProvider -> {
@@ -485,7 +484,7 @@ class DesktopHomeViewModel(
                         matchedResults = emptyList(),
                     )
                 }
-                com.lagradost.cloudstream3.desktop.ui.components.AppToastManager.showSuccess("Transferred to ${match.providerName}")
+                com.lagradost.cloudstream3.desktop.ui.components.AppToastManager.showSuccess("${match.providerName} kaynağına taşındı")
             } catch (e: Exception) {
                 com.lagradost.common.logging.AppLogger.e("DesktopHomeViewModel: Failed to migrate watch history: ${e.message}")
             }
@@ -513,7 +512,7 @@ class DesktopHomeViewModel(
                         matchedResults = emptyList(),
                     )
                 }
-                com.lagradost.cloudstream3.desktop.ui.components.AppToastManager.showSuccess("Transferred to Addons")
+                com.lagradost.cloudstream3.desktop.ui.components.AppToastManager.showSuccess("Eklentilere taşındı")
             } catch (e: Exception) {
                 com.lagradost.common.logging.AppLogger.e("DesktopHomeViewModel: Failed to transfer watch history to Addons: ${e.message}")
             }

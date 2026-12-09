@@ -187,7 +187,7 @@ fun ExternalLinkConfirmationDialog(
         onDismissRequest = onDismiss,
         title = {
             Text(
-                text = "External Link",
+                text = "Dış bağlantı",
                 style = MaterialTheme.typography.titleLarge,
                 fontWeight = FontWeight.Bold,
             )
@@ -195,7 +195,7 @@ fun ExternalLinkConfirmationDialog(
         text = {
             Column(modifier = Modifier.fillMaxWidth()) {
                 Text(
-                    text = "You are about to open an external link. How would you like to open it?",
+                    text = "Dış bir bağlantı açılacak. Nasıl açılsın?",
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -215,7 +215,7 @@ fun ExternalLinkConfirmationDialog(
                     )
                     Spacer(modifier = Modifier.width(8.dp))
                     Text(
-                        text = "Don't ask me again",
+                        text = "Bir daha sorma",
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurface,
                     )
@@ -256,7 +256,7 @@ fun ExternalLinkConfirmationDialog(
         },
         dismissButton = {
             DesktopTextButton(onClick = onDismiss) {
-                Text("Cancel")
+                Text("Vazgeç")
             }
         },
     )

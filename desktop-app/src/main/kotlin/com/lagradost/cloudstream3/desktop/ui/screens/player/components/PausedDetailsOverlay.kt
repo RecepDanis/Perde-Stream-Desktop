@@ -59,7 +59,7 @@ fun PausedDetailsOverlay(
             horizontalAlignment = Alignment.Start,
         ) {
             Text(
-                text = "You Are Watching",
+                text = "İzliyorsun",
                 color = Color.White.copy(alpha = 0.7f),
                 fontSize = 14.sp,
                 fontWeight = FontWeight.Medium,

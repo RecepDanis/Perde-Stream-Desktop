@@ -168,7 +168,7 @@ internal fun HomeAdvancedFeedView(
 
         // Right Column: Available Plugins
         Column(modifier = Modifier.weight(1f).fillMaxHeight()) {
-            Text("Available Plugins", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+            Text("Kullanılabilir eklentiler", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
             Spacer(modifier = Modifier.height(12.dp))
 
             val filteredInactive = if (providerTypeFilter.isEmpty()) {
@@ -192,7 +192,7 @@ internal fun HomeAdvancedFeedView(
                     modifier = Modifier.fillMaxSize().background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f), RoundedCornerShape(12.dp)),
                     contentAlignment = Alignment.Center,
                 ) {
-                    Text("All plugins are active", color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text("Tüm eklentiler etkin", color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             } else {
                 LazyColumn(
@@ -278,7 +278,7 @@ internal fun HomeAdvancedFeedView(
                                     }
                                 }
                                 Row(verticalAlignment = Alignment.CenterVertically) {
-                                    Text("${provider.mainPage.size} catalogs available", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                                    Text("${provider.mainPage.size} katalog var", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
                                     if (DesktopTorrentEngine.isTorrentProvider(provider)) {
                                         val isHybrid = DesktopTorrentEngine.isHybridTorrentProvider(provider)
                                         Spacer(modifier = Modifier.width(6.dp))

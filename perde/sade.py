@@ -21,7 +21,7 @@ EDITS = [
     # Menü.
     (K + 'ui/components/Dock.kt',
      'dockOrder.filter { it !in dockDisabled }.forEach { itemKey ->',
-     'dockOrder.filter { it !in dockDisabled && it.name !in setOf("EXPLORE", "MANGA", "DOWNLOADS", "HISTORY") }.forEach { itemKey ->'),
+     'dockOrder.filter { (it !in dockDisabled || it.name == "EXTENSIONS") && it.name !in setOf("EXPLORE", "MANGA", "DOWNLOADS", "HISTORY") }.forEach { itemKey ->'),
     # Ayarlar.
     (K + 'ui/screens/settings/ComposeSettingsScreen.kt',
      '    ABOUT("About", Icons.Outlined.Info),\n',

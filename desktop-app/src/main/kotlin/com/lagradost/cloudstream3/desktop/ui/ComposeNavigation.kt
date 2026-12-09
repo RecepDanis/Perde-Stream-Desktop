@@ -190,7 +190,7 @@ fun CloudstreamApp(rootComponent: RootComponent) {
                 kotlinx.coroutines.delay(10_000)
                 AppLogger.w("Player:Handoff", "Session $playerSession timed out waiting for its loading screen.")
                 com.lagradost.cloudstream3.desktop.ui.components.AppToastManager.showError(
-                    "The player controls did not start. Try opening the video again.",
+                    "Oynatıcı denetimleri başlamadı. Videoyu yeniden aç.",
                 )
                 requestVideo(null)
             }
@@ -649,7 +649,7 @@ fun CloudstreamApp(rootComponent: RootComponent) {
                                                 if (playerSession == session && !coveringReturn && playerPresentation != PlayerPresentation.Closing) {
                                                     val exhausted = playerViewModel.uiState.value.phase as? com.lagradost.cloudstream3.desktop.ui.screens.player.contract.PlayerPhase.Exhausted
                                                     if (exhausted != null && exhausted.reason.isNotBlank()) {
-                                                        com.lagradost.cloudstream3.desktop.ui.components.AppToastManager.showError("Playback Failed: ${exhausted.reason}")
+                                                        com.lagradost.cloudstream3.desktop.ui.components.AppToastManager.showError("Oynatılamadı: ${exhausted.reason}")
                                                     }
                                                     requestVideo(null)
                                                 }
@@ -751,7 +751,7 @@ fun CloudstreamApp(rootComponent: RootComponent) {
                                                                             strokeWidth = 3.dp,
                                                                         )
                                                                         Text(
-                                                                            text = "Mounting extension ${child.component.config.providerName}...",
+                                                                            text = "${child.component.config.providerName} eklentisi yükleniyor...",
                                                                             color = androidx.compose.ui.graphics.Color(0xFF94A3B8),
                                                                             fontSize = 13.sp,
                                                                         )
@@ -762,7 +762,7 @@ fun CloudstreamApp(rootComponent: RootComponent) {
                                                                         verticalArrangement = Arrangement.spacedBy(14.dp),
                                                                     ) {
                                                                         Text(
-                                                                            text = "Extension '${child.component.config.providerName}' is not installed or could not be loaded.",
+                                                                            text = "'${child.component.config.providerName}' eklentisi kurulu değil ya da yüklenemedi.",
                                                                             color = androidx.compose.ui.graphics.Color(0xFF94A3B8),
                                                                             fontSize = 13.sp,
                                                                         )
@@ -919,7 +919,7 @@ fun CloudstreamApp(rootComponent: RootComponent) {
                                                                             strokeWidth = 3.dp,
                                                                         )
                                                                         Text(
-                                                                            text = "Mounting extension ${child.component.providerName}...",
+                                                                            text = "${child.component.providerName} eklentisi yükleniyor...",
                                                                             color = androidx.compose.ui.graphics.Color(0xFF94A3B8),
                                                                             fontSize = 13.sp,
                                                                         )
@@ -930,7 +930,7 @@ fun CloudstreamApp(rootComponent: RootComponent) {
                                                                         verticalArrangement = Arrangement.spacedBy(14.dp),
                                                                     ) {
                                                                         Text(
-                                                                            text = "Extension '${child.component.providerName}' is not installed or could not be loaded.",
+                                                                            text = "'${child.component.providerName}' eklentisi kurulu değil ya da yüklenemedi.",
                                                                             color = androidx.compose.ui.graphics.Color(0xFF94A3B8),
                                                                             fontSize = 13.sp,
                                                                         )

@@ -92,13 +92,13 @@ fun PluginSettingsDialog(
                 Spacer(modifier = Modifier.width(16.dp))
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
-                        text = "$pluginName Settings",
+                        text = "$pluginName ayarları",
                         style = MaterialTheme.typography.titleLarge,
                         fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.onSurface,
                     )
                     Text(
-                        text = "Configure sub-providers, accounts, and scraper channels",
+                        text = "Alt kaynakları, hesapları ve kanalları ayarla",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -137,7 +137,7 @@ fun PluginSettingsDialog(
                                 color = MaterialTheme.colorScheme.primary,
                             )
                             Text(
-                                text = "Loading settings schema...",
+                                text = "Ayarlar yükleniyor...",
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
@@ -178,7 +178,7 @@ fun PluginSettingsDialog(
                                     contentAlignment = Alignment.Center,
                                 ) {
                                     Text(
-                                        text = "No configurable options or sub-providers found.",
+                                        text = "Ayarlanacak bir şey yok.",
                                         style = MaterialTheme.typography.bodyMedium,
                                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                                     )
@@ -252,7 +252,7 @@ fun PluginSettingsDialog(
                         enabled = !isApplying,
                         modifier = Modifier.padding(end = 12.dp),
                     ) {
-                        Text("Cancel")
+                        Text("Vazgeç")
                     }
                 }
                 DesktopButton(

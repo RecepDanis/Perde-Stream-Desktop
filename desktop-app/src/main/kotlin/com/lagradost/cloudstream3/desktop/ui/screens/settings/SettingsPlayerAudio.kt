@@ -20,11 +20,11 @@ fun SettingsPlayerAudioScreen(viewModel: SettingsViewModel) {
     val audioDelay = uiState.floatSettings[PlayerConfig.PREF_AUDIO_DELAY] ?: 0f
 
     SettingsScrollablePage {
-        SettingsGroupCard(title = "Dynamic Range & Equalizer") {
+        SettingsGroupCard(title = "Ses dengesi ve ekolayzer") {
             MviSettingsToggle(
                 key = PlayerConfig.PREF_AUDIO_NORMALIZATION,
-                label = "Volume Normalization (Stable Audio)",
-                subtitle = "Boost quiet dialogue and compress loud explosions (Dynamic Range Compression)",
+                label = "Ses dengeleme",
+                subtitle = "Kısık konuşmaları yükseltir, yüksek patlamaları bastırır",
                 uiState = uiState,
                 onEvent = viewModel::onEvent,
                 defaultValue = false,
@@ -34,8 +34,8 @@ fun SettingsPlayerAudioScreen(viewModel: SettingsViewModel) {
                 HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f))
                 MviSettingsDropdown(
                     key = PlayerConfig.PREF_AUDIO_NORM_STRENGTH,
-                    label = "Normalization Strength",
-                    subtitle = "How aggressive the volume leveling should be",
+                    label = "Dengeleme gücü",
+                    subtitle = "Ses dengelemenin ne kadar güçlü olacağı",
                     options = listOf(
                         "Low" to "Low (Subtle Compression)",
                         "Medium" to "Medium (Balanced)",
@@ -52,7 +52,7 @@ fun SettingsPlayerAudioScreen(viewModel: SettingsViewModel) {
             MviSettingsDropdown(
                 key = PlayerConfig.PREF_AUDIO_EQ_PRESET,
                 label = "Ekolayzer profili",
-                subtitle = "Apply an acoustic EQ curve to shape sound frequencies",
+                subtitle = "Sese ekolayzer eğrisi uygula",
                 options = listOf(
                     "Flat" to "Flat (Neutral / Default)",
                     "Bass Boost" to "Bass Boost (Deep Lows)",
@@ -65,11 +65,11 @@ fun SettingsPlayerAudioScreen(viewModel: SettingsViewModel) {
             )
         }
 
-        SettingsGroupCard(title = "Spatial Immersion & Sync Latency") {
+        SettingsGroupCard(title = "Uzamsal ses ve gecikme") {
             MviSettingsToggle(
                 key = PlayerConfig.PREF_AUDIO_SPATIAL,
-                label = "3D Spatial Audio (Stereo Widener)",
-                subtitle = "Expand the stereo soundstage for an immersive surround effect",
+                label = "3B uzamsal ses",
+                subtitle = "Stereo sesi genişleterek çevresel etki verir",
                 uiState = uiState,
                 onEvent = viewModel::onEvent,
                 defaultValue = false,
@@ -79,7 +79,7 @@ fun SettingsPlayerAudioScreen(viewModel: SettingsViewModel) {
 
             MviSettingsSlider(
                 key = PlayerConfig.PREF_AUDIO_DELAY,
-                label = "Audio Sync (Delay Offset)",
+                label = "Ses gecikmesi",
                 subtitle = "Fix Bluetooth latency by shifting audio track (Current: ${String.format("%.2f", audioDelay)}s)",
                 valueRange = -1.0f..1.0f,
                 steps = 40,
@@ -93,7 +93,7 @@ fun SettingsPlayerAudioScreen(viewModel: SettingsViewModel) {
             MviSettingsToggle(
                 key = PlayerConfig.PREF_AUDIO_VOLUME_MAX,
                 label = "Ses yükseltme (%200'e kadar)",
-                subtitle = "Allows raising player volume beyond 100% for quiet recordings",
+                subtitle = "Kısık kayıtlar için sesi %100'ün üstüne çıkarır",
                 uiState = uiState,
                 onEvent = viewModel::onEvent,
                 defaultValue = false,

@@ -202,7 +202,7 @@ fun SettingsAdvanced(viewModel: SettingsViewModel) {
                         sizeText = uiState.storageMetrics.imageCacheBytes?.let { formatBytes(it) } ?: "...",
                         subtitle = "Artwork & posters",
                         icon = Icons.Default.Image,
-                        actionLabel = "Clear",
+                        actionLabel = "Temizle",
                         isDestructive = true,
                         modifier = Modifier.weight(1f),
                         onAction = {
@@ -215,7 +215,7 @@ fun SettingsAdvanced(viewModel: SettingsViewModel) {
                         sizeText = uiState.storageMetrics.networkCacheBytes?.let { formatBytes(it) } ?: "...",
                         subtitle = "HTTP responses & staging",
                         icon = Icons.Default.CloudSync,
-                        actionLabel = "Clear",
+                        actionLabel = "Temizle",
                         isDestructive = true,
                         modifier = Modifier.weight(1f),
                         onAction = {
@@ -244,7 +244,7 @@ fun SettingsAdvanced(viewModel: SettingsViewModel) {
                         sizeText = uiState.storageMetrics.logsBytes?.let { formatBytes(it) } ?: "...",
                         subtitle = "Application runtime logs",
                         icon = Icons.Default.Terminal,
-                        actionLabel = "Clear",
+                        actionLabel = "Temizle",
                         isDestructive = true,
                         modifier = Modifier.weight(1f),
                         onAction = {
@@ -259,7 +259,7 @@ fun SettingsAdvanced(viewModel: SettingsViewModel) {
                         sizeText = uiState.storageMetrics.streamCacheBytes?.let { formatBytes(it) } ?: "...",
                         subtitle = "Stream segments & temp files",
                         icon = Icons.Default.PlayCircleOutline,
-                        actionLabel = "Clear",
+                        actionLabel = "Temizle",
                         isDestructive = true,
                         modifier = Modifier.weight(1f),
                         onAction = {
@@ -272,7 +272,7 @@ fun SettingsAdvanced(viewModel: SettingsViewModel) {
                         sizeText = uiState.storageMetrics.updatesBytes?.let { formatBytes(it) } ?: "...",
                         subtitle = "Downloaded installer packages",
                         icon = Icons.Default.SystemUpdate,
-                        actionLabel = "Clear",
+                        actionLabel = "Temizle",
                         isDestructive = true,
                         modifier = Modifier.weight(1f),
                         onAction = {
@@ -325,7 +325,7 @@ fun SettingsAdvanced(viewModel: SettingsViewModel) {
                     ) {
                         Icon(Icons.Default.FolderOpen, contentDescription = null, modifier = Modifier.size(14.dp))
                         Spacer(Modifier.width(6.dp))
-                        Text("Open", style = MaterialTheme.typography.labelMedium)
+                        Text("Aç", style = MaterialTheme.typography.labelMedium)
                     }
                 }
             }
@@ -407,7 +407,7 @@ fun SettingsAdvanced(viewModel: SettingsViewModel) {
                         ) { Text("Sıfırla") }
                     },
                     dismissButton = {
-                        DesktopTextButton(onClick = { showSoftResetDialog = false }) { Text("Cancel") }
+                        DesktopTextButton(onClick = { showSoftResetDialog = false }) { Text("Vazgeç") }
                     },
                 )
             }
@@ -428,7 +428,7 @@ fun SettingsAdvanced(viewModel: SettingsViewModel) {
                         ) { Text("Yes, wipe everything") }
                     },
                     dismissButton = {
-                        DesktopTextButton(onClick = { showResetDialog = false }) { Text("Cancel") }
+                        DesktopTextButton(onClick = { showResetDialog = false }) { Text("Vazgeç") }
                     },
                 )
             }

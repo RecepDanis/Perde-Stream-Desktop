@@ -262,7 +262,7 @@ fun MangaDetailsScreen(
                 },
                 dismissButton = {
                     DesktopTextButton(onClick = { showDeleteAllDownloadedConfirm = false }) {
-                        Text("Cancel")
+                        Text("Vazgeç")
                     }
                 },
             )

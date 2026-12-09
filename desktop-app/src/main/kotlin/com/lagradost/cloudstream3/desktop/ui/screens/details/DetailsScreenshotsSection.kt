@@ -73,7 +73,7 @@ fun DetailsScreenshotsSection(
             horizontalArrangement = Arrangement.spacedBy(10.dp),
         ) {
             Text(
-                text = "Screenshots",
+                text = "Ekran görüntüleri",
                 style = MaterialTheme.typography.titleLarge,
                 fontWeight = FontWeight.Bold,
                 color = MaterialTheme.colorScheme.onSurface,
@@ -397,7 +397,7 @@ fun ScreenshotLightbox(
                                 .background(MaterialTheme.colorScheme.primary, CircleShape),
                         )
                         Text(
-                            text = "${currentIndex + 1} of ${screenshots.size}",
+                            text = "${currentIndex + 1} / ${screenshots.size}",
                             style = MaterialTheme.typography.labelMedium,
                             fontWeight = FontWeight.SemiBold,
                             color = Color.White,
@@ -408,7 +408,7 @@ fun ScreenshotLightbox(
                             color = Color.White.copy(alpha = 0.35f),
                         )
                         Text(
-                            text = "Screenshots",
+                            text = "Ekran görüntüleri",
                             style = MaterialTheme.typography.labelMedium,
                             color = Color.White.copy(alpha = 0.65f),
                         )

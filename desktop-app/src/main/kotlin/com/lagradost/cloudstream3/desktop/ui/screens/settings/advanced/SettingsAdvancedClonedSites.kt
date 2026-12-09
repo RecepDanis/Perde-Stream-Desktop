@@ -205,7 +205,7 @@ fun SettingsAdvancedClonedSites(
                             Spacer(Modifier.weight(1f))
                             Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
                                 DesktopTextButton(onClick = { showAddCloneDialog = false }) {
-                                    Text("Cancel")
+                                    Text("Vazgeç")
                                 }
                                 Spacer(Modifier.width(8.dp))
                                 DesktopButton(onClick = {

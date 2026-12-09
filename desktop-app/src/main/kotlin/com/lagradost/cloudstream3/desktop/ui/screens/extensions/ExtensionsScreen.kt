@@ -205,7 +205,7 @@ fun ComposeExtensionScreen(
                             color = MaterialTheme.colorScheme.onPrimaryContainer,
                         )
                         Spacer(Modifier.width(8.dp))
-                        Text("Refreshing...")
+                        Text("Yenileniyor...")
                     } else {
                         Icon(Icons.Default.Refresh, contentDescription = null, modifier = Modifier.size(16.dp))
                         Spacer(Modifier.width(8.dp))
@@ -453,7 +453,7 @@ fun ComposeExtensionScreen(
             com.lagradost.cloudstream3.desktop.ui.components.CloudstreamAlertDialog(
                 show = true,
                 onDismissRequest = { if (!isDialogInstalling) viewModel.onEvent(ExtensionsUiEvent.OnClearBypass) },
-                title = { Text("Trust & Install Extension?") },
+                title = { Text("Eklentiye güvenip kurulsun mu?") },
                 text = {
                     if (isDialogInstalling) {
                         Row(
@@ -462,13 +462,13 @@ fun ComposeExtensionScreen(
                         ) {
                             CircularProgressIndicator(modifier = Modifier.size(24.dp), strokeWidth = 2.dp)
                             Spacer(Modifier.width(16.dp))
-                            Text("Installing, please wait...")
+                            Text("Kuruluyor, lütfen bekle...")
                         }
                     } else {
                         val devInfo = bypassPlugin.authorName?.let { " by $it" } ?: ""
                         Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                             Text(
-                                text = "You are installing '${bypassPlugin.name}'$devInfo from repository '$bypassRepo'.",
+                                text = "'$bypassRepo' deposundan '${bypassPlugin.name}'$devInfo kuruluyor.",
                                 style = MaterialTheme.typography.bodyMedium,
                                 color = MaterialTheme.colorScheme.onSurface,
                             )
@@ -489,7 +489,7 @@ fun ComposeExtensionScreen(
                             }
 
                             Text(
-                                text = "Only install extensions from sources you trust. Untrusted plugins may read app data.",
+                                text = "Yalnızca güvendiğin kaynaklardan eklenti kur. Güvenilmeyen eklentiler uygulama verilerini okuyabilir.",
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
@@ -506,14 +506,14 @@ fun ComposeExtensionScreen(
                             },
                             colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary),
                         ) {
-                            Text("Trust & Install")
+                            Text("Güven ve kur")
                         }
                     }
                 },
                 dismissButton = {
                     if (!isDialogInstalling) {
                         DesktopOutlinedButton(onClick = { viewModel.onEvent(ExtensionsUiEvent.OnClearBypass) }) {
-                            Text("Cancel")
+                            Text("Vazgeç")
                         }
                     }
                 },
@@ -541,7 +541,7 @@ fun ComposeExtensionScreen(
                             fontWeight = FontWeight.Bold,
                         )
                         Text(
-                            text = "These extensions triggered security warnings during batch install. Only trust extensions from repositories you trust.",
+                            text = "Bu eklentiler kurulumda güvenlik uyarısı verdi. Yalnızca güvendiğin depolardakilere güven.",
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
@@ -602,7 +602,7 @@ fun ComposeExtensionScreen(
                         if (isDialogInstalling) {
                             CircularProgressIndicator(modifier = Modifier.size(20.dp), strokeWidth = 2.dp)
                             Spacer(Modifier.width(12.dp))
-                            Text("Installing trusted extensions...", style = MaterialTheme.typography.bodyMedium)
+                            Text("Güvenilen eklentiler kuruluyor...", style = MaterialTheme.typography.bodyMedium)
                         } else {
                             DesktopOutlinedButton(
                                 onClick = { viewModel.onEvent(ExtensionsUiEvent.OnClearBatchBypass) },
@@ -616,7 +616,7 @@ fun ComposeExtensionScreen(
                                 modifier = Modifier.height(40.dp),
                                 colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary),
                             ) {
-                                Text("Trust & Install All (${batch.size})")
+                                Text("Hepsine güven ve kur (${batch.size})")
                             }
                         }
                     }
@@ -629,13 +629,13 @@ fun ComposeExtensionScreen(
             com.lagradost.cloudstream3.desktop.ui.components.CloudstreamAlertDialog(
                 show = true,
                 onDismissRequest = { if (!isDialogInstalling) viewModel.onEvent(ExtensionsUiEvent.OnClearPermissionRequest) },
-                title = { Text("Permission Required") },
+                title = { Text("İzin gerekli") },
                 text = {
                     if (isDialogInstalling) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             CircularProgressIndicator(modifier = Modifier.size(24.dp), strokeWidth = 2.dp)
                             Spacer(Modifier.width(16.dp))
-                            Text("Installing, please wait...")
+                            Text("Kuruluyor, lütfen bekle...")
                         }
                     } else {
                         Text("The plugin '${reqPlugin.name}' requires the following permission to function:\n\n• $reqPermission\n\nDo you want to grant this permission and install the plugin?")
@@ -650,14 +650,14 @@ fun ComposeExtensionScreen(
                                 )
                             },
                         ) {
-                            Text("Grant & Install", color = MaterialTheme.colorScheme.primary)
+                            Text("İzin ver ve kur", color = MaterialTheme.colorScheme.primary)
                         }
                     }
                 },
                 dismissButton = {
                     if (!isDialogInstalling) {
                         DesktopTextButton(onClick = { viewModel.onEvent(ExtensionsUiEvent.OnClearPermissionRequest) }) {
-                            Text("Cancel")
+                            Text("Vazgeç")
                         }
                     }
                 },

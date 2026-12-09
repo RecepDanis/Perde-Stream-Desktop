@@ -204,7 +204,7 @@ fun DetailsTrailersSection(
                         }
                         // "All" chip at end
                         CategoryFilterChip(
-                            label = "All (${cleanTrailers.size})",
+                            label = "Tümü (${cleanTrailers.size})",
                             isSelected = selectedCategory == "All",
                             onClick = { selectedCategory = "All" },
                         )

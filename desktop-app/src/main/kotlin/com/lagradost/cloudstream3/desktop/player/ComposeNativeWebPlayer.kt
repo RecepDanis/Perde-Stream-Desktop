@@ -835,7 +835,7 @@ internal fun ComposeNativeWebPlayer(
             }
             if (renderWindow == 0L) {
                 closeWebView()
-                AppToastManager.showError("Could not open the playback window. Try opening it again.")
+                AppToastManager.showError("Oynatma penceresi açılamadı. Yeniden dene.")
                 currentOnCloseRequest()
             }
             renderWindow

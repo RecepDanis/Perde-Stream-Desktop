@@ -291,7 +291,7 @@ internal fun TorboxFileBrowserDialog(
                                 if (isFileResolving) {
                                     CircularProgressIndicator(modifier = Modifier.size(14.dp), strokeWidth = 2.dp)
                                     Spacer(Modifier.width(6.dp))
-                                    Text("Loading...", style = MaterialTheme.typography.labelMedium)
+                                    Text("Yükleniyor...", style = MaterialTheme.typography.labelMedium)
                                 } else {
                                     Icon(Icons.Default.PlayArrow, contentDescription = null, modifier = Modifier.size(16.dp))
                                     Spacer(Modifier.width(6.dp))

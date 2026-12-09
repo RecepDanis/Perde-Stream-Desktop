@@ -56,13 +56,13 @@ fun SettingsTesting(
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
         Text(
-            text = "Provider Testing",
+            text = "Eklentileri test et",
             style = MaterialTheme.typography.headlineSmall,
             color = MaterialTheme.colorScheme.onSurface,
             fontWeight = FontWeight.Bold,
         )
         Text(
-            text = "Automatically test if your installed plugins are successfully fetching data. Tests continue in background when switching tabs.",
+            text = "Kurulu eklentilerin veri getirip getirmediğini test eder. Başka sekmeye geçsen de test sürer.",
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
@@ -88,9 +88,9 @@ fun SettingsTesting(
                         strokeWidth = 2.dp,
                     )
                     Spacer(modifier = Modifier.width(8.dp))
-                    Text("Testing... (${testState.results.size}/${allProviders.size})")
+                    Text("Test ediliyor... (${testState.results.size}/${allProviders.size})")
                 } else {
-                    Text("Run All Tests")
+                    Text("Hepsini test et")
                 }
             }
 
@@ -101,7 +101,7 @@ fun SettingsTesting(
                     colors = ButtonDefaults.outlinedButtonColors(contentColor = MaterialTheme.colorScheme.error),
                     border = androidx.compose.foundation.BorderStroke(1.dp, MaterialTheme.colorScheme.error.copy(alpha = 0.6f)),
                 ) {
-                    Text("Cancel")
+                    Text("Vazgeç")
                 }
             }
 

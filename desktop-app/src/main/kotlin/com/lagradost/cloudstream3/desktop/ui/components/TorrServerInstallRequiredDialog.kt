@@ -151,7 +151,7 @@ fun TorrServerInstallRequiredDialog(
                 com.lagradost.cloudstream3.desktop.ui.components.DesktopOutlinedButton(
                     onClick = { AppDownloadManager.cancelDownload("torrserver") },
                 ) {
-                    Text("Cancel Download")
+                    Text("İndirmeyi iptal et")
                 }
             } else {
                 com.lagradost.cloudstream3.desktop.ui.components.DesktopButton(
@@ -170,7 +170,7 @@ fun TorrServerInstallRequiredDialog(
                 com.lagradost.cloudstream3.desktop.ui.components.DesktopOutlinedButton(
                     onClick = onDismiss,
                 ) {
-                    Text("Cancel")
+                    Text("Vazgeç")
                 }
             }
         },

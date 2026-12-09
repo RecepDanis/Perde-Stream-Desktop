@@ -1,10 +1,10 @@
 package com.lagradost.cloudstream3.desktop.ui
 
 enum class DockPosition(val label: String) {
-    LEFT("Sol"),
-    RIGHT("Sağ"),
-    TOP("Üst"),
-    BOTTOM("Alt"),
+    LEFT("Left"),
+    RIGHT("Right"),
+    TOP("Top"),
+    BOTTOM("Bottom"),
     ;
 
     companion object {

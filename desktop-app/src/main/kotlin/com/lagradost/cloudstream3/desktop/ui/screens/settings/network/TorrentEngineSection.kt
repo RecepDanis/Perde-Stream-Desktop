@@ -39,11 +39,11 @@ fun TorrentEngineSection(
     val scope = rememberCoroutineScope()
 
     SettingsGroupCard(
-        title = "Peer-to-Peer (Torrent) Streaming",
+        title = "Torrent (P2P) yayın",
         modifier = modifier,
     ) {
         Text(
-            text = "Stream high-bitrate torrents and magnet links directly using the embedded P2P engine.",
+            text = "Torrent ve magnet bağlantılarını yerleşik P2P motoruyla oynat.",
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
@@ -53,8 +53,8 @@ fun TorrentEngineSection(
         var showP2pDisclaimer by remember { mutableStateOf(false) }
 
         SettingsToggleItem(
-            label = "Enable P2P Torrent Streaming",
-            subtitle = "Allows playing torrent and magnet streams. When active, your public IP address is visible to other peers in the swarm.",
+            label = "Torrent yayını aç",
+            subtitle = "Torrent ve magnet yayınlarını oynatır. Açıkken IP adresin diğer kullanıcılara görünür.",
             checked = p2pEnabled,
             onCheckedChange = { nextVal ->
                 if (nextVal) {
@@ -80,8 +80,8 @@ fun TorrentEngineSection(
 
             MviSettingsToggle(
                 key = DesktopDataStore.PREF_P2P_SHOW_HUD,
-                label = "Show Live P2P Swarm HUD",
-                subtitle = "Display real-time download speed, active seeders, and connected peers on the player overlay.",
+                label = "P2P bilgisini göster",
+                subtitle = "Oynatıcıda indirme hızını ve bağlı kişileri gösterir.",
                 uiState = uiState,
                 onEvent = onEvent,
                 defaultValue = true,
@@ -105,7 +105,7 @@ fun TorrentEngineSection(
                 ) {
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
-                            text = "TorrServer Streaming Engine",
+                            text = "TorrServer motoru",
                             style = MaterialTheme.typography.bodyLarge,
                             fontWeight = FontWeight.SemiBold,
                         )
@@ -149,7 +149,7 @@ fun TorrentEngineSection(
                             onClick = { AppDownloadManager.cancelDownload("torrserver") },
                             colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.error),
                         ) {
-                            Text("Cancel Download")
+                            Text("İndirmeyi iptal et")
                         }
                     }
                 } else {
@@ -164,7 +164,7 @@ fun TorrentEngineSection(
                                     DesktopTorrentEngine.binary.downloadWithManager()
                                 },
                             ) {
-                                Text("Download Engine Now (~28 MB)")
+                                Text("Motoru indir (~28 MB)")
                             }
                         } else {
                             DesktopOutlinedButton(
@@ -181,14 +181,14 @@ fun TorrentEngineSection(
                                     DesktopTorrentEngine.binary.downloadWithManager()
                                 },
                             ) {
-                                Text("Re-download")
+                                Text("Yeniden indir")
                             }
 
                             DesktopTextButton(
                                 onClick = { showDeleteConfirmDialog = true },
                                 colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.error),
                             ) {
-                                Text("Uninstall")
+                                Text("Kaldır")
                             }
                         }
 
@@ -201,12 +201,12 @@ fun TorrentEngineSection(
                                         Desktop.getDesktop().open(parent)
                                     } catch (e: Exception) {
                                         AppLogger.e("Failed to open torrent engine folder", e)
-                                        AppToastManager.showError("Unable to open folder in system explorer")
+                                        AppToastManager.showError("Klasör açılamadı")
                                     }
                                 }
                             },
                         ) {
-                            Text("Open Folder")
+                            Text("Klasörü aç")
                         }
                     }
                 }
@@ -216,8 +216,8 @@ fun TorrentEngineSection(
                 CloudstreamAlertDialog(
                     show = true,
                     onDismissRequest = { showDeleteConfirmDialog = false },
-                    title = { Text("Uninstall Torrent Engine?") },
-                    text = { Text("This will delete the 28 MB TorrServer executable from your computer to free up space. You can re-download it at any time.") },
+                    title = { Text("Torrent motoru kaldırılsın mı?") },
+                    text = { Text("28 MB'lık TorrServer silinir. İstediğin zaman yeniden indirebilirsin.") },
                     confirmButton = {
                         DesktopButton(
                             onClick = {
@@ -226,12 +226,12 @@ fun TorrentEngineSection(
                             },
                             colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error),
                         ) {
-                            Text("Uninstall")
+                            Text("Kaldır")
                         }
                     },
                     dismissButton = {
                         DesktopTextButton(onClick = { showDeleteConfirmDialog = false }) {
-                            Text("Cancel")
+                            Text("Vazgeç")
                         }
                     },
                 )

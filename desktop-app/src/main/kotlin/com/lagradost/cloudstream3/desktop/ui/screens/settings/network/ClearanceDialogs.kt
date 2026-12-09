@@ -96,14 +96,14 @@ fun ManageCookiesDialog(
                         ) {
                             Column {
                                 Text(
-                                    text = "Saved Cookies & Clearance",
+                                    text = "Kayıtlı çerezler",
                                     style = MaterialTheme.typography.headlineSmall,
                                     fontWeight = FontWeight.Bold,
                                     color = MaterialTheme.colorScheme.onSurface,
                                 )
                                 val totalCookies = cookiesMap.values.sumOf { it.size }
                                 Text(
-                                    text = "${cookiesMap.size} domains stored • $totalCookies total cookies",
+                                    text = "${cookiesMap.size} alan adı • toplam $totalCookies çerez",
                                     style = MaterialTheme.typography.bodyMedium,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 )
@@ -127,7 +127,7 @@ fun ManageCookiesDialog(
                                 DesktopFilledTonalButton(
                                     onClick = onDismiss,
                                 ) {
-                                    Text("Done")
+                                    Text("Tamam")
                                 }
                             }
                         }
@@ -137,7 +137,7 @@ fun ManageCookiesDialog(
                         OutlinedTextField(
                             value = searchQuery,
                             onValueChange = { searchQuery = it },
-                            placeholder = { Text("Filter by provider domain...") },
+                            placeholder = { Text("Alan adına göre süz...") },
                             leadingIcon = { Icon(Icons.Default.Search, contentDescription = null) },
                             trailingIcon = {
                                 if (searchQuery.isNotEmpty()) {
@@ -207,7 +207,7 @@ fun ManageCookiesDialog(
                                                 ) {
                                                     if (hasClearance) {
                                                         DesktopBadgePill(
-                                                            text = "Clearance Active",
+                                                            text = "Doğrulama geçerli",
                                                             containerColor = Color(0xFF1B5E20).copy(alpha = 0.25f),
                                                             contentColor = Color(0xFF81C784),
                                                             border = BorderStroke(1.dp, Color(0xFF4CAF50).copy(alpha = 0.5f)),
@@ -268,9 +268,9 @@ fun ManageCookiesDialog(
             CloudstreamAlertDialog(
                 show = showClearAllConfirm,
                 onDismissRequest = { showClearAllConfirm = false },
-                title = { Text("Clear All Cookies?") },
+                title = { Text("Tüm çerezler silinsin mi?") },
                 text = {
-                    Text("This will remove all saved session cookies and Cloudflare clearance tokens across all providers.")
+                    Text("Tüm kaynakların kayıtlı çerezleri ve Cloudflare doğrulamaları silinir.")
                 },
                 confirmButton = {
                     DesktopButton(
@@ -285,7 +285,7 @@ fun ManageCookiesDialog(
                 },
                 dismissButton = {
                     DesktopTextButton(onClick = { showClearAllConfirm = false }) {
-                        Text("Cancel")
+                        Text("Vazgeç")
                     }
                 },
             )
@@ -310,7 +310,7 @@ fun ManualClearanceDialog(
         onDismissRequest = {
             if (!isLaunching) onDismiss()
         },
-        title = { Text("Manual Cloudflare Clearance") },
+        title = { Text("Cloudflare doğrulamasını elle çöz") },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 Text(
@@ -349,7 +349,7 @@ fun ManualClearanceDialog(
                 onClick = onDismiss,
                 enabled = !isLaunching,
             ) {
-                Text("Cancel")
+                Text("Vazgeç")
             }
         },
     )
@@ -422,7 +422,7 @@ fun ManageIgnoredDomainsDialog(
                         ) {
                             Column {
                                 Text(
-                                    text = "Ignored Verification Sites",
+                                    text = "Yoksayılan doğrulama siteleri",
                                     style = MaterialTheme.typography.headlineSmall,
                                     fontWeight = FontWeight.Bold,
                                     color = MaterialTheme.colorScheme.onSurface,
@@ -442,7 +442,7 @@ fun ManageIgnoredDomainsDialog(
                                             contentColor = MaterialTheme.colorScheme.error,
                                         ),
                                     ) {
-                                        Text("Clear All Sites")
+                                        Text("Tüm siteleri temizle")
                                     }
                                 }
 
@@ -457,7 +457,7 @@ fun ManageIgnoredDomainsDialog(
                         OutlinedTextField(
                             value = searchQuery,
                             onValueChange = { searchQuery = it },
-                            placeholder = { Text("Filter ignored domains...") },
+                            placeholder = { Text("Yoksayılan alan adlarında ara...") },
                             leadingIcon = { Icon(Icons.Default.Search, contentDescription = null) },
                             singleLine = true,
                             shape = RoundedCornerShape(12.dp),
@@ -524,8 +524,8 @@ fun ManageIgnoredDomainsDialog(
                 CloudstreamAlertDialog(
                     show = true,
                     onDismissRequest = { showClearAllConfirm = false },
-                    title = { Text("Clear All Ignored Sites?") },
-                    text = { Text("This will re-enable challenge verification for all previously ignored sites.") },
+                    title = { Text("Yoksayılan siteler temizlensin mi?") },
+                    text = { Text("Yoksayılan sitelerde doğrulama yeniden açılır.") },
                     confirmButton = {
                         DesktopButton(
                             onClick = {
@@ -539,7 +539,7 @@ fun ManageIgnoredDomainsDialog(
                     },
                     dismissButton = {
                         DesktopTextButton(onClick = { showClearAllConfirm = false }) {
-                            Text("Cancel")
+                            Text("Vazgeç")
                         }
                     },
                 )

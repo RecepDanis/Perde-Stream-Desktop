@@ -493,7 +493,7 @@ private fun DetailsTrackerDrawerPanel(
                     },
                     modifier = Modifier.height(40.dp),
                 ) {
-                    Text("Remove Entry")
+                    Text("Çıkar")
                 }
             },
             dismissButton = {
@@ -501,7 +501,7 @@ private fun DetailsTrackerDrawerPanel(
                     onClick = { showRemoveConfirm = false },
                     modifier = Modifier.height(40.dp),
                 ) {
-                    Text("Cancel")
+                    Text("Vazgeç")
                 }
             },
         )

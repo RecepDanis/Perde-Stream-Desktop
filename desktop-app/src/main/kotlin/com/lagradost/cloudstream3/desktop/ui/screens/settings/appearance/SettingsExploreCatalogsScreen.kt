@@ -162,7 +162,7 @@ fun SettingsExploreCatalogsScreen(onNavigate: (Config) -> Unit = {}) {
             },
             dismissButton = {
                 DesktopTextButton(onClick = { editingCatalogForRename = null }) {
-                    Text("Cancel")
+                    Text("Vazgeç")
                 }
             },
         )
@@ -290,7 +290,7 @@ fun SettingsExploreCatalogsScreen(onNavigate: (Config) -> Unit = {}) {
                             )
                             Spacer(Modifier.width(6.dp))
                             Text(
-                                text = "Install Add-ons",
+                                text = "Eklenti kur",
                                 color = Color.Black,
                                 fontWeight = FontWeight.Bold,
                                 fontSize = 12.sp,

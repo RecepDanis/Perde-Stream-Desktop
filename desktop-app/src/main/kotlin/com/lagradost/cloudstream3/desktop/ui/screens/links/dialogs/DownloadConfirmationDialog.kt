@@ -118,7 +118,7 @@ fun DownloadConfirmationDialog(
                         }
                     }
                     Text(
-                        text = "Download Media",
+                        text = "İndir",
                         style = MaterialTheme.typography.titleLarge,
                         fontWeight = FontWeight.Bold,
                     )
@@ -259,7 +259,7 @@ fun DownloadConfirmationDialog(
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         Text(
-                            "File Size",
+                            "Dosya boyutu",
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
@@ -280,7 +280,7 @@ fun DownloadConfirmationDialog(
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         Text(
-                            "Resolution",
+                            "Çözünürlük",
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
@@ -300,7 +300,7 @@ fun DownloadConfirmationDialog(
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         Text(
-                            "Source Server",
+                            "Kaynak sunucu",
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
@@ -319,7 +319,7 @@ fun DownloadConfirmationDialog(
                         verticalArrangement = Arrangement.spacedBy(4.dp),
                     ) {
                         Text(
-                            "Save Location on PC",
+                            "Kayıt yeri",
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
@@ -356,7 +356,7 @@ fun DownloadConfirmationDialog(
                 com.lagradost.cloudstream3.desktop.ui.components.DesktopOutlinedButton(
                     onClick = onDismiss,
                 ) {
-                    Text("Cancel")
+                    Text("Vazgeç")
                 }
 
                 com.lagradost.cloudstream3.desktop.ui.components.DesktopButton(
@@ -365,7 +365,7 @@ fun DownloadConfirmationDialog(
                 ) {
                     Icon(Icons.Default.Download, contentDescription = null, modifier = Modifier.size(16.dp))
                     Spacer(modifier = Modifier.width(6.dp))
-                    Text("Start Download", fontWeight = FontWeight.Bold)
+                    Text("İndirmeyi başlat", fontWeight = FontWeight.Bold)
                 }
             }
         }

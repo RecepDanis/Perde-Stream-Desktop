@@ -100,13 +100,13 @@ fun DetailsEpisodeEmptyState(providerName: String) {
                 verticalArrangement = Arrangement.spacedBy(4.dp),
             ) {
                 Text(
-                    text = "No Episodes Found on $providerName",
+                    text = "$providerName kaynağında bölüm bulunamadı",
                     color = Color.White,
                     fontSize = 17.sp,
                     fontWeight = FontWeight.Bold,
                 )
                 Text(
-                    text = "The provider did not return any streaming links or episodes for this title. You may want to check another provider.",
+                    text = "Kaynak bu yapım için bağlantı ya da bölüm vermedi. Başka bir kaynağı dene.",
                     color = Color.White.copy(alpha = 0.7f),
                     fontSize = 13.5.sp,
                     lineHeight = 18.sp,
@@ -380,7 +380,7 @@ private fun EpisodeSearchInputPill(
             ) {
                 if (query.isEmpty()) {
                     Text(
-                        text = "Find episode...",
+                        text = "Bölüm bul...",
                         color = Color.White.copy(alpha = 0.45f),
                         fontSize = 13.sp,
                         maxLines = 1,
@@ -512,7 +512,7 @@ private fun AntiSpoilerToggleButton(
     isCompact: Boolean,
 ) {
     EpisodeHeaderSwitchToggle(
-        label = "Anti-spoiler",
+        label = "Sürpriz bozan koruması",
         checked = isAntiSpoiler,
         isCompact = isCompact,
         onCheckedChange = AppearanceConfig::setAntiSpoilerEnabled,

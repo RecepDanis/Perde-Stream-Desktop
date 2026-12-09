@@ -118,7 +118,7 @@ object IntroDbProvider : ISkipProvider {
                                     startMs = (startSec * 1000).toLong(),
                                     endMs = (endSec * 1000).toLong(),
                                     type = SkipType.INTRO,
-                                    label = "Skip Intro",
+                                    label = "Girişi atla",
                                     providerId = id,
                                 ),
                             )
@@ -167,7 +167,7 @@ object IntroDbProvider : ISkipProvider {
                                     startMs = (startSec * 1000).toLong(),
                                     endMs = (endSec * 1000).toLong(),
                                     type = SkipType.INTRO,
-                                    label = "Skip Intro",
+                                    label = "Girişi atla",
                                     providerId = id,
                                 ),
                             )

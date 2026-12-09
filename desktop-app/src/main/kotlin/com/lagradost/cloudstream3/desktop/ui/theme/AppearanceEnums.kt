@@ -1,8 +1,8 @@
 package com.lagradost.cloudstream3.desktop.ui.theme
 
 enum class ThemeMode(val label: String) {
-    LIGHT("Açık"),
-    DARK("Koyu"),
+    LIGHT("Light"),
+    DARK("Dark"),
     AMOLED("Pure AMOLED"),
 }
 
@@ -34,7 +34,7 @@ enum class PosterMetadataPosition(val label: String, val description: String) {
 }
 
 enum class PosterTextAlignment(val label: String) {
-    LEFT("Sol"),
+    LEFT("Left"),
     CENTER("Center"),
     ;
 

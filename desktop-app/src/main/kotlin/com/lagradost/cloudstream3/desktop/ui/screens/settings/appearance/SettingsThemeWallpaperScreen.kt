@@ -108,7 +108,7 @@ fun SettingsThemeWallpaperScreen() {
         }
 
         // Card 1: Appearance Mode
-        SettingsGroupCard(title = "Appearance Mode") {
+        SettingsGroupCard(title = "Tema") {
             Row(
                 modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp),
                 horizontalArrangement = Arrangement.spacedBy(12.dp),
@@ -186,11 +186,11 @@ fun SettingsThemeWallpaperScreen() {
         }
 
         // Card 1B: Shape & Corner Identity (Merged Buttons + Cast/Profile Shapes)
-        SettingsGroupCard(title = "Shape & Corner Identity") {
+        SettingsGroupCard(title = "Şekiller ve köşeler") {
             Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 ShapeSegmentedSettingRow(
-                    title = "Buttons & Controls",
-                    subtitle = "Action CTAs, filters, dialogs, and icon buttons",
+                    title = "Düğmeler",
+                    subtitle = "Düğmeler, süzgeçler ve pencereler",
                     options = ButtonShapeStyle.entries,
                     selectedOption = buttonShapeStyle,
                     labelFor = { it.label },
@@ -214,7 +214,7 @@ fun SettingsThemeWallpaperScreen() {
 
                 ShapeSegmentedSettingRow(
                     title = "Oyuncu ve profil fotoğrafları",
-                    subtitle = "Cast carousels, full roster, dual-cast badges, and person pages",
+                    subtitle = "Oyuncu listeleri ve kişi sayfaları",
                     options = CastProfileShapeStyle.entries,
                     selectedOption = castProfileShapeStyle,
                     labelFor = { it.label },
@@ -287,7 +287,7 @@ fun SettingsThemeWallpaperScreen() {
                             contentPadding = PaddingValues(horizontal = 12.dp, vertical = 4.dp),
                             modifier = Modifier.height(34.dp),
                         ) {
-                            Text("Filter", style = MaterialTheme.typography.labelMedium)
+                            Text("Süzgeç", style = MaterialTheme.typography.labelMedium)
                         }
 
                         DesktopIconButton(
@@ -372,7 +372,7 @@ fun SettingsThemeWallpaperScreen() {
                                 )
                             }
                             Text(
-                                text = "Person",
+                                text = "Kişi",
                                 style = MaterialTheme.typography.labelSmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
@@ -383,10 +383,10 @@ fun SettingsThemeWallpaperScreen() {
         }
 
         // Card 2: Accent Color & Highlights
-        SettingsGroupCard(title = "Accent Color & Highlights") {
+        SettingsGroupCard(title = "Vurgu rengi") {
             Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 Text(
-                    text = "Primary color used for focus rings, active buttons, slider tracks, and indicator badges.",
+                    text = "Seçili düğmeler, kaydırıcılar ve rozetler için ana renk.",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -492,7 +492,7 @@ fun SettingsThemeWallpaperScreen() {
         }
 
         // Card 3: Canvas Background Tone
-        SettingsGroupCard(title = "Canvas Background Tone") {
+        SettingsGroupCard(title = "Arka plan tonu") {
             Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 if (currentThemeMode == ThemeMode.AMOLED) {
                     Surface(
@@ -514,13 +514,13 @@ fun SettingsThemeWallpaperScreen() {
                             )
                             Column {
                                 Text(
-                                    text = "Pure Black Canvas Active",
+                                    text = "Tam siyah arka plan açık",
                                     style = MaterialTheme.typography.titleSmall,
                                     fontWeight = FontWeight.Bold,
                                     color = Color.White,
                                 )
                                 Text(
-                                    text = "In AMOLED mode, the background canvas is locked to true 100% black (#000000) for pixel turn-off on OLED displays.",
+                                    text = "AMOLED modunda arka plan OLED ekranlar için tam siyahtır (#000000).",
                                     style = MaterialTheme.typography.bodySmall,
                                     color = Color.White.copy(alpha = 0.7f),
                                 )
@@ -529,7 +529,7 @@ fun SettingsThemeWallpaperScreen() {
                     }
                 } else {
                     Text(
-                        text = "Select canvas tone for main screens, sidebars, and dialog backdrops.",
+                        text = "Ekranlar, kenar çubukları ve pencereler için arka plan tonunu seç.",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -626,10 +626,10 @@ fun SettingsThemeWallpaperScreen() {
         }
 
         // Card 4: Curated 1-Click Theme Bundles
-        SettingsGroupCard(title = "Curated 1-Click Theme Bundles") {
+        SettingsGroupCard(title = "Hazır temalar") {
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 Text(
-                    text = "Instantly configure mode, accent highlight, and canvas background in one click.",
+                    text = "Tema, vurgu rengi ve arka planı tek tıkla ayarla.",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -662,7 +662,7 @@ fun SettingsThemeWallpaperScreen() {
     if (showAccentPickerDialog) {
         CustomColorPickerDialog(
             show = showAccentPickerDialog,
-            title = "Custom Accent Color",
+            title = "Özel vurgu rengi",
             initialHex = customThemeAccent,
             onDismissRequest = { showAccentPickerDialog = false },
             onColorConfirmed = { hex ->
@@ -677,7 +677,7 @@ fun SettingsThemeWallpaperScreen() {
     if (showBackgroundPickerDialog) {
         CustomColorPickerDialog(
             show = showBackgroundPickerDialog,
-            title = "Custom Canvas Background",
+            title = "Özel arka plan",
             initialHex = customAppThemeBackground,
             onDismissRequest = { showBackgroundPickerDialog = false },
             onColorConfirmed = { hex ->
@@ -1018,7 +1018,7 @@ private fun CustomColorPickerDialog(
                 onClick = onDismissRequest,
                 shape = LocalDesktopButtonShapes.current.medium,
             ) {
-                Text("Cancel")
+                Text("Vazgeç")
             }
         },
         text = {
@@ -1061,7 +1061,7 @@ private fun CustomColorPickerDialog(
                     isError = parsedColor == null && hexText.isNotEmpty(),
                     supportingText = {
                         if (parsedColor == null && hexText.isNotEmpty()) {
-                            Text("Enter a valid 6-character hex (e.g. #7C6BFF)", color = MaterialTheme.colorScheme.error)
+                            Text("Geçerli 6 haneli renk kodu yaz (ör. #7C6BFF)", color = MaterialTheme.colorScheme.error)
                         }
                     },
                     modifier = Modifier
@@ -1071,7 +1071,7 @@ private fun CustomColorPickerDialog(
                 )
 
                 Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    Text("RGB Sliders", style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.SemiBold)
+                    Text("RGB kaydırıcıları", style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.SemiBold)
 
                     ColorChannelSliderRow("R", Color(0xFFEF4444), red) { updateRgb(it, green, blue) }
                     ColorChannelSliderRow("G", Color(0xFF10B981), green) { updateRgb(red, it, blue) }
@@ -1079,7 +1079,7 @@ private fun CustomColorPickerDialog(
                 }
 
                 Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    Text("Palette Swatches", style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.SemiBold)
+                    Text("Renk paleti", style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.SemiBold)
                     FlowRow(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.spacedBy(8.dp),

@@ -39,7 +39,7 @@ fun SearchHistoryView(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Text(
-                    "Recent Searches",
+                    "Son aramalar",
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.onSurface,

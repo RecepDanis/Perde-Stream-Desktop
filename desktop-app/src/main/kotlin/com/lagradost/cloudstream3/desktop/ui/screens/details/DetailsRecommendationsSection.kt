@@ -46,7 +46,7 @@ fun DetailsRecommendationsSection(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Text(
-                text = "Similar Content",
+                text = "Benzer yapımlar",
                 style = MaterialTheme.typography.titleLarge,
                 fontWeight = FontWeight.Bold,
                 color = MaterialTheme.colorScheme.onSurface,

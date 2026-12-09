@@ -51,11 +51,11 @@ import com.lagradost.cloudstream3.desktop.ui.screens.details.contract.FullCastUi
 import com.lagradost.cloudstream3.fixUrlNull
 
 enum class FullCastCategory(val label: String) {
-    ALL("Tümü"),
-    CAST("Oyuncular"),
-    DIRECTORS("Yönetmenler"),
-    WRITERS("Yazarlar ve yaratıcılar"),
-    PRODUCERS("Yapımcılar"),
+    ALL("All"),
+    CAST("Cast"),
+    DIRECTORS("Directors"),
+    WRITERS("Writers & Creators"),
+    PRODUCERS("Producers"),
 }
 
 @Composable
@@ -243,7 +243,7 @@ fun FullCastScreen(
                                 onDismissRequest = { seasonMenuExpanded = false },
                             ) {
                                 DropdownMenuItem(
-                                    text = { Text("All Seasons (Series Cast)") },
+                                    text = { Text("Tüm sezonlar (dizi oyuncuları)") },
                                     onClick = {
                                         seasonMenuExpanded = false
                                         viewModel.onEvent(FullCastUiEvent.OnSelectSeason(null))

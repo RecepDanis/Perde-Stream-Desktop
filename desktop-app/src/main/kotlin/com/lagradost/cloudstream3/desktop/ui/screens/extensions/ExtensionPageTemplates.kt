@@ -238,7 +238,7 @@ internal fun ExtensionSearchToolbar(
                 if (query.isNotEmpty()) {
                     if (matchCount != null) {
                         DesktopBadgePill(
-                            text = "$matchCount matches",
+                            text = "$matchCount sonuç",
                             containerColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.15f),
                             contentColor = MaterialTheme.colorScheme.primary,
                             fontSize = 11.sp,
@@ -409,7 +409,7 @@ internal fun ExtensionUrlInstallBar(
                         color = MaterialTheme.colorScheme.onPrimary,
                     )
                     Spacer(Modifier.width(8.dp))
-                    Text("Working...", fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
+                    Text("Çalışıyor...", fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
                 } else {
                     Icon(buttonIcon, contentDescription = null, modifier = Modifier.size(16.dp))
                     Spacer(Modifier.width(6.dp))
@@ -700,9 +700,9 @@ internal enum class ExtensionEcosystemSection(
     val label: String,
     val icon: ImageVector,
 ) {
-    REPOSITORIES("Depolar", Icons.Default.Folder),
+    REPOSITORIES("Repositories", Icons.Default.Folder),
     INSTALLED("Installed", PremiumIcons.Extensions),
-    CATALOG("Kataloğa göz at", Icons.Default.Explore),
+    CATALOG("Browse Catalog", Icons.Default.Explore),
 }
 
 @Composable
@@ -1145,7 +1145,7 @@ internal fun ExtensionSelectionActionBar(
                     modifier = Modifier.height(34.dp),
                     contentPadding = PaddingValues(horizontal = 10.dp, vertical = 0.dp),
                 ) {
-                    Text("Clear ($selectedCount)", fontSize = 12.sp)
+                    Text("Temizle ($selectedCount)", fontSize = 12.sp)
                 }
             }
         }

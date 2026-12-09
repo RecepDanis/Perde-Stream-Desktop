@@ -303,7 +303,7 @@ fun PinCodeDialog(
                     onClick = onDismiss,
                     enabled = !isVerifying && !isSuccess,
                 ) {
-                    Text("Cancel", color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text("Vazgeç", color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             }
         }

@@ -540,3 +540,734 @@ UI Scale: 100% (Default)	Arayüz boyutu: 100% (varsayılan)
 Light	Açık
 Dark	Koyu
 Classic Dark	Klasik koyu
+Startup error: Safe Mode enabled.	Başlatma hatası: Güvenli mod açıldı.
+Offline Mode: Local library and downloaded content available.	Çevrimdışı: yerel kütüphane ve indirilenler kullanılabilir.
+Internet connection restored. Synchronizing online content...	İnternet bağlantısı geri geldi. İçerik eşitleniyor...
+'$showName' is already downloaded.	'$showName' zaten indirilmiş.
+'$showName' is already in download queue.	'$showName' zaten indirme sırasında.
+Added '${task.displayTitle}' (${link.quality}p) to download queue	'${task.displayTitle}' (${link.quality}p) indirme sırasına eklendi
+Finished download: ${currentTask.displayTitle}	İndirme bitti: ${currentTask.displayTitle}
+Failed to save '${currentTask.displayTitle}' to disk.	'${currentTask.displayTitle}' diske kaydedilemedi.
+Download failed: empty stream for '${currentTask.displayTitle}'	İndirme başarısız: '${currentTask.displayTitle}' yayını boş
+Download failed for '${currentTask.displayTitle}'	'${currentTask.displayTitle}' indirilemedi
+Update Available	Güncelleme var
+Don't show again	Bir daha gösterme
+Ignore	Yoksay
+Download Update	Güncellemeyi indir
+No report file was saved. Use Copy Crash Report to keep it.	Rapor dosyası kaydedilmedi. Saklamak için 'Çökme raporunu kopyala'yı kullan.
+Could not open ${savedReport.absolutePath}	${savedReport.absolutePath} açılamadı
+Logs folder: ${PlatformPaths.logsDir.absolutePath}	Kayıt klasörü: ${PlatformPaths.logsDir.absolutePath}
+Failed arming Safe Mode: ${e.message}	Güvenli mod açılamadı: ${e.message}
+Previous session crashed. Full report & stack trace:\n${reportText.take(6000)}	Önceki oturum çöktü. Tam rapor:\n${reportText.take(6000)}
+Failed to load '$displayName': ${ExtensionRetryUtils.formatFailureMessage(error)}	'$displayName' yüklenemedi: ${ExtensionRetryUtils.formatFailureMessage(error)}
+Failed to load '$displayName': ${ExtensionRetryUtils.formatFailureMessage(e.errorMessage)}	'$displayName' yüklenemedi: ${ExtensionRetryUtils.formatFailureMessage(e.errorMessage)}
+Failed to load '$displayName': Initialization timed out	'$displayName' yüklenemedi: başlatma zaman aşımına uğradı
+Failed to load '$displayName': ${ExtensionRetryUtils.formatFailureReason(e)}	'$displayName' yüklenemedi: ${ExtensionRetryUtils.formatFailureReason(e)}
+Extension '${flight.displayName}' is being updated, please wait...	'${flight.displayName}' eklentisi güncelleniyor, lütfen bekle...
+Checking for extension updates...	Eklenti güncellemeleri denetleniyor...
+Updating $pluginName (v$oldVersion → v$newVersion)...	$pluginName güncelleniyor (v$oldVersion → v$newVersion)...
+$pluginName updated to v$newVersion	$pluginName v$newVersion sürümüne güncellendi
+Update failed for $pluginName	$pluginName güncellenemedi
+Off (System Default)	Kapalı (sistem varsayılanı)
+Custom (DoH URL or IP)	Özel (DoH adresi ya da IP)
+Player controls / trailer	Oynatıcı denetimleri / fragman
+Browser tasks	Tarayıcı işleri
+Unknown profile	Bilinmeyen profil
+Could not open the playback window. Try opening it again.	Oynatma penceresi açılamadı. Yeniden dene.
+Skip Intro	Girişi atla
+Imported plugin repository	İçe aktarılan eklenti deposu
+Legacy extension updates prepared. Restart to apply them.	Eklenti güncellemeleri hazır. Uygulamak için yeniden başlat.
+Update failed for '${first.pluginName}'$extra: ${ExtensionRetryUtils.formatFailureMessage(first.errorMessage)}	'${first.pluginName}'$extra güncellenemedi: ${ExtensionRetryUtils.formatFailureMessage(first.errorMessage)}
+All CloudStream extensions are up to date.	Tüm eklentiler güncel.
+$displayName updated to v${remote.version}.	$displayName v${remote.version} sürümüne güncellendi.
+$displayName update prepared. Restart to apply it.	$displayName güncellemesi hazır. Uygulamak için yeniden başlat.
+Update check failed for '$displayName': ${ExtensionRetryUtils.formatFailureReason(t)}	'$displayName' güncellemesi denetlenemedi: ${ExtensionRetryUtils.formatFailureReason(t)}
+Update for '$pluginName' failed ($reason) and previous version reload failed.	'$pluginName' güncellenemedi ($reason) ve önceki sürüm de yüklenemedi.
+Extension '${remote.name}' is being updated, please wait...	'${remote.name}' eklentisi güncelleniyor, lütfen bekle...
+Metadata	Bilgiler
+The player controls did not start. Try opening the video again.	Oynatıcı denetimleri başlamadı. Videoyu yeniden aç.
+Playback Failed: ${exhausted.reason}	Oynatılamadı: ${exhausted.reason}
+Mounting extension ${child.component.config.providerName}...	${child.component.config.providerName} eklentisi yükleniyor...
+Extension '${child.component.config.providerName}' is not installed or could not be loaded.	'${child.component.config.providerName}' eklentisi kurulu değil ya da yüklenemedi.
+Mounting extension ${child.component.providerName}...	${child.component.providerName} eklentisi yükleniyor...
+Extension '${child.component.providerName}' is not installed or could not be loaded.	'${child.component.providerName}' eklentisi kurulu değil ya da yüklenemedi.
+Open Network Stream	Ağ yayını aç
+Paste a direct HTTP / HLS .m3u8 stream link below:	Doğrudan HTTP / HLS .m3u8 yayın adresini aşağıya yapıştır:
+Cancel	Vazgeç
+Installed: v${AppConfig.APP_VERSION}	Kurulu: v${AppConfig.APP_VERSION}
+Channel	Kanal
+Installation Flavor	Kurulum türü
+Operating System	İşletim sistemi
+JVM Runtime	Java sürümü
+View on GitHub	GitHub'da aç
+Slow network — ${networkHealth.reason}	Ağ yavaş — ${networkHealth.reason}
+❌ Plugin '$pluginName' failed to load and was disabled: $cleanReason	❌ '$pluginName' eklentisi yüklenemedi ve kapatıldı: $cleanReason
+Relink source…	Kaynağı yeniden bağla…
+Remove from Continue Watching	İzlemeye devam et listesinden çıkar
+Re-link to Provider...	Kaynağa yeniden bağla...
+Search on Other Providers...	Başka kaynaklarda ara...
+Show in File Explorer	Klasörde göster
+Delete This File (${formatBytes(task.downloadedBytes)})	Bu dosyayı sil (${formatBytes(task.downloadedBytes)})
+Delete Entire Show (${state.showTaskCount} episodes • ${formatBytes(state.showTotalBytes)})	Tüm diziyi sil (${state.showTaskCount} bölüm • ${formatBytes(state.showTotalBytes)})
+Download episode	Bölümü indir
+⚠️ Spoiler Hidden (Click to reveal synopsis)	⚠️ Sürpriz bozan gizli (özeti görmek için tıkla)
+Could not open backups folder	Yedek klasörü açılamadı
+Opened logs folder in Explorer	Kayıt klasörü açıldı
+Could not open logs folder	Kayıt klasörü açılamadı
+Open Logs	Kayıtları aç
+Diagnostic logs copied to clipboard	Tanılama kayıtları panoya kopyalandı
+Manage	Yönet
+Confirm Uninstall	Kaldırmayı onayla
+Are you sure you want to uninstall '$name'? This will remove the extension from your app.	'$name' kaldırılsın mı? Eklenti uygulamadan silinir.
+Uninstall	Kaldır
+Installed ✓	Kurulu ✓
++ Install	+ Kur
+Make sure you understand what torrenting is before continuing.	Devam etmeden önce torrentin ne olduğunu bildiğinden emin ol.
+Extension Failed to Load	Eklenti yüklenemedi
+The extension '${report.pluginName}' failed to initialize due to an internal bytecode or transpilation error:	'${report.pluginName}' eklentisi iç bir hata yüzünden başlatılamadı:
+It has been quarantined to prevent application crashes. Would you like to uninstall this extension?	Uygulama çökmesin diye devre dışı bırakıldı. Bu eklenti kaldırılsın mı?
+Uninstalled '${report.pluginName}'	'${report.pluginName}' kaldırıldı
+Failed to remove extension: ${t.message}	Eklenti kaldırılamadı: ${t.message}
+Uninstall Extension	Eklentiyi kaldır
+Keep Quarantined	Kapalı kalsın
+Auto-Updated • $timeString	Kendiliğinden güncellendi • $timeString
+Installed	Kurulu
+Checking...	Denetleniyor...
+Filter updates by extension name or version...	Eklenti adına ya da sürüme göre süz...
+${filteredUpdates.size} of ${updatesHistory.size} updates	${updatesHistory.size} güncellemeden ${filteredUpdates.size} tanesi
+Everything is up to date	Her şey güncel
+All installed extensions and plugins are running their latest available versions.	Kurulu tüm eklentiler en son sürümde.
+Welcome back, ${profile.name}!	Tekrar hoş geldin, ${profile.name}!
+Browse official GitHub releases. Rollback to any prior release or update forward.	GitHub sürümlerine göz at. Eski bir sürüme dönebilir ya da güncelleyebilirsin.
+Fetching releases from GitHub...	Sürümler GitHub'dan alınıyor...
+Tag: ${release.tag_name} • Published: $publishedDate	Etiket: ${release.tag_name} • Yayın: $publishedDate
+Current	Şu anki
+Confirm Version Rollback	Eski sürüme dönmeyi onayla
+Download & Rollback	İndir ve geri dön
+Safe Mode Active — Third-party plugins bypassed for crash recovery.	Güvenli mod açık — eklentiler yüklenmedi.
+Manage Extensions	Eklentileri yönet
+Manage Profiles	Profilleri yönet
+${activeTask.title}: Done	${activeTask.title}: bitti
+Cancel Download	İndirmeyi iptal et
+Hide to Background	Arka plana al
+Done	Tamam
+Activity & Notifications	Etkinlik ve bildirimler
+Skipped update ${update.newVersion}	${update.newVersion} güncellemesi atlandı
+No pending background operations or alerts	Bekleyen iş ya da bildirim yok
+Warming up extensions	Eklentiler hazırlanıyor
+Loading: $currentPluginName	Yükleniyor: $currentPluginName
+v${update.newVersion} available	v${update.newVersion} çıktı
+Installed: ${activeUpdate.currentVersion}	Kurulu: ${activeUpdate.currentVersion}
+Download Interrupted	İndirme yarıda kaldı
+Skipped ${activeUpdate.title} ${activeUpdate.newVersion}	${activeUpdate.title} ${activeUpdate.newVersion} atlandı
+Skip this version	Bu sürümü atla
+Saved update to Downloads folder	Güncelleme İndirilenler klasörüne kaydedildi
+Downloads folder not found	İndirilenler klasörü bulunamadı
+Save to Downloads	İndirilenler'e kaydet
+Open in Folder	Klasörde aç
+Open Archive	Arşivi aç
+Install & Restart	Kur ve yeniden başlat
+Background	Arka plan
+Retry Download	İndirmeyi yeniden dene
+Source missing	Kaynak yok
+Microsoft Edge WebView2 Runtime detected.	Microsoft Edge WebView2 bulundu.
+WebView2 Runtime installed successfully.	WebView2 kuruldu.
+Yes, Continue	Evet, devam et
+WebView2 Runtime Needed	WebView2 gerekli
+CloudStream Desktop uses Microsoft Edge WebView2 for HTML5 video player controls, subtitles, and streaming interfaces.	Perde Stream Desktop, oynatıcı denetimleri ve altyazılar için Microsoft Edge WebView2 kullanır.
+Installing...	Kuruluyor...
+Install (Recommended)	Kur (önerilen)
+Manual Download	Elle indir
+Continue Anyway	Yine de devam et
+Don't show this again	Bir daha gösterme
+Join Discord	Discord'a katıl
+Dismiss for now	Şimdilik kapat
+Don't ask again	Bir daha sorma
+Home  ›  ${provider.name}	Ana Sayfa  ›  ${provider.name}
+Failed to load details from ${provider.name}	${provider.name} kaynağından ayrıntılar alınamadı
+Continue Watching	İzlemeye devam et
+This will permanently remove all your watch history. You won't be able to resume anything.	Tüm izleme geçmişin kalıcı olarak silinir. Hiçbir şeye kaldığın yerden devam edemezsin.
+Browse Plugins	Eklentilere göz at
+Install Add-ons	Eklenti kur
+Loading...	Yükleniyor...
+Remove '${entry.title}' from your $providerName list? Your local bookmarks and watch history remain untouched.	'${entry.title}' $providerName listesinden çıkarılsın mı? Yer imlerin ve izleme geçmişin kalır.
+Remove Entry	Çıkar
+Bookmark any movie or show from an extension to keep it saved locally with your watch progress.	Bir film ya da diziyi yer imine eklersen izleme ilerlemesiyle birlikte burada saklanır.
+Your $displayName watchlist is empty.	$displayName izleme listen boş.
+Refresh $displayName	$displayName yenile
+No Streams Found	Yayın bulunamadı
+No playable links match the selected filter criteria.	Seçili süzgece uyan oynatılabilir bağlantı yok.
+Active mirror / endpoint	Etkin ayna / adres
+Sub-Providers & Channels	Alt kaynaklar ve kanallar
+$enabledCount of ${optionsList.size} enabled	${optionsList.size} içinden $enabledCount açık
+$enabledCount of ${optionsList.size} sources active	${optionsList.size} kaynaktan $enabledCount etkin
+Filter ${optionsList.size} sources...	${optionsList.size} kaynakta ara...
+Enable All	Hepsini aç
+$pluginName Settings	$pluginName ayarları
+Configure sub-providers, accounts, and scraper channels	Alt kaynakları, hesapları ve kanalları ayarla
+Loading settings schema...	Ayarlar yükleniyor...
+No configurable options or sub-providers found.	Ayarlanacak bir şey yok.
+Direct (MP4/MKV)	Doğrudan (MP4/MKV)
+Resolution Quality	Çözünürlük
+All Seasons (Series Cast)	Tüm sezonlar (dizi oyuncuları)
+No Episodes Found on $providerName	$providerName kaynağında bölüm bulunamadı
+The provider did not return any streaming links or episodes for this title. You may want to check another provider.	Kaynak bu yapım için bağlantı ya da bölüm vermedi. Başka bir kaynağı dene.
+Find episode...	Bölüm bul...
+Anti-spoiler	Sürpriz bozan koruması
+No episodes available for this season	Bu sezonda bölüm yok
+Open source page in browser	Kaynak sayfasını tarayıcıda aç
+No streaming links or episodes were found on ${provider.name} for this title.	${provider.name} kaynağında bu yapım için bağlantı ya da bölüm bulunamadı.
+Download	İndir
+Similar Content	Benzer yapımlar
+Screenshots	Ekran görüntüleri
+${currentIndex + 1} of ${screenshots.size}	${currentIndex + 1} / ${screenshots.size}
+All (${cleanTrailers.size})	Tümü (${cleanTrailers.size})
+Episode is unreleased (Scheduled for $dateText)	Bölüm henüz çıkmadı ($dateText)
+Hidden by Anti-spoiler	Sürpriz bozan koruması gizledi
+Upcoming	Yakında
+Episodes & Content	Bölümler ve içerik
+Screenshots Gallery	Ekran görüntüleri
+Franchise Collection	Seri
+Details & Technical Info	Ayrıntılar ve teknik bilgi
+Community Reviews	Yorumlar
+Search cast & crew...	Oyuncu ya da ekip ara...
+Select Season	Sezon seç
+$epCount Episodes	$epCount bölüm
+Could not open the trailer window.	Fragman penceresi açılamadı.
+Download Preferences & Speed	İndirme tercihleri ve hız
+Download Storage Folder	İndirme klasörü
+Select Download Directory	İndirme klasörü seç
+Change Directory...	Klasörü değiştir...
+Open in Explorer	Klasörde aç
+Maximum Concurrent Downloads	Aynı anda en çok indirme
+${localMaxConcurrent.toInt()} simultaneous tasks	Aynı anda ${localMaxConcurrent.toInt()} indirme
+Download Connections (Threads)	İndirme bağlantıları
+${localDownloadThreads.toInt()} connections	${localDownloadThreads.toInt()} bağlantı
+Are you sure you want to uninstall ${selectedInstalledItems.size} selected extension(s)?	Seçili ${selectedInstalledItems.size} eklenti kaldırılsın mı?
+Search ${plugins.size} plugins by name, language, or provider...	${plugins.size} eklentide ad, dil ya da kaynağa göre ara...
+Lang: All	Dil: hepsi
+${selectedLanguages.size} Languages	${selectedLanguages.size} dil
+Uninstall (${selectedInstalledItems.size})	Kaldır (${selectedInstalledItems.size})
+No Extensions Yet	Henüz eklenti yok
+Extensions are installed from repositories. Add a repository first, then come back here to browse and install.	Eklentiler depolardan kurulur. Önce bir depo ekle, sonra buradan göz atıp kur.
+Repositories are curated collections of extensions	Depolar eklenti koleksiyonlarıdır
+Browse & Install Extensions	Eklentilere göz at ve kur
+Come back here to search and install extensions	Eklenti aramak ve kurmak için buraya dön
+Fetching extensions from repositories…	Eklentiler depolardan alınıyor…
+No extensions match your filters	Süzgece uyan eklenti yok
+Try clearing or adjusting your search query, language, repository, or category filter.	Aramayı ya da dil, depo, kategori süzgeçlerini değiştir.
+$matchCount matches	$matchCount sonuç
+Working...	Çalışıyor...
+Clear ($selectedCount)	Temizle ($selectedCount)
+Refreshing...	Yenileniyor...
+Trust & Install Extension?	Eklentiye güvenip kurulsun mu?
+Installing, please wait...	Kuruluyor, lütfen bekle...
+You are installing '${bypassPlugin.name}'$devInfo from repository '$bypassRepo'.	'$bypassRepo' deposundan '${bypassPlugin.name}'$devInfo kuruluyor.
+Only install extensions from sources you trust. Untrusted plugins may read app data.	Yalnızca güvendiğin kaynaklardan eklenti kur. Güvenilmeyen eklentiler uygulama verilerini okuyabilir.
+Trust & Install	Güven ve kur
+These extensions triggered security warnings during batch install. Only trust extensions from repositories you trust.	Bu eklentiler kurulumda güvenlik uyarısı verdi. Yalnızca güvendiğin depolardakilere güven.
+Installing trusted extensions...	Güvenilen eklentiler kuruluyor...
+Trust & Install All (${batch.size})	Hepsine güven ve kur (${batch.size})
+Permission Required	İzin gerekli
+Grant & Install	İzin ver ve kur
+Failed removing repositories: $reason	Depolar kaldırılamadı: $reason
+Repository sync failed: $reason	Depolar eşitlenemedi: $reason
+Checking extension repositories for updates...	Depolarda güncelleme aranıyor...
+Extension repositories synced.	Depolar eşitlendi.
+Repository update check failed: $reason	Depo güncellemesi denetlenemedi: $reason
+Fetched ${allPlugins.size} plugins from ${getPluginRepositories.get().size} repositories.	${getPluginRepositories.get().size} depodan ${allPlugins.size} eklenti alındı.
+Showing ${allPlugins.size} plugins from ${getPluginRepositories.get().size} repositories.	${getPluginRepositories.get().size} depodan ${allPlugins.size} eklenti gösteriliyor.
+Installed $installedCount extension(s) for '$profileName'$reusedSuffix$failedSuffix$trustSuffix	'$profileName' için $installedCount eklenti kuruldu$reusedSuffix$failedSuffix$trustSuffix
+Failed to install $failedTotal extension(s).	$failedTotal eklenti kurulamadı.
+Trusted and installed '${plugin.name}' for '$profileName'	'${plugin.name}' '$profileName' için kuruldu
+Failed to download '${plugin.name}'	'${plugin.name}' indirilemedi
+Failed to load '${plugin.name}': ${e.message ?: e.javaClass.simpleName}	'${plugin.name}' yüklenemedi: ${e.message ?: e.javaClass.simpleName}
+Trusted and installed $successCount extension(s) for '$profileName'$failedSuffix	'$profileName' için $successCount eklenti kuruldu$failedSuffix
+Failed to install $failedCount trusted extension(s).	$failedCount eklenti kurulamadı.
+Failed to load local plugin '${file.name}': ${e.message ?: e.javaClass.simpleName}	'${file.name}' yerel eklentisi yüklenemedi: ${e.message ?: e.javaClass.simpleName}
+Reloaded '$pluginName'	'$pluginName' yeniden yüklendi
+Failed to reload '$pluginName': ${e.message ?: e.javaClass.simpleName}	'$pluginName' yeniden yüklenemedi: ${e.message ?: e.javaClass.simpleName}
+Are you sure you want to uninstall ${selectedPlugins.size} plugins? This action cannot be undone.	${selectedPlugins.size} eklenti kaldırılsın mı? Bu geri alınamaz.
+Search ${installedPlugins.size} installed plugins...	Kurulu ${installedPlugins.size} eklentide ara...
+Load Local Plugin (.cs3 / .jar)	Dosyadan eklenti yükle (.cs3 / .jar)
+High extension count (${installedPlugins.size} installed). Keeping only active extensions ensures lower memory footprint and maximum search responsiveness.	Çok eklenti kurulu (${installedPlugins.size}). Yalnızca kullandıklarını tutarsan uygulama daha az bellek kullanır, arama hızlanır.
+Nothing Installed	Kurulu eklenti yok
+You haven't installed any extensions yet. Browse the catalog to find extensions to install.	Henüz eklenti kurmadın. Kurmak için kataloğa göz at.
+No matching plugins	Eşleşen eklenti yok
+Uninstall ${selectedInstalled.size} selected extension(s) from ${repo.name}?	${repo.name} deposundan seçili ${selectedInstalled.size} eklenti kaldırılsın mı?
+Uninstall (${selectedInstalled.size})	Kaldır (${selectedInstalled.size})
+No plugins found	Eklenti bulunamadı
+Enter a repository JSON URL or short code.	Depo JSON adresini ya da kısa kodunu yaz.
+https://.../repo.json or short code	https://.../repo.json ya da kısa kod
+Remove ${selectedRepos.size} selected repositories from your profile? Plugins belonging exclusively to those repositories will also be uninstalled.	Seçili ${selectedRepos.size} depo kaldırılsın mı? Yalnızca bu depolardan gelen eklentiler de kaldırılır.
+Sync (${selectedRepos.size})	Eşitle (${selectedRepos.size})
+Add a repository JSON URL or short code to index and browse extensions.	Eklentilere göz atmak için bir depo JSON adresi ya da kısa kodu ekle.
+No matching repositories	Eşleşen depo yok
+Extension Update History	Eklenti güncelleme geçmişi
+Recent repository sync updates and version changes	Son depo eşitlemeleri ve sürüm değişiklikleri
+Back to Extensions	Eklentilere dön
+All plugins up to date	Tüm eklentiler güncel
+When repositories sync and install newer versions, update logs will appear here.	Depolar eşitlenip yeni sürümler kurulunca kayıtlar burada görünür.
+Try searching with a different plugin name or version.	Başka bir eklenti adı ya da sürümle ara.
+Auto-updated via repository sync	Depo eşitlemesiyle güncellendi
+Catalogs: ${provider.mainPage.size - disabledCatalogs.size}/${provider.mainPage.size} active	Kataloglar: ${provider.mainPage.size - disabledCatalogs.size}/${provider.mainPage.size} etkin
+Transferred to ${match.providerName}	${match.providerName} kaynağına taşındı
+Transferred to Addons	Eklentilere taşındı
+Available Plugins	Kullanılabilir eklentiler
+All plugins are active	Tüm eklentiler etkin
+${provider.mainPage.size} catalogs available	${provider.mainPage.size} katalog var
+This will permanently remove all your watch history. You won't be able to resume anything from here.	Tüm izleme geçmişin kalıcı olarak silinir. Buradan kaldığın yerden devam edemezsin.
+Enable Multi-Provider Feed	Çoklu kaynak akışı
+Enable P2P & Use All Sources	P2P'yi aç ve tüm kaynakları kullan
+Using direct streams only (torrents skipped)	Yalnızca doğrudan yayınlar (torrentler atlandı)
+Direct Streams Only	Yalnızca doğrudan yayınlar
+${provider.mainPage.size} catalogs	${provider.mainPage.size} katalog
+Select this plugin first to load its catalogs.	Kataloglarını yüklemek için önce bu eklentiyi seç.
+Source Unavailable / Transfer Provider	Kaynak yok / başka kaynağa taşı
+Found ${matchedResults.size} matches on your active providers. Click any match to transfer watch progress:	Etkin kaynaklarda ${matchedResults.size} eşleşme bulundu. İzleme ilerlemesini taşımak için birine tıkla:
+No automatic matches found on your active providers.	Etkin kaynaklarda eşleşme bulunamadı.
+You can install more providers from Extensions or remove this history card.	Eklentilerden yeni kaynak kurabilir ya da bu kaydı silebilirsin.
+Not Synced	Eşitlenmedi
+${bookmark.apiName} (Missing)	${bookmark.apiName} (yok)
+All Extensions	Tüm eklentiler
+Recently Updated / Added	Son güncellenen / eklenen
+Watching	İzleniyor
+Plan to Watch	İzlenecek
+On Hold	Beklemede
+Re-watching	Yeniden izleniyor
+Provider Not Available	Kaynak yok
+Found ${matchedResults.size} matches on your active providers. Click any match to re-link this bookmark:	Etkin kaynaklarda ${matchedResults.size} eşleşme bulundu. Yer imini bağlamak için birine tıkla:
+You can search manually across providers or remove this orphaned item.	Kaynaklarda elle arayabilir ya da bu kaydı silebilirsin.
+Search Providers	Kaynaklarda ara
+Remove Bookmark	Yer imini sil
+$streamCount Streams	$streamCount yayın
+Download Media	İndir
+File Size	Dosya boyutu
+Resolution	Çözünürlük
+Source Server	Kaynak sunucu
+Save Location on PC	Kayıt yeri
+Start Download	İndirmeyi başlat
+Personal Info	Kişisel bilgi
+Born	Doğum
+${detail.allCredits.size} titles	${detail.allCredits.size} yapım
+No credits found in this category	Bu kategoride yapım yok
+as ${credit.characterOrJob}	${credit.characterOrJob} rolünde
+All stream sources failed or could not be loaded.	Hiçbir yayın kaynağı çalışmadı.
+Stream & Language Priorities	Yayın ve dil öncelikleri
+Customize automatic stream ranking, resolution preferences, and audio/subtitle language priority queues	Yayın sıralamasını, çözünürlük tercihini ve ses/altyazı dil önceliğini ayarla
+Resolutions	Çözünürlükler
+Audio Languages	Ses dilleri
+Subtitle Languages	Altyazı dilleri
+Prefer English	İngilizce tercih et
+Prefer Japanese	Japonca tercih et
+You Are Watching	İzliyorsun
+Loading Stream	Yayın yükleniyor
+Playing	Oynatılıyor
+Stats for nerds	Teknik bilgiler
+Video Ended	Video bitti
+No results found for selected filter.	Seçili süzgeçte sonuç yok.
+Install Plugins	Eklenti kur
+Recent Searches	Son aramalar
+Search Sources	Arama kaynakları
+Select which providers to search across simultaneously	Aynı anda hangi kaynaklarda aranacağını seç
+Select All	Hepsini seç
+Filter providers...	Kaynaklarda ara...
+Apply & Search	Uygula ve ara
+Profiles & Accounts	Profiller ve hesaplar
+Metadata & Providers	Bilgi kaynakları
+Add-on Shelves	Eklenti rafları
+Developer & Logs	Geliştirici ve kayıtlar
+Advanced & Storage	Gelişmiş ve depolama
+External Addons	Dış eklentiler
+Navigation & Dock	Menü ve yerleşim
+Wallpaper & Ambience	Duvar kâğıdı ve ortam
+Home Screen	Ana sayfa
+Details Page Layout & Sections	Ayrıntı sayfası bölümleri
+Video & Hardware Engine	Video ve donanım
+Audio Processing & Equalizer	Ses ve ekolayzer
+Auto-Play & Skip Automation	Otomatik oynatma ve atlama
+Downloads & Storage Engine	İndirmeler ve depolama
+Stream Scraping & Priorities	Yayın kaynakları ve öncelikler
+Subtitle Styling Studio	Altyazı görünümü
+Upstream & Compatibility	Temel alınan projeler
+Playback, Runtimes & Libraries	Oynatma ve kütüphaneler
+Shaders, Fonts & Artwork	Gölgelendiriciler, yazı tipleri ve görseller
+Unofficial desktop fork source code, alpha releases, native playback layer, and desktop-specific bug tracker.	Temel alınan masaüstü uygulamasının kaynak kodu, sürümleri ve hata kayıtları.
+Community & Support	Topluluk ve destek
+Diagnostics & Logs	Tanılama ve kayıtlar
+App version, OS architecture, JVM runtime & desktop repo	Uygulama sürümü, işletim sistemi, Java ve depo
+Copy Full Diagnostic Logs	Tüm tanılama kayıtlarını kopyala
+Recent application log buffer and engine traces	Son uygulama kayıtları
+Redacted crash report and previous session logs	Kişisel bilgisi silinmiş çökme raporu ve önceki oturum kayıtları
+Open Logs Folder	Kayıt klasörünü aç
+Open the directory containing app.log and crash reports	app.log ve çökme raporlarının klasörünü aç
+Opened logs folder	Kayıt klasörü açıldı
+Failed to open logs folder	Kayıt klasörü açılamadı
+Attributions & Tools Used	Kullanılan araçlar ve lisanslar
+Complete component notices and derivative terms are maintained in repository docs.	Tüm lisans bildirimleri depodaki belgelerde.
+Terms, boundaries, and disclaimers governing CloudStream Desktop	Kullanım koşulları ve sorumluluk reddi
+Open LEGAL.md	LEGAL.md aç
+Desktop browser action is unavailable on this platform	Bu sistemde tarayıcı açılamıyor
+Failed to open link	Bağlantı açılamadı
+Remove Stremio Addon	Stremio eklentisini kaldır
+Are you sure you want to remove '${addon.name}'? You can re-install this manifest anytime.	'${addon.name}' kaldırılsın mı? İstediğin zaman yeniden kurabilirsin.
+Stremio Addons & Manifests	Stremio eklentileri
+Install community web manifests to expand video stream sources, subtitles, and catalogs	Manifest adresi ekleyerek yeni yayın kaynakları, altyazılar ve kataloglar kur
+Paste manifest URL (https://.../manifest.json or stremio://...)	Manifest adresini yapıştır (https://.../manifest.json ya da stremio://...)
+Search ${addons.size} installed manifests...	Kurulu ${addons.size} eklentide ara...
+No Stremio Addons Installed	Kurulu Stremio eklentisi yok
+Paste a community web manifest URL above to add stream sources, subtitles, metadata, or catalogs.	Yayın kaynağı, altyazı ya da katalog eklemek için yukarıya bir manifest adresi yapıştır.
+No matching Stremio addons	Eşleşen Stremio eklentisi yok
+No addons matched your current search or '${selectedTypeFilter.label}' filter.	Aramana ya da '${selectedTypeFilter.label}' süzgecine uyan eklenti yok.
+${addon.catalogsSummary.size.coerceAtLeast(1)} Catalogs	${addon.catalogsSummary.size.coerceAtLeast(1)} katalog
+Experimental & Scraper Engine	Deneysel ayarlar
+Advanced network resolution options for providers and scraping.	Kaynaklar için gelişmiş ağ ayarları.
+Experimental Cloudflare Solver	Cloudflare çözücü (deneysel)
+Resolves Cloudflare Turnstile challenges using the embedded in-app WebView2 engine when required by a source.	Bir kaynak isterse Cloudflare doğrulamasını uygulama içinde WebView2 ile çözer.
+Saved Cookies & Clearance	Kayıtlı çerezler
+Inspect active provider domains, clear stale tokens, or solve Cloudflare challenges manually.	Kaynak alan adlarını gör, eski çerezleri temizle ya da Cloudflare doğrulamasını elle çöz.
+Solve Manually	Elle çöz
+Manage Cookies	Çerezleri yönet
+Ignored Verification Sites	Yoksayılan doğrulama siteleri
+Sites configured with 'Don't ask again'. Challenge popups are permanently suppressed for these domains.	'Bir daha sorma' denen siteler. Bu sitelerde doğrulama penceresi açılmaz.
+Manage Ignored Sites	Yoksayılan siteleri yönet
+GPU hardware decoding acceleration, smooth display resample interpolation, pause metadata overlays, and yt-dlp format streams.	Donanım hızlandırma, akıcı görüntü, duraklatınca bilgi ve yt-dlp ayarları.
+Volume normalization (dynamic range compression), dialogue boost, multi-channel downmixing, audio sync offset delay, and EQ sound presets.	Ses dengeleme, konuşma güçlendirme, ses gecikmesi ve ekolayzer.
+Interactive preview studio for font typography, font size, text colors, border outlines, drop shadow blur, and background opacity.	Altyazı yazı tipi, boyutu, rengi, kenarlığı, gölgesi ve arka planı (önizlemeli).
+Video quality resolution priority order (4K/1080p/720p), preferred audio language stack, and fallback subtitle language stack.	Kalite önceliği (4K/1080p/720p), tercih edilen ses ve altyazı dilleri.
+Automatic next episode stream connection, provider connection timeout, AniSkip opening/ending intro and outro skipping.	Sonraki bölüme otomatik geçiş, bağlantı zaman aşımı, giriş/bitiş atlama.
+Offline downloads directory, multi-threaded parallel download chunks, concurrent task limits, and screenshot export path.	İndirme klasörü, paralel indirme ve ekran görüntüsü klasörü.
+Complete desktop keyboard reference for cinematic clean mode, borderless fullscreen, volume leveling, seek intervals, and subtitle sync hotkeys.	Tam ekran, ses, ileri/geri sarma ve altyazı eşitleme kısayollarının tam listesi.
+30+ Shortcuts	30+ kısayol
+Hardware Acceleration & Frame Pacing	Donanım hızlandırma ve kare zamanlaması
+Hardware Acceleration	Donanım hızlandırma
+Choose how video decoding is handled by your GPU hardware	Videonun ekran kartında nasıl çözüleceğini seç
+Graphics Rendering API	Grafik arabirimi
+Low-level graphics pipeline (switch to OpenGL if you experience black screens on fullscreen)	Tam ekranda siyah ekran görürsen OpenGL'e geç
+Underlying video presentation engine (switch to gpu-next for advanced gamut mapping and HDR)	Video gösterim motoru (HDR için gpu-next)
+Eliminates frame pacing judder on high-refresh-rate desktop displays	Yüksek yenileme hızlı ekranlarda takılmayı giderir
+Ambient Mode (Blurred Borders)	Ortam modu (bulanık kenarlar)
+Fills letterbox and pillarbox bars with blurred video edge colors via MPV (forces gpu-next; reopen player if active)	Siyah şeritleri videonun bulanık renkleriyle doldurur (gpu-next gerekir; oynatıcıyı yeniden aç)
+Ambient Blur Intensity	Ortam bulanıklığı
+Controls how softly blurred video colors spread across letterbox bars	Şeritlerdeki bulanıklığın yumuşaklığı
+Rendering Quality Profile	Görüntü kalitesi profili
+Balancing upscaling algorithms between performance and image sharpness	Performans ile netlik arasında denge
+Dithering Engine	Titreştirme (dithering)
+Smooths out 10-bit to 8-bit color gradients to eliminate step-banding artifacts	Renk geçişlerindeki basamaklanmayı yumuşatır
+HDR Tone-Mapping & Banding Correction	HDR ton eşleme ve bant düzeltme
+HDR Tone-Mapping Curve	HDR ton eşleme eğrisi
+Algorithm used to compress high-dynamic-range luminance into SDR color gamut	HDR parlaklığını normal ekrana uydurma yöntemi
+Compute Dynamic Scene Peak	Sahne parlaklığını ölç
+Measures per-frame peak brightness to avoid washed-out grey tones on SDR desktop monitors	Normal ekranlarda soluk gri görüntüyü önler
+Debanding Filter	Bant giderme süzgeci
+Smoothes compression macroblocks and color banding across sky and gradient scenes	Gökyüzü gibi geçişlerdeki bantlaşmayı yumuşatır
+Buffer Engine & Seeking	Ön bellek ve sarma
+Maximum memory allocated to demuxer stream cache (enforced 100 MB safe minimum)	Yayın ön belleği için en çok bellek (en az 100 MB)
+Forward Buffer Duration	İleri ön bellek süresi
+Seconds of video stream demuxer reads ahead into RAM (enforced 30s minimum)	Önceden belleğe alınan süre (en az 30 sn)
+Seek Step Duration	Sarma adımı
+Time jumped when pressing Left/Right arrow keys, J/L keys, or mouse side buttons	Sol/sağ ok, J/L tuşları ya da fare yan tuşlarıyla atlanan süre
+On-Screen Display & Overlays	Ekran bilgileri
+Control if and when title, episode synopsis, and age rating badges appear on pause	Duraklatınca başlık, özet ve yaş sınırı gösterilsin mi
+Show Starring Cast on Pause	Duraklatınca oyuncuları göster
+Displays lead actors and character roles alongside synopsis when paused	Duraklatınca başrol oyuncularını özetle birlikte gösterir
+Show Clock in Player	Oynatıcıda saati göster
+Displays current real-world time in the top bar during playback	Oynatırken üst çubukta saati gösterir
+Show Estimated End Time	Bitiş saatini göster
+Displays when the current video will finish playing	Videonun ne zaman biteceğini gösterir
+Displays the active streaming server and video quality in the player top bar	Üst çubukta sunucuyu ve kaliteyi gösterir
+Advanced Engine	Gelişmiş
+yt-dlp Format / Quality	yt-dlp biçimi / kalitesi
+Applies only to external YouTube and yt-dlp extracted stream links	Yalnızca YouTube ve yt-dlp bağlantıları için
+Custom MPV Configuration	Özel MPV ayarı
+Load Custom mpv.conf	Özel mpv.conf yükle
+Applies advanced options from $mpvConfPath if the file exists	Varsa $mpvConfPath dosyasındaki ayarları uygular
+Automatically select and stream the highest scoring seekable source when clicking an episode or movie	Bir bölüme ya da filme tıklayınca en iyi kaynağı kendiliğinden seçip oynatır
+Maximum duration to wait for a candidate stream connection before failing over to the next mirror	Sonraki kaynağa geçmeden önce beklenecek en uzun süre
+Intro & Outro Skipping (AniSkip)	Giriş ve bitiş atlama (AniSkip)
+Enable Intro & Outro Discovery	Giriş ve bitişi bul
+Discovers openings, endings, and recaps using AniSkip and embedded chapter markers	AniSkip ve bölüm işaretleriyle giriş, bitiş ve özetleri bulur
+Auto-Skip Openings & Intros	Girişleri kendiliğinden atla
+Automatically skips intros without needing to press the on-screen skip button	Atla düğmesine basmadan girişi atlar
+Auto-Skip Endings & Outros	Bitişleri kendiliğinden atla
+Automatically jumps past ending theme songs and credits	Bitiş müziğini ve jeneriği atlar
+Episode Protection & Spoilers	Bölüm koruması ve sürpriz bozanlar
+Lock Unreleased Episodes	Çıkmamış bölümleri kilitle
+Prevent clicking and playing future/unreleased episodes and display countdown/air date badges	Çıkmamış bölümler açılmaz, yayın tarihi gösterilir
+Anti-Spoiler Mode	Sürpriz bozan koruması
+Hide episode thumbnails, titles, and descriptions until watched	İzlenene kadar bölüm resmini, adını ve özetini gizle
+Dynamic Range & Equalizer	Ses dengesi ve ekolayzer
+Volume Normalization (Stable Audio)	Ses dengeleme
+Boost quiet dialogue and compress loud explosions (Dynamic Range Compression)	Kısık konuşmaları yükseltir, yüksek patlamaları bastırır
+Normalization Strength	Dengeleme gücü
+How aggressive the volume leveling should be	Ses dengelemenin ne kadar güçlü olacağı
+Apply an acoustic EQ curve to shape sound frequencies	Sese ekolayzer eğrisi uygula
+Spatial Immersion & Sync Latency	Uzamsal ses ve gecikme
+3D Spatial Audio (Stereo Widener)	3B uzamsal ses
+Expand the stereo soundstage for an immersive surround effect	Stereo sesi genişleterek çevresel etki verir
+Audio Sync (Delay Offset)	Ses gecikmesi
+Allows raising player volume beyond 100% for quiet recordings	Kısık kayıtlar için sesi %100'ün üstüne çıkarır
+Core System & Quick Actions	Genel ve hızlı işlemler
+Video Player & Playback Engine	Video oynatıcı
+Search & Navigation	Arama ve gezinme
+Keyboard Shortcuts & Controls	Klavye kısayolları
+Master keybindings for lightning-fast playback control, zooming, navigation, and Clean Mode toggling without touching the mouse.	Fareye dokunmadan oynatma, yakınlaştırma ve gezinme için klavye kısayolları.
+Filter shortcuts (e.g. clean mode, seek, volume, zoom, screenshot)...	Kısayollarda ara (ör. sarma, ses, ekran görüntüsü)...
+Configure resolution hierarchy, audio track priority queue, and subtitle track priority queue for automatic stream selection.	Otomatik yayın seçimi için çözünürlük, ses dili ve altyazı dili önceliğini ayarla.
+Score bonus weight: +${currentPriority * 10} pts	Puan katkısı: +${currentPriority * 10}
+Drag the handles (⠿) to reorder priority. Top rank (#1) is matched first.	Sıralamak için tutamaçları (⠿) sürükle. En üstteki (#1) önce seçilir.
+No languages prioritized. Streams will fall back to provider defaults.	Öncelikli dil yok. Kaynağın varsayılanı kullanılır.
+Available Languages	Kullanılabilir diller
+Click 'Add' to append to the priority queue.	Öncelik listesine eklemek için 'Ekle'ye tıkla.
+Subtitle Playback & Filtering	Altyazı oynatma ve süzme
+Enable Subtitles by Default	Altyazı varsayılan olarak açık
+Automatically displays the highest-ranking subtitle track matching your Stream Priorities	Önceliklerine uyan en iyi altyazıyı kendiliğinden açar
+Forces your custom typography and colors over embedded styles (e.g. ASS/anime subtitles)	Gömülü altyazı stillerinin yerine kendi yazı tipini ve renklerini kullan
+Remove Closed Captions (CC / SDH)	İşitme engelli açıklamalarını kaldır (CC / SDH)
+Automatically filters out hearing-impaired sound effects (e.g. [MUSIC], (screaming)) and speaker tags	[MÜZİK], (çığlık) gibi ses açıklamalarını ve konuşmacı etiketlerini kaldırır
+Remove Promotional Bloat	Reklam satırlarını kaldır
+Strips website advertisements, encoder credits, and sync watermarks from subtitles	Altyazıdaki site reklamlarını ve çevirmen imzalarını kaldırır
+Typography & Text Styling	Yazı tipi ve stil
+Subtitle Font	Altyazı yazı tipi
+Select Subtitle Font (.ttf, .otf, .woff)	Altyazı yazı tipi seç (.ttf, .otf, .woff)
+Install Font (.ttf / .otf)	Yazı tipi kur (.ttf / .otf)
+Open Fonts Folder	Yazı tipi klasörünü aç
+Font Size	Yazı boyutu
+Background Style	Arka plan stili
+Font Style	Yazı stili
+Converts dialogue text into all-caps (UPPERCASE) for high visibility	Daha iyi okunsun diye altyazıyı büyük harfe çevirir
+Vertical Position	Dikey konum
+Provider Testing	Eklentileri test et
+Automatically test if your installed plugins are successfully fetching data. Tests continue in background when switching tabs.	Kurulu eklentilerin veri getirip getirmediğini test eder. Başka sekmeye geçsen de test sürer.
+Testing... (${testState.results.size}/${allProviders.size})	Test ediliyor... (${testState.results.size}/${allProviders.size})
+Run All Tests	Hepsini test et
+Application Updates	Uygulama güncellemeleri
+About Version	Sürüm hakkında
+Version History	Sürüm geçmişi
+Everything is up to date.	Her şey güncel.
+External Streaming Packages	Dış yayın paketleri
+Torrent streaming & memory-caching daemon for P2P playback	P2P oynatma için torrent yayın motoru
+Command-line media extractor for web links and online video services	Web bağlantılarından video çıkaran araç
+yt-dlp installed successfully	yt-dlp kuruldu
+Delete TorrServer Engine?	TorrServer silinsin mi?
+Delete Binary	Sil
+yt-dlp removed from disk	yt-dlp silindi
+Path: $installPath	Yol: $installPath
+Status: Not Installed (0.0 MB)	Durum: kurulu değil (0.0 MB)
+Download & Install	İndir ve kur
+Downloading... ${downloadTask.downloadedMB} / ${downloadTask.totalMB} MB	İndiriliyor... ${downloadTask.downloadedMB} / ${downloadTask.totalMB} MB
+Updates live	Canlı güncellenir
+Adjust any control and watch the shelves respond instantly.	Bir ayarı değiştir, raflar anında değişsin.
+No preview content available	Önizleme yok
+Install a content provider or retry loading the preview.	Bir kaynak kur ya da önizlemeyi yeniden yükle.
+Design poster cards, badges, and home shelves with a real-time preview.	Afiş kartlarını, rozetleri ve rafları canlı önizlemeyle düzenle.
+Light/Dark/AMOLED mode, button & profile shapes, accent color, canvas background, and curated presets.	Açık/koyu/AMOLED tema, düğme ve profil şekilleri, vurgu rengi ve hazır temalar.
+App-wide font family selection and custom font file installer (.ttf / .otf).	Uygulamanın yazı tipi ve özel yazı tipi kurma (.ttf / .otf).
+Custom background image, ambient glow, blur and vignette controls, and performance mode for lower-end hardware.	Arka plan resmi, ışıma, bulanıklık ve zayıf bilgisayarlar için performans modu.
+Clean mode, provider badges, title auto-cleaning, quality tags, card shadows, and Poster Studio.	Sade mod, kaynak rozetleri, başlık temizleme, kalite etiketleri ve kart gölgeleri.
+Hero spotlight carousel, Continue Watching row, banner layout style, auto-slide delay, and backdrop blur.	Öne çıkanlar, İzlemeye devam et satırı, afiş yerleşimi ve arka plan bulanıklığı.
+Modular drag-and-drop section ordering. Show or hide trailers, cast, watch history, and recommendations.	Bölümleri sürükleyerek sırala. Fragman, oyuncular, geçmiş ve önerileri göster/gizle.
+Modular Sections	Bölümlü
+Dock position, floating vs edge style, button reorder, global UI zoom scale, and clock format.	Menü konumu ve stili, düğme sırası, arayüz boyutu ve saat biçimi.
+${dockPosition.label} Dock	${dockPosition.label} menü
+Minimalist	Sade
+Standard	Standart
+Custom	Özel
+Live Interactive Card Preview	Canlı kart önizlemesi
+Poster Geometry & Dimensions	Afiş boyutları
+${posterWidthDp} dp — Controls poster card size across catalog grids	${posterWidthDp} dp — katalogdaki afiş boyutu
+Card Corner Rounding	Köşe yuvarlaklığı
+${posterRoundingDp} dp — Corner curve radius for poster artwork and cards	${posterRoundingDp} dp — afiş köşelerinin yuvarlaklığı
+Grid Horizontal Spacing	Kartlar arası boşluk
+${homeSpacingDp} dp — Gap spacing between adjacent cards on shelves and grids	${homeSpacingDp} dp — raflardaki kartlar arası boşluk
+Hover Ambient Glow	Üzerine gelince ışıma
+Subtle accent-tinted glow backlight behind cards when hovered	Üzerine gelince kartın arkasında hafif ışıma
+Continue Watching Row	İzlemeye devam et satırı
+Show Continue Watching	İzlemeye devam et'i göster
+Display in-progress movies and series at the top of the Home feed	Yarım kalan film ve dizileri ana sayfanın üstünde göster
+Enable Hero Slider	Öne çıkanlar kaydırıcısı
+Display featured trending media spotlight banner at the top of Home	Ana sayfanın üstünde öne çıkan yapımları göster
+Hero Banner Layout Style	Öne çıkanlar yerleşimi
+Choose between cinema peeking edges, fullscreen banner, and filmstrip	Sinema, tam ekran ya da film şeridi arasında seç
+How long each spotlight item stays visible before transitioning	Her öne çıkan yapımın ekranda kalma süresi
+Dynamic Backdrop Blur	Arka plan bulanıklığı
+Applies frosted glass backdrop blur behind the spotlight banner	Öne çıkanların arkasını buzlu cam gibi bulanıklaştırır
+${heroBackdropBlurRadius.toInt()} px blur	${heroBackdropBlurRadius.toInt()} px bulanıklık
+Backdrop Darkening	Arka plan karartma
+${(heroBackdropDarkening * 100).toInt()}% scrim opacity	%${(heroBackdropDarkening * 100).toInt()} karartma
+Details Page Modular Sections	Ayrıntı sayfası bölümleri
+Arrange Details Page Sections	Ayrıntı sayfası bölümlerini düzenle
+Drag handles to reorder sections, or toggle them on and off	Bölümleri sürükleyerek sırala ya da aç/kapat
+Advanced Card Tweaks & Clean Mode	Gelişmiş kart ayarları ve sade mod
+Cinematic Clean Mode (Master)	Sade mod
+One-click switch to strip all scraper branding and release noise (Shortcut: Ctrl+Shift+C)	Kaynak adlarını ve sürüm etiketlerini tek tıkla gizler (Ctrl+Shift+C)
+Suppresses provider names in context menus, cards, and list subtitles	Menülerde, kartlarda ve listelerde kaynak adlarını gizler
+Auto-Clean Messy Release Titles	Karışık başlıkları temizle
+Hide Source on Details Page	Ayrıntı sayfasında kaynağı gizle
+Omits the 'Source' provider name from the technical specs sidebar	Teknik bilgilerde kaynak adını göstermez
+Metadata Placement	Bilgilerin yeri
+Position of specs and tags on the card	Etiketlerin karttaki yeri
+Poster Text Alignment	Afiş yazısı hizası
+Alignment of title and metadata under poster	Afiş altındaki başlığın hizası
+Title Line Clamping	Başlık satır sayısı
+Maximum lines displayed for long titles before truncating	Uzun başlıklar için en çok satır
+Show Rating Badges (★)	Puan rozetlerini göster (★)
+Displays star score indicator on media cards	Kartlarda yıldız puanı gösterir
+Show Resolution / Quality Badges	Kalite rozetlerini göster
+Detects and displays 4K, 1080p, HD resolution tags	4K, 1080p, HD etiketlerini gösterir
+Displays subtitle and dubbed audio availability tags	Altyazı ve dublaj etiketlerini gösterir
+UI Element Drop Shadows	Gölgeler
+Adds visual depth and elevation shadows under cards and floating panels	Kartların ve panellerin altına gölge ekler
+Shadow Intensity Multiplier	Gölge yoğunluğu
+Soft subtle drop shadows behind titles and badges for enhanced readability	Okunurluk için başlık ve rozetlerin arkasına hafif gölge
+${textDropShadowBlur.toInt()} dp blur	${textDropShadowBlur.toInt()} dp bulanıklık
+Modular Sections & Drag Reorder	Bölümler ve sıralama
+Drag the handles (⠿) to reorder sections, or toggle them on and off	Bölümleri tutamaçlardan (⠿) sürükleyerek sırala ya da aç/kapat
+Startup & Default Screen	Açılış ekranı
+Default Landing Screen	Açılışta gösterilecek ekran
+Show Discord Button	Discord düğmesini göster
+Display a quick Discord community icon button in the top-right header across screens	Sağ üstte Discord düğmesi göster
+Continue Watching Feed	İzlemeye devam et
+Hero Spotlight Carousel	Öne çıkanlar
+Choose between cinema peeking edges, fullscreen banner, filmstrip, cards carousel, and glass spotlight stack	Sinema, tam ekran, film şeridi, kart ya da cam yığın görünümü arasında seç
+Hero Backdrop & Atmosphere	Öne çıkanlar arka planı
+Apply atmospheric frosted blur from hero artwork across Home and Details screens (turning this on disables Performance Mode)	Ana sayfa ve ayrıntı ekranında arka planı bulanıklaştırır (performans modunu kapatır)
+Backdrop Softness	Arka plan yumuşaklığı
+${heroBackdropBlurRadius.toInt()} dp blur	${heroBackdropBlurRadius.toInt()} dp bulanıklık
+${(heroBackdropDarkening * 100).toInt()}% overlay	%${(heroBackdropDarkening * 100).toInt()} karartma
+Modular drag-and-drop section ordering. Show or hide trailers, cast, watch history, and content recommendations on the details page.	Ayrıntı sayfasındaki bölümleri sürükleyerek sırala; fragman, oyuncular, geçmiş ve önerileri göster/gizle.
+Modular drag-and-drop shelf ordering for installed add-ons. Toggle categories on or off and customise shelf titles.	Eklenti raflarını sürükleyerek sırala, aç/kapat ve adlarını değiştir.
+Modular Shelves	Raflar
+Navigation & Dock Placement	Menü yerleşimi
+Navigation Dock Style	Menü stili
+Switch between floating island dock and seamless edge navbar	Yüzen menü ya da kenara yapışık çubuk
+Dock & Sidebar Position	Menü konumu
+Anchor the main navigation dock to any side of your display	Ana menüyü ekranın istediğin kenarına koy
+Scale all windows and components (Ctrl + / Ctrl - to zoom, Ctrl 0 to reset)	Tüm arayüzü büyüt/küçült (Ctrl + / Ctrl -, sıfırlamak için Ctrl 0)
+Dock Buttons & Drag Reorder	Menü düğmeleri ve sıralama
+Reorder Navigation Items	Menü öğelerini sırala
+Drag the handles (⠿) to rearrange buttons on your dock, or toggle optional tabs on/off	Menü düğmelerini tutamaçlardan (⠿) sürükleyerek sırala ya da aç/kapat
+Header & Clock Configuration	Üst çubuk ve saat
+Top Bar Provider Button Style	Üst çubuktaki kaynak düğmesi
+Choose between a compact 42dp icon-only button and a full badge with provider name	Yalnızca simge ya da kaynak adıyla birlikte
+Configure clock visibility in the top-right corner	Sağ üstteki saati ayarla
+Pattern used to format the clock	Saatin biçimi
+Pattern used to format the date	Tarihin biçimi
+(Always Active)	(her zaman açık)
+One-click master switch to strip all plugin/provider names, hide scraper tags, and auto-clean messy release strings across the entire app. Shortcut: Ctrl+Shift+C.	Tüm uygulamada kaynak adlarını ve sürüm etiketlerini tek tıkla gizler. Kısayol: Ctrl+Shift+C.
+Design poster sizing, spacing, typography, and badges with a live preview	Afiş boyutu, boşluklar, yazı ve rozetleri canlı önizlemeyle ayarla
+Open Studio	Aç
+Card Metadata & Badges Placement	Kart bilgileri ve rozetler
+Title & Metadata Alignment	Başlık hizası
+Align titles, tags, and rating stars to the card edge or center	Başlıkları ve etiketleri kenara ya da ortaya hizala
+How many lines of title to show before truncating with ellipsis	Başlığın kaç satır gösterileceği
+Active Badge Display Modes	Rozet gösterimi
+Rating Badges (★ Gold Pill)	Puan rozetleri (★)
+Displays star rating pill when metadata is available	Bilgi varsa yıldız puanı gösterir
+Ultra-HD & Full-HD resolution badges on media cards	Kartlarda 4K ve 1080p rozetleri
+SUB / DUB Language Badges	Altyazı / dublaj rozetleri
+Detects subtitle and dubbed audio tracks automatically from stream tags	Altyazı ve dublajı yayın etiketlerinden bulur
+Provider Badges on Cards	Kartlarda kaynak rozeti
+Shows provider source pills in the top-right corner of movie and series posters	Afişlerin sağ üstünde kaynak adını gösterir
+Automatically strips release tags like [4K], [HDR], [1080p], and codec tags from card titles	Kart başlıklarından [4K], [HDR], [1080p] gibi etiketleri kaldırır
+Hide Details Source Pill	Ayrıntı sayfasında kaynağı gizle
+Hides provider name tags on the details page hero banner	Ayrıntı sayfasının üstünde kaynak adını gizler
+Legibility & Drop Shadows	Okunurluk ve gölgeler
+Adds cinematic depth shadows under movie cards, badges, and overlay headers	Kartların, rozetlerin ve başlıkların altına gölge ekler
+${(elementShadowMultiplier * 10).toInt() / 10.0}x intensity	${(elementShadowMultiplier * 10).toInt() / 10.0}x yoğunluk
+Appearance Mode	Tema
+Shape & Corner Identity	Şekiller ve köşeler
+Buttons & Controls	Düğmeler
+Action CTAs, filters, dialogs, and icon buttons	Düğmeler, süzgeçler ve pencereler
+Cast carousels, full roster, dual-cast badges, and person pages	Oyuncu listeleri ve kişi sayfaları
+Filter	Süzgeç
+Person	Kişi
+Accent Color & Highlights	Vurgu rengi
+Primary color used for focus rings, active buttons, slider tracks, and indicator badges.	Seçili düğmeler, kaydırıcılar ve rozetler için ana renk.
+Canvas Background Tone	Arka plan tonu
+Pure Black Canvas Active	Tam siyah arka plan açık
+In AMOLED mode, the background canvas is locked to true 100% black (#000000) for pixel turn-off on OLED displays.	AMOLED modunda arka plan OLED ekranlar için tam siyahtır (#000000).
+Select canvas tone for main screens, sidebars, and dialog backdrops.	Ekranlar, kenar çubukları ve pencereler için arka plan tonunu seç.
+Curated 1-Click Theme Bundles	Hazır temalar
+Instantly configure mode, accent highlight, and canvas background in one click.	Tema, vurgu rengi ve arka planı tek tıkla ayarla.
+Custom Accent Color	Özel vurgu rengi
+Custom Canvas Background	Özel arka plan
+Enter a valid 6-character hex (e.g. #7C6BFF)	Geçerli 6 haneli renk kodu yaz (ör. #7C6BFF)
+RGB Sliders	RGB kaydırıcıları
+Palette Swatches	Renk paleti
+App Font	Uygulama yazı tipi
+Font Family	Yazı tipi
+Applied globally across all titles, cards, and UI components	Tüm başlıklara, kartlara ve arayüze uygulanır
+Custom Font Studio	Özel yazı tipi
+Install any .ttf, .otf, or .woff font file and it will be available immediately in the picker above.	Bir .ttf, .otf ya da .woff dosyası kur, hemen yukarıdaki listede görünür.
+Select Font File (.ttf, .otf, .woff)	Yazı tipi dosyası seç (.ttf, .otf, .woff)
+Installed Fonts (${userInstalledFonts.size})	Kurulu yazı tipleri (${userInstalledFonts.size})
+The quick brown fox jumps over the lazy dog 1234567890	Pijamalı hasta yağız şoföre çabucak güvendi 1234567890
+Performance	Performans
+Performance Mode	Performans modu
+Disables GPU blur effects (backdrop blur, glassmorphism, ambient glow). Recommended for integrated graphics and low-RAM systems.	Bulanıklık ve ışıma efektlerini kapatır. Zayıf ekran kartı ve az belleği olan bilgisayarlar için önerilir.
+Ambient Glow	Ortam ışıması
+Soft adaptive backlight projected from active hero content onto the canvas	Öne çıkan yapımın renginden arka plana hafif ışık
+Intensity	Yoğunluk
+Projection Positions	Işıma köşeleri
+Select one or more screen corners to project ambient glow	Işımanın geleceği köşeleri seç
+Custom Background Wallpaper	Duvar kâğıdı
+Set a custom local image as the app background with blur and tint controls	Bilgisayarındaki bir resmi arka plan yap; bulanıklık ve renk ayarıyla
+Change Image	Resmi değiştir
+Select a high-resolution image to use as your desktop app canvas backdrop	Arka plan için yüksek çözünürlüklü bir resim seç
+Choose Wallpaper (.png, .jpg, .webp)	Duvar kâğıdı seç (.png, .jpg, .webp)
+Brightness	Parlaklık
+Vignette	Kenar karartma
+Darkens image edges for a focused cinema look	Sinema havası için kenarları karartır
+Vignette Intensity	Kenar karartma gücü
+Color Tint	Renk tonu
+Blends accent color overlay onto wallpaper	Duvar kâğıdına vurgu rengini katar
+Tint Opacity	Ton saydamlığı
+Stremio Community Web Manifest	Stremio manifesti
+Manifest Endpoint	Manifest adresi
+Open	Aç
+Description	Açıklama
+Capabilities & Features	Özellikler
+Video Streams	Video yayınları
+Provided Catalogs (${addon.catalogsSummary.size})	Kataloglar (${addon.catalogsSummary.size})
+Supported Media Types	Desteklenen türler
+Supported ID Prefixes	Desteklenen kimlik önekleri
+Delete Addon	Eklentiyi sil
+Refresh Manifest	Manifesti yenile
+${cookiesMap.size} domains stored • $totalCookies total cookies	${cookiesMap.size} alan adı • toplam $totalCookies çerez
+Filter by provider domain...	Alan adına göre süz...
+Clearance Active	Doğrulama geçerli
+Clear All Cookies?	Tüm çerezler silinsin mi?
+This will remove all saved session cookies and Cloudflare clearance tokens across all providers.	Tüm kaynakların kayıtlı çerezleri ve Cloudflare doğrulamaları silinir.
+Manual Cloudflare Clearance	Cloudflare doğrulamasını elle çöz
+Clear All Sites	Tüm siteleri temizle
+Filter ignored domains...	Yoksayılan alan adlarında ara...
+Clear All Ignored Sites?	Yoksayılan siteler temizlensin mi?
+This will re-enable challenge verification for all previously ignored sites.	Yoksayılan sitelerde doğrulama yeniden açılır.
+Bypass ISP DNS blocking by encrypting your DNS queries. Changing this will instantly hot-reload the app's networking.	DNS sorgularını şifreleyerek operatör engellerini aşar. Değiştirince ağ hemen yeniden yüklenir.
+Automatic System DNS Fallback	Sistem DNS'ine otomatik dönüş
+Custom DNS Endpoint	Özel DNS
+Accepts DoH URL, Android Private DNS hostname, or DNS server IP	DoH adresi, özel DNS adı ya da DNS sunucu IP'si
+Pinging DNS...	DNS deneniyor...
+Test DNS Connection	DNS bağlantısını dene
+Peer-to-Peer (Torrent) Streaming	Torrent (P2P) yayın
+Stream high-bitrate torrents and magnet links directly using the embedded P2P engine.	Torrent ve magnet bağlantılarını yerleşik P2P motoruyla oynat.
+Enable P2P Torrent Streaming	Torrent yayını aç
+Allows playing torrent and magnet streams. When active, your public IP address is visible to other peers in the swarm.	Torrent ve magnet yayınlarını oynatır. Açıkken IP adresin diğer kullanıcılara görünür.
+Show Live P2P Swarm HUD	P2P bilgisini göster
+Display real-time download speed, active seeders, and connected peers on the player overlay.	Oynatıcıda indirme hızını ve bağlı kişileri gösterir.
+TorrServer Streaming Engine	TorrServer motoru
+Download Engine Now (~28 MB)	Motoru indir (~28 MB)
+Re-download	Yeniden indir
+Unable to open folder in system explorer	Klasör açılamadı
+Open Folder	Klasörü aç
+Uninstall Torrent Engine?	Torrent motoru kaldırılsın mı?
+This will delete the 28 MB TorrServer executable from your computer to free up space. You can re-download it at any time.	28 MB'lık TorrServer silinir. İstediğin zaman yeniden indirebilirsin.
+Update verification failed: Missing release checksum. Please update manually via GitHub.	Güncelleme doğrulanamadı: sağlama değeri yok. GitHub'dan elle güncelle.
+CloudStream Desktop ${update.newVersion}	Perde Stream Desktop ${update.newVersion}
+Update verification failed: Checksum mismatch. Download discarded for security.	Güncelleme doğrulanamadı: sağlama tutmadı, dosya silindi.
+Installer verification failed: Checksum mismatch. File discarded for security.	Kurulum dosyası doğrulanamadı: sağlama tutmadı, dosya silindi.
+Update ${update.newVersion} downloaded. Ready to install.	${update.newVersion} indirildi, kurulmaya hazır.
+External Link	Dış bağlantı
+You are about to open an external link. How would you like to open it?	Dış bir bağlantı açılacak. Nasıl açılsın?
+Don't ask me again	Bir daha sorma

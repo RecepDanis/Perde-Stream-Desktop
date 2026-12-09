@@ -34,7 +34,7 @@ fun DnsSettingsSection(
         modifier = modifier,
     ) {
         Text(
-            text = "Bypass ISP DNS blocking by encrypting your DNS queries. Changing this will instantly hot-reload the app's networking.",
+            text = "DNS sorgularını şifreleyerek operatör engellerini aşar. Değiştirince ağ hemen yeniden yüklenir.",
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
@@ -60,7 +60,7 @@ fun DnsSettingsSection(
 
         MviSettingsToggle(
             key = NetworkConfig.PREF_DOH_AUTO_FALLBACK,
-            label = "Automatic System DNS Fallback",
+            label = "Sistem DNS'ine otomatik dönüş",
             subtitle = "If your selected DoH provider times out (>2.5s) or is blocked by your network, automatically resolve via System DNS with a 60s cooldown to prevent 20+ second connection freezes.",
             uiState = uiState,
             onEvent = onEvent,
@@ -86,9 +86,9 @@ fun DnsCustomAndTestSection(
             onValueChange = {
                 onEvent(SettingsUiEvent.OnUpdateString(NetworkConfig.PREF_CUSTOM_DOH_URL, it))
             },
-            label = { Text("Custom DNS Endpoint") },
+            label = { Text("Özel DNS") },
             placeholder = { Text("e.g. dns.adguard-dns.com, https://dns.nextdns.io/id, or 1.1.1.1") },
-            supportingText = { Text("Accepts DoH URL, Android Private DNS hostname, or DNS server IP") },
+            supportingText = { Text("DoH adresi, özel DNS adı ya da DNS sunucu IP'si") },
             singleLine = true,
             shape = RoundedCornerShape(12.dp),
             modifier = Modifier.fillMaxWidth(),
@@ -110,11 +110,11 @@ fun DnsCustomAndTestSection(
             if (uiState.dnsTestState.isTesting) {
                 CircularProgressIndicator(modifier = Modifier.size(16.dp), strokeWidth = 2.dp)
                 Spacer(modifier = Modifier.width(8.dp))
-                Text("Pinging DNS...")
+                Text("DNS deneniyor...")
             } else {
                 Icon(Icons.Default.Speed, contentDescription = null, modifier = Modifier.size(18.dp))
                 Spacer(modifier = Modifier.width(8.dp))
-                Text("Test DNS Connection")
+                Text("DNS bağlantısını dene")
             }
         }
 

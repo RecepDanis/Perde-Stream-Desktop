@@ -201,7 +201,7 @@ fun SettingsPosterEditorScreen(
                         }
 
                         StudioSection(
-                            title = "Continue Watching",
+                            title = "İzlemeye devam et",
                             subtitle = "Choose the shelf style used on the home screen.",
                         ) {
                             StudioChoiceControl(
@@ -328,7 +328,7 @@ fun SettingsPosterEditorScreen(
             },
             dismissButton = {
                 DesktopTextButton(onClick = { showResetDialog = false }) {
-                    Text("Cancel")
+                    Text("Vazgeç")
                 }
             },
         )

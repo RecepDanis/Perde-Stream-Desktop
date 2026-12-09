@@ -337,7 +337,7 @@ fun ComposeDetailsScreen(
                                     )
                                     Spacer(modifier = Modifier.height(16.dp))
                                     Text(
-                                        text = "Failed to load details from ${provider.name}",
+                                        text = "${provider.name} kaynağından ayrıntılar alınamadı",
                                         style = MaterialTheme.typography.titleMedium,
                                         fontWeight = FontWeight.Bold,
                                         color = MaterialTheme.colorScheme.onSurface,

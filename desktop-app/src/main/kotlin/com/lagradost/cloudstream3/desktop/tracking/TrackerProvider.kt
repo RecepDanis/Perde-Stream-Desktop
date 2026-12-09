@@ -10,10 +10,10 @@ import com.lagradost.cloudstream3.ui.SyncWatchType
 @Immutable
 enum class UnifiedWatchStatus(val label: String) {
     WATCHING("Watching"),
-    COMPLETED("Tamamlandı"),
+    COMPLETED("Completed"),
     PLAN_TO_WATCH("Plan to Watch"),
-    PAUSED("Ara verildi"),
-    DROPPED("Bırakıldı"),
+    PAUSED("Paused"),
+    DROPPED("Dropped"),
     REWATCHING("Rewatching"),
     NONE("None");
 

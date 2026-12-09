@@ -61,7 +61,7 @@ fun WebView2SetupDialog() {
                 isDetected = available
                 isChecking = false
                 if (available) {
-                    AppToastManager.showSuccess("Microsoft Edge WebView2 Runtime detected.")
+                    AppToastManager.showSuccess("Microsoft Edge WebView2 bulundu.")
                 }
             }
         }
@@ -78,7 +78,7 @@ fun WebView2SetupDialog() {
                 isInstalling = false
                 isDetected = available
                 if (available) {
-                    AppToastManager.showSuccess("WebView2 Runtime installed successfully.")
+                    AppToastManager.showSuccess("WebView2 kuruldu.")
                 } else if (!success) {
                     installError = "Installation was cancelled or requires manual download."
                 }
@@ -118,7 +118,7 @@ fun WebView2SetupDialog() {
                     },
                     colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error),
                 ) {
-                    Text("Yes, Continue")
+                    Text("Evet, devam et")
                 }
             },
             dismissButton = {
@@ -142,13 +142,13 @@ fun WebView2SetupDialog() {
                     modifier = Modifier.size(24.dp),
                 )
                 Spacer(Modifier.width(8.dp))
-                Text("WebView2 Runtime Needed", fontWeight = FontWeight.Bold)
+                Text("WebView2 gerekli", fontWeight = FontWeight.Bold)
             }
         },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 Text(
-                    "CloudStream Desktop uses Microsoft Edge WebView2 for HTML5 video player controls, subtitles, and streaming interfaces.",
+                    "Perde Stream Desktop, oynatıcı denetimleri ve altyazılar için Microsoft Edge WebView2 kullanır.",
                     fontSize = 14.sp,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -219,9 +219,9 @@ fun WebView2SetupDialog() {
                         color = MaterialTheme.colorScheme.onPrimary,
                     )
                     Spacer(Modifier.width(8.dp))
-                    Text("Installing...")
+                    Text("Kuruluyor...")
                 } else {
-                    Text("Install (Recommended)")
+                    Text("Kur (önerilen)")
                 }
             }
         },
@@ -236,11 +236,11 @@ fun WebView2SetupDialog() {
                 ) {
                     Icon(Icons.Default.OpenInBrowser, contentDescription = null, modifier = Modifier.size(16.dp))
                     Spacer(Modifier.width(4.dp))
-                    Text("Manual Download")
+                    Text("Elle indir")
                 }
 
                 DesktopTextButton(onClick = { showConfirmation = true }) {
-                    Text("Continue Anyway")
+                    Text("Yine de devam et")
                 }
             }
         },

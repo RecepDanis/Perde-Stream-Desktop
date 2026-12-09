@@ -59,7 +59,7 @@ internal fun HomeHistoryRow(
             show = showClearConfirmDialog,
             onDismissRequest = { showClearConfirmDialog = false },
             title = { Text("İzleme geçmişi silinsin mi?") },
-            text = { Text("This will permanently remove all your watch history. You won't be able to resume anything from here.") },
+            text = { Text("Tüm izleme geçmişin kalıcı olarak silinir. Buradan kaldığın yerden devam edemezsin.") },
             confirmButton = {
                 DesktopTextButton(
                     onClick = {
@@ -70,7 +70,7 @@ internal fun HomeHistoryRow(
                 ) { Text("Tümünü temizle") }
             },
             dismissButton = {
-                DesktopTextButton(onClick = { showClearConfirmDialog = false }) { Text("Cancel") }
+                DesktopTextButton(onClick = { showClearConfirmDialog = false }) { Text("Vazgeç") }
             },
         )
 
@@ -96,7 +96,7 @@ internal fun HomeHistoryRow(
             }
 
             CategoryRowWithHeader(
-                title = "Continue Watching",
+                title = "İzlemeye devam et",
                 itemCount = currentList.size,
                 onViewAll = onViewAllClick,
                 rowContentPadding = androidx.compose.foundation.layout.PaddingValues(

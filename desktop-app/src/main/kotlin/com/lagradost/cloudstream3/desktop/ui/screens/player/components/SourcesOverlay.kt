@@ -174,7 +174,7 @@ fun SourcesOverlay(
                             )
                         } else if (isSelected) {
                             Text(
-                                text = "Playing",
+                                text = "Oynatılıyor",
                                 color = MaterialTheme.colorScheme.primary,
                                 fontSize = 12.sp,
                                 fontWeight = FontWeight.Bold,

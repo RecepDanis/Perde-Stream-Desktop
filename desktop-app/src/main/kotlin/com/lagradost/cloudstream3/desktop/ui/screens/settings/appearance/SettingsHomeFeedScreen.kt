@@ -32,9 +32,9 @@ fun SettingsHomeFeedScreen(onNavigateToSubScreen: (SettingsSubScreen) -> Unit = 
     val topBarShowDiscord by AppearanceConfig.topBarShowDiscord.collectAsState()
 
     SettingsScrollablePage {
-        SettingsGroupCard(title = "Startup & Default Screen") {
+        SettingsGroupCard(title = "Açılış ekranı") {
             SettingsDropdownItem(
-                label = "Default Landing Screen",
+                label = "Açılışta gösterilecek ekran",
                 subtitle = "${defaultLandingScreen.label} — ${defaultLandingScreen.subtitle} (Applies on app startup and profile sign-in)",
                 options = com.lagradost.cloudstream3.desktop.ui.theme.DefaultLandingScreen.entries.map { it to it.label },
                 currentValue = defaultLandingScreen,
@@ -42,17 +42,17 @@ fun SettingsHomeFeedScreen(onNavigateToSubScreen: (SettingsSubScreen) -> Unit = 
             )
             HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f))
             SettingsToggleItem(
-                label = "Show Discord Button",
-                subtitle = "Display a quick Discord community icon button in the top-right header across screens",
+                label = "Discord düğmesini göster",
+                subtitle = "Sağ üstte Discord düğmesi göster",
                 checked = topBarShowDiscord,
                 onCheckedChange = { AppearanceConfig.setTopBarShowDiscord(it) },
             )
         }
 
-        SettingsGroupCard(title = "Continue Watching Feed") {
+        SettingsGroupCard(title = "İzlemeye devam et") {
             SettingsToggleItem(
-                label = "Show Continue Watching",
-                subtitle = "Display in-progress movies and series at the top of the Home feed",
+                label = "İzlemeye devam et'i göster",
+                subtitle = "Yarım kalan film ve dizileri ana sayfanın üstünde göster",
                 checked = showContinueWatching,
                 onCheckedChange = { AppearanceConfig.setShowContinueWatching(it) },
             )
@@ -77,10 +77,10 @@ fun SettingsHomeFeedScreen(onNavigateToSubScreen: (SettingsSubScreen) -> Unit = 
             }
         }
 
-        SettingsGroupCard(title = "Hero Spotlight Carousel") {
+        SettingsGroupCard(title = "Öne çıkanlar") {
             SettingsToggleItem(
-                label = "Enable Hero Slider",
-                subtitle = "Display featured trending media spotlight banner at the top of Home",
+                label = "Öne çıkanlar kaydırıcısı",
+                subtitle = "Ana sayfanın üstünde öne çıkan yapımları göster",
                 checked = heroEnabled,
                 onCheckedChange = { AppearanceConfig.setHeroEnabled(it) },
             )
@@ -88,8 +88,8 @@ fun SettingsHomeFeedScreen(onNavigateToSubScreen: (SettingsSubScreen) -> Unit = 
             if (heroEnabled) {
                 HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f))
                 SettingsDropdownItem(
-                    label = "Hero Banner Layout Style",
-                    subtitle = "Choose between cinema peeking edges, fullscreen banner, filmstrip, cards carousel, and glass spotlight stack",
+                    label = "Öne çıkanlar yerleşimi",
+                    subtitle = "Sinema, tam ekran, film şeridi, kart ya da cam yığın görünümü arasında seç",
                     options = listOf(
                         com.lagradost.cloudstream3.desktop.ui.theme.HeroBannerStyle.CINEMA_PEEKING to "Cinema (Peeking Rails)",
                         com.lagradost.cloudstream3.desktop.ui.theme.HeroBannerStyle.FULLSCREEN_IMMERSIVE to "Fullscreen Immersive",
@@ -104,7 +104,7 @@ fun SettingsHomeFeedScreen(onNavigateToSubScreen: (SettingsSubScreen) -> Unit = 
                 HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f))
                 SettingsDropdownItem(
                     label = "Öne çıkanlar geçiş süresi",
-                    subtitle = "How long each spotlight item stays visible before transitioning",
+                    subtitle = "Her öne çıkan yapımın ekranda kalma süresi",
                     options = listOf(
                         0 to "Off (Manual Only)",
                         4 to "4 seconds",
@@ -118,10 +118,10 @@ fun SettingsHomeFeedScreen(onNavigateToSubScreen: (SettingsSubScreen) -> Unit = 
             }
         }
 
-        SettingsGroupCard(title = "Hero Backdrop & Atmosphere") {
+        SettingsGroupCard(title = "Öne çıkanlar arka planı") {
             SettingsToggleItem(
-                label = "Dynamic Backdrop Blur",
-                subtitle = "Apply atmospheric frosted blur from hero artwork across Home and Details screens (turning this on disables Performance Mode)",
+                label = "Arka plan bulanıklığı",
+                subtitle = "Ana sayfa ve ayrıntı ekranında arka planı bulanıklaştırır (performans modunu kapatır)",
                 checked = heroBackgroundBlurEnabled,
                 onCheckedChange = { AppearanceConfig.setHeroBackgroundBlurEnabled(it) },
             )
@@ -129,8 +129,8 @@ fun SettingsHomeFeedScreen(onNavigateToSubScreen: (SettingsSubScreen) -> Unit = 
             if (heroBackgroundBlurEnabled) {
                 HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f))
                 SettingsSliderItem(
-                    label = "Backdrop Softness",
-                    subtitle = "${heroBackdropBlurRadius.toInt()} dp blur",
+                    label = "Arka plan yumuşaklığı",
+                    subtitle = "${heroBackdropBlurRadius.toInt()} dp bulanıklık",
                     value = heroBackdropBlurRadius,
                     onValueChange = { AppearanceConfig.setHeroBackdropBlurRadius(it) },
                     valueRange = 8f..64f,
@@ -139,8 +139,8 @@ fun SettingsHomeFeedScreen(onNavigateToSubScreen: (SettingsSubScreen) -> Unit = 
 
                 HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f))
                 SettingsSliderItem(
-                    label = "Backdrop Darkening",
-                    subtitle = "${(heroBackdropDarkening * 100).toInt()}% overlay",
+                    label = "Arka plan karartma",
+                    subtitle = "%${(heroBackdropDarkening * 100).toInt()} karartma",
                     value = heroBackdropDarkening,
                     onValueChange = { AppearanceConfig.setHeroBackdropDarkening(it) },
                     valueRange = 0.1f..0.8f,

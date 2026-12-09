@@ -541,7 +541,7 @@ object UnifiedUpdateManager {
                         val update = PendingUpdate(
                             id = "torrserver",
                             type = UpdateType.TORRENT_ENGINE,
-                            title = "TorrServer Streaming Engine",
+                            title = "TorrServer motoru",
                             currentVersion = installedTag,
                             newVersion = remoteTag,
                             releaseNotes = release.body,
@@ -841,7 +841,7 @@ object UnifiedUpdateManager {
         if (expected.isNullOrBlank()) {
             AppLogger.e("UnifiedUpdateManager: No expected SHA-256 available for ${update.newVersion}; refusing unverified download.")
             com.lagradost.cloudstream3.desktop.ui.components.AppToastManager.showError(
-                "Update verification failed: Missing release checksum. Please update manually via GitHub.",
+                "Güncelleme doğrulanamadı: sağlama değeri yok. GitHub'dan elle güncelle.",
             )
             return false
         }
@@ -850,7 +850,7 @@ object UnifiedUpdateManager {
         val targetFile = getAppInstallerFile(update.newVersion)
         AppDownloadManager.startDownload(
             id = "app_update",
-            title = "CloudStream Desktop ${update.newVersion}",
+            title = "Perde Stream Desktop ${update.newVersion}",
             url = update.downloadUrl,
             targetFile = targetFile,
             verifyTempFile = { tempFile ->
@@ -859,7 +859,7 @@ object UnifiedUpdateManager {
                 } catch (e: SecurityException) {
                     AppLogger.e("UnifiedUpdateManager: ${e.message}", e)
                     com.lagradost.cloudstream3.desktop.ui.components.AppToastManager.showError(
-                        "Update verification failed: Checksum mismatch. Download discarded for security.",
+                        "Güncelleme doğrulanamadı: sağlama tutmadı, dosya silindi.",
                     )
                     throw e
                 }
@@ -950,7 +950,7 @@ object UnifiedUpdateManager {
                         AppLogger.e("UnifiedUpdateManager: No expected SHA-256 available for ${file.name}; refusing unverified installation.")
                         file.delete()
                         com.lagradost.cloudstream3.desktop.ui.components.AppToastManager.showError(
-                            "Update verification failed: Missing release checksum. Please update manually via GitHub."
+                            "Güncelleme doğrulanamadı: sağlama değeri yok. GitHub'dan elle güncelle."
                         )
                         dismissDialog()
                         return
@@ -960,7 +960,7 @@ object UnifiedUpdateManager {
                         AppLogger.e("UnifiedUpdateManager: Cached installer SHA-256 mismatch. Expected: $expected, Actual: $actual")
                         file.delete()
                         com.lagradost.cloudstream3.desktop.ui.components.AppToastManager.showError(
-                            "Installer verification failed: Checksum mismatch. File discarded for security."
+                            "Kurulum dosyası doğrulanamadı: sağlama tutmadı, dosya silindi."
                         )
                         dismissDialog()
                         return
@@ -978,7 +978,7 @@ object UnifiedUpdateManager {
                 } else {
                     val started = downloadAppUpdate(update) {
                         com.lagradost.cloudstream3.desktop.ui.components.AppToastManager.showSuccess(
-                            "Update ${update.newVersion} downloaded. Ready to install."
+                            "${update.newVersion} indirildi, kurulmaya hazır."
                         )
                         _activeDialogUpdate.value = update
                     }

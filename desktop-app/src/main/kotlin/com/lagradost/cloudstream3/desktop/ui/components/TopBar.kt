@@ -848,7 +848,7 @@ private fun TopBarProfilePill(
                         tint = if (manageHighlight) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                     Text(
-                        text = "Manage Profiles",
+                        text = "Profilleri yönet",
                         style = MaterialTheme.typography.bodyMedium,
                         fontWeight = FontWeight.Medium,
                         color = if (manageHighlight) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface,

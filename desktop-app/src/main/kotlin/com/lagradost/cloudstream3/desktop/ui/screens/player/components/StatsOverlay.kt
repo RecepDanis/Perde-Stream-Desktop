@@ -40,7 +40,7 @@ fun StatsOverlay(
             .padding(16.dp),
     ) {
         Column {
-            Text("Stats for nerds", color = Color.White, style = MaterialTheme.typography.titleMedium)
+            Text("Teknik bilgiler", color = Color.White, style = MaterialTheme.typography.titleMedium)
             Spacer(modifier = Modifier.height(8.dp))
 
             StatRow("Resolution", resolution)

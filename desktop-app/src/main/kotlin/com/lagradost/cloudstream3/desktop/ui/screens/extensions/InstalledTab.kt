@@ -98,8 +98,8 @@ fun InstalledTab(
         CloudstreamAlertDialog(
             show = true,
             onDismissRequest = { showDeleteConfirm = false },
-            title = { Text("Confirm Uninstall") },
-            text = { Text("Are you sure you want to uninstall ${selectedPlugins.size} plugins? This action cannot be undone.") },
+            title = { Text("Kaldırmayı onayla") },
+            text = { Text("${selectedPlugins.size} eklenti kaldırılsın mı? Bu geri alınamaz.") },
             confirmButton = {
                 DesktopTextButton(
                     onClick = {
@@ -111,12 +111,12 @@ fun InstalledTab(
                         }
                     },
                 ) {
-                    Text("Uninstall", color = MaterialTheme.colorScheme.error)
+                    Text("Kaldır", color = MaterialTheme.colorScheme.error)
                 }
             },
             dismissButton = {
                 DesktopTextButton(onClick = { showDeleteConfirm = false }) {
-                    Text("Cancel")
+                    Text("Vazgeç")
                 }
             },
         )
@@ -129,7 +129,7 @@ fun InstalledTab(
         ExtensionSearchToolbar(
             query = searchQuery,
             onQueryChange = { searchQuery = it },
-            placeholder = "Search ${installedPlugins.size} installed plugins...",
+            placeholder = "Kurulu ${installedPlugins.size} eklentide ara...",
             matchCount = if (searchQuery.isNotBlank()) filteredInstalledPlugins.size else null,
             searchMaxWidth = 360.dp,
             trailingControls = {
@@ -137,7 +137,7 @@ fun InstalledTab(
                     onClick = {
                         coroutineScope.launch(Dispatchers.IO) {
                             val sourceFile = com.lagradost.cloudstream3.desktop.utils.NativeFileDialog.open(
-                                title = "Load Local Plugin (.cs3 / .jar)",
+                                title = "Dosyadan eklenti yükle (.cs3 / .jar)",
                                 allowedExtensions = listOf(".cs3", ".jar"),
                                 category = com.lagradost.cloudstream3.desktop.utils.NativeFileDialog.Category.EXTENSIONS,
                             )
@@ -210,7 +210,7 @@ fun InstalledTab(
                         modifier = Modifier.size(16.dp),
                     )
                     Text(
-                        text = "High extension count (${installedPlugins.size} installed). Keeping only active extensions ensures lower memory footprint and maximum search responsiveness.",
+                        text = "Çok eklenti kurulu (${installedPlugins.size}). Yalnızca kullandıklarını tutarsan uygulama daha az bellek kullanır, arama hızlanır.",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.weight(1f),
@@ -226,9 +226,9 @@ fun InstalledTab(
             installedPlugins.isEmpty() -> {
                 ExtensionEmptyStateCard(
                     icon = Icons.Outlined.ExtensionOff,
-                    title = "Nothing Installed",
-                    description = "You haven't installed any extensions yet. Browse the catalog to find extensions to install.",
-                    actionLabel = "Browse Catalog",
+                    title = "Kurulu eklenti yok",
+                    description = "Henüz eklenti kurmadın. Kurmak için kataloğa göz at.",
+                    actionLabel = "Kataloğa göz at",
                     actionIcon = Icons.AutoMirrored.Filled.ArrowForward,
                     onAction = onNavigateToBrowse,
                 )
@@ -236,9 +236,9 @@ fun InstalledTab(
             filteredInstalledPlugins.isEmpty() -> {
                 ExtensionEmptyStateCard(
                     icon = Icons.Outlined.FolderOpen,
-                    title = "No matching plugins",
+                    title = "Eşleşen eklenti yok",
                     description = "No installed plugins matched \"$searchQuery\".",
-                    actionLabel = "Clear Search",
+                    actionLabel = "Aramayı temizle",
                     onAction = { searchQuery = "" },
                 )
             }

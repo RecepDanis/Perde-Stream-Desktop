@@ -87,7 +87,7 @@ fun ComposeCategoryGridScreen(
 
             Column {
                 Text(
-                    text = "Home  ›  ${provider.name}",
+                    text = "Ana Sayfa  ›  ${provider.name}",
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.primary,
                     fontWeight = FontWeight.Medium,

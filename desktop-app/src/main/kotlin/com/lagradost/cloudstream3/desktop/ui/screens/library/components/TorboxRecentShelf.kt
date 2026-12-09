@@ -44,7 +44,7 @@ internal fun TorboxRecentWatchedShelf(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Text(
-                text = "Continue Watching",
+                text = "İzlemeye devam et",
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.Bold,
                 color = MaterialTheme.colorScheme.onSurface,

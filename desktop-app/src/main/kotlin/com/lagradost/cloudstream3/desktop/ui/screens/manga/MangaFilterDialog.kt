@@ -461,7 +461,7 @@ fun MangaFilterDialogContent(
                     Text("Sıfırla")
                 }
                 DesktopOutlinedButton(onClick = onClose, modifier = Modifier.height(40.dp)) {
-                    Text("Cancel")
+                    Text("Vazgeç")
                 }
                 DesktopButton(onClick = { onApply(editable.toList()) }, modifier = Modifier.height(40.dp)) {
                     Icon(Icons.Default.Check, contentDescription = null, modifier = Modifier.size(16.dp))

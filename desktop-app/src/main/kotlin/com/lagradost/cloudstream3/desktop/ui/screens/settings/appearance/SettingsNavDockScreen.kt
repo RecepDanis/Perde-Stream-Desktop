@@ -55,10 +55,10 @@ fun SettingsNavDockScreen() {
     val clockDateFormat by AppearanceConfig.clockDateFormat.collectAsState()
 
     SettingsScrollablePage {
-        SettingsGroupCard(title = "Navigation & Dock Placement") {
+        SettingsGroupCard(title = "Menü yerleşimi") {
             SettingsDropdownItem(
-                label = "Navigation Dock Style",
-                subtitle = "Switch between floating island dock and seamless edge navbar",
+                label = "Menü stili",
+                subtitle = "Yüzen menü ya da kenara yapışık çubuk",
                 options = listOf(
                     com.lagradost.cloudstream3.desktop.ui.theme.NavigationStyle.FLOATING_DOCK to "Floating Dock (Island)",
                     com.lagradost.cloudstream3.desktop.ui.theme.NavigationStyle.SEAMLESS_BAR to "Seamless Navigation Bar (Edge)",
@@ -70,8 +70,8 @@ fun SettingsNavDockScreen() {
             HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f))
 
             SettingsDropdownItem(
-                label = "Dock & Sidebar Position",
-                subtitle = "Anchor the main navigation dock to any side of your display",
+                label = "Menü konumu",
+                subtitle = "Ana menüyü ekranın istediğin kenarına koy",
                 options = listOf(
                     DockPosition.LEFT to "Left Sidebar (Default)",
                     DockPosition.TOP to "Top Bar (Header)",
@@ -93,7 +93,7 @@ fun SettingsNavDockScreen() {
                 ) {
                     Column(modifier = Modifier.weight(1f).padding(end = 16.dp)) {
                         Text("Arayüz boyutu", style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.Medium)
-                        Text("Scale all windows and components (Ctrl + / Ctrl - to zoom, Ctrl 0 to reset)", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        Text("Tüm arayüzü büyüt/küçült (Ctrl + / Ctrl -, sıfırlamak için Ctrl 0)", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         Text(
@@ -127,15 +127,15 @@ fun SettingsNavDockScreen() {
             }
         }
 
-        SettingsGroupCard(title = "Dock Buttons & Drag Reorder") {
+        SettingsGroupCard(title = "Menü düğmeleri ve sıralama") {
             Row(
                 modifier = Modifier.fillMaxWidth().padding(bottom = 10.dp),
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Column(modifier = Modifier.weight(1f).padding(end = 16.dp)) {
-                    Text("Reorder Navigation Items", style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold)
-                    Text("Drag the handles (⠿) to rearrange buttons on your dock, or toggle optional tabs on/off", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text("Menü öğelerini sırala", style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold)
+                    Text("Menü düğmelerini tutamaçlardan (⠿) sürükleyerek sırala ya da aç/kapat", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
                 DesktopTextButton(onClick = { AppearanceConfig.resetDockItemOrder() }) {
                     Icon(Icons.Default.Refresh, contentDescription = null, modifier = Modifier.size(16.dp))
@@ -150,10 +150,10 @@ fun SettingsNavDockScreen() {
             )
         }
 
-        SettingsGroupCard(title = "Header & Clock Configuration") {
+        SettingsGroupCard(title = "Üst çubuk ve saat") {
             SettingsDropdownItem(
-                label = "Top Bar Provider Button Style",
-                subtitle = "Choose between a compact 42dp icon-only button and a full badge with provider name",
+                label = "Üst çubuktaki kaynak düğmesi",
+                subtitle = "Yalnızca simge ya da kaynak adıyla birlikte",
                 options = listOf(
                     com.lagradost.cloudstream3.desktop.ui.theme.TopBarProviderStyle.ICON_ONLY to "Icon Only (Clean)",
                     com.lagradost.cloudstream3.desktop.ui.theme.TopBarProviderStyle.ICON_AND_NAME to "Icon & Name",
@@ -166,7 +166,7 @@ fun SettingsNavDockScreen() {
 
             SettingsDropdownItem(
                 label = "Saat ve tarih gösterimi",
-                subtitle = "Configure clock visibility in the top-right corner",
+                subtitle = "Sağ üstteki saati ayarla",
                 options = listOf(
                     com.lagradost.cloudstream3.desktop.ui.theme.ClockDisplayMode.HIDDEN to "Hidden",
                     com.lagradost.cloudstream3.desktop.ui.theme.ClockDisplayMode.TIME_ONLY to "Time Only",
@@ -183,7 +183,7 @@ fun SettingsNavDockScreen() {
                 HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f))
                 SettingsDropdownItem(
                     label = "Saat biçimi",
-                    subtitle = "Pattern used to format the clock",
+                    subtitle = "Saatin biçimi",
                     options = listOf(
                         "hh:mm a" to "12-hour (09:30 AM)",
                         "HH:mm" to "24-hour (09:30)",
@@ -201,7 +201,7 @@ fun SettingsNavDockScreen() {
                 HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f))
                 SettingsDropdownItem(
                     label = "Tarih biçimi",
-                    subtitle = "Pattern used to format the date",
+                    subtitle = "Tarihin biçimi",
                     options = listOf(
                         "EEE, d MMM" to "Short (Sun, 30 Aug)",
                         "d MMMM yyyy" to "Full (30 August 2026)",
@@ -369,7 +369,7 @@ private fun DraggableDockOrderList(
                         )
                         if (item.isRequired) {
                             Text(
-                                "(Always Active)",
+                                "(her zaman açık)",
                                 style = MaterialTheme.typography.labelSmall,
                                 color = MaterialTheme.colorScheme.primary,
                                 maxLines = 1,

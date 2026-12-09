@@ -233,19 +233,19 @@ internal fun ExploreShelvesView(
                                 tint = Color.Black,
                             )
                             Spacer(Modifier.width(6.dp))
-                            Text("Install Add-ons", color = Color.Black, fontWeight = FontWeight.Bold, fontSize = 12.5.sp)
+                            Text("Eklenti kur", color = Color.Black, fontWeight = FontWeight.Bold, fontSize = 12.5.sp)
                         }
                     } else {
                         com.lagradost.cloudstream3.desktop.ui.components.DesktopButton(
                             onClick = { onNavigate(Config.Extensions(initialTab = 0)) },
                             colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary),
                         ) {
-                            Text("Browse Plugins", color = Color.Black, fontWeight = FontWeight.Bold, fontSize = 12.5.sp)
+                            Text("Eklentilere göz at", color = Color.Black, fontWeight = FontWeight.Bold, fontSize = 12.5.sp)
                         }
                         com.lagradost.cloudstream3.desktop.ui.components.DesktopOutlinedButton(
                             onClick = { onNavigate(Config.Extensions(initialTab = 3)) },
                         ) {
-                            Text("Install Add-ons", fontSize = 12.5.sp)
+                            Text("Eklenti kur", fontSize = 12.5.sp)
                         }
                     }
                 }

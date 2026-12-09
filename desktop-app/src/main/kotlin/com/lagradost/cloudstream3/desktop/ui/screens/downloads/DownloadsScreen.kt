@@ -450,7 +450,7 @@ fun DownloadsScreen(
             },
             dismissButton = {
                 com.lagradost.cloudstream3.desktop.ui.components.DesktopTextButton(onClick = { taskPendingDelete = null }) {
-                    Text("Cancel")
+                    Text("Vazgeç")
                 }
             },
         )
@@ -500,7 +500,7 @@ fun DownloadsScreen(
             },
             dismissButton = {
                 com.lagradost.cloudstream3.desktop.ui.components.DesktopTextButton(onClick = { showPendingDeleteShow = null }) {
-                    Text("Cancel")
+                    Text("Vazgeç")
                 }
             },
         )
@@ -565,7 +565,7 @@ fun DownloadsScreen(
             },
             confirmButton = {
                 com.lagradost.cloudstream3.desktop.ui.components.DesktopButton(onClick = { viewModel.onEvent(DownloadsUiEvent.DismissJunkMessage) }) {
-                    Text("Done")
+                    Text("Tamam")
                 }
             },
         )
@@ -618,7 +618,7 @@ fun DownloadsScreen(
             },
             dismissButton = {
                 com.lagradost.cloudstream3.desktop.ui.components.DesktopTextButton(onClick = { mangaSeriesPendingDelete = null }) {
-                    Text("Cancel")
+                    Text("Vazgeç")
                 }
             },
         )

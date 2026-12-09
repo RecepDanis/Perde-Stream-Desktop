@@ -457,7 +457,7 @@ fun ExploreCustomizeDialog(
             },
             dismissButton = {
                 com.lagradost.cloudstream3.desktop.ui.components.DesktopTextButton(onClick = { editingDescriptor = null }) {
-                    Text("Cancel")
+                    Text("Vazgeç")
                 }
             },
         )
@@ -499,7 +499,7 @@ fun ExploreCustomizeDialog(
             },
             dismissButton = {
                 com.lagradost.cloudstream3.desktop.ui.components.DesktopTextButton(onClick = { showResetConfirm = false }) {
-                    Text("Cancel")
+                    Text("Vazgeç")
                 }
             },
         )

@@ -41,7 +41,7 @@ data class ExploreItem(
 }
 
 enum class ExploreSearchScope(val label: String) {
-    ALL("Tüm kaynaklar"),
+    ALL("All Sources"),
     ADDONS("Addons Only"),
     PLUGINS("Plugins Only"),
 }

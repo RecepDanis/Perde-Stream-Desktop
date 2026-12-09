@@ -174,7 +174,7 @@ internal fun HomeSimpleProviderGrid(
                             )
                         } else {
                             Text(
-                                "${provider.mainPage.size} catalogs",
+                                "${provider.mainPage.size} katalog",
                                 style = MaterialTheme.typography.bodySmall,
                                 color = if (isActive) MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.8f) else MaterialTheme.colorScheme.onSurfaceVariant,
                                 maxLines = 1,
@@ -199,7 +199,7 @@ internal fun HomeSimpleProviderGrid(
 
                 com.lagradost.cloudstream3.desktop.ui.components.DesktopIconButton(onClick = {
                     if (!isActive && provider.mainPage.isEmpty()) {
-                        AppToastManager.showInfo("Select this plugin first to load its catalogs.")
+                        AppToastManager.showInfo("Kataloglarını yüklemek için önce bu eklentiyi seç.")
                     } else {
                         onCustomizeProvider(provider)
                     }

@@ -57,7 +57,7 @@ fun DownloadSettingsDialog(
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                     Icon(Icons.Default.Settings, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
                     Text(
-                        text = "Download Preferences & Speed",
+                        text = "İndirme tercihleri ve hız",
                         style = MaterialTheme.typography.titleLarge,
                         fontWeight = FontWeight.Bold,
                     )
@@ -77,7 +77,7 @@ fun DownloadSettingsDialog(
             ) {
                 Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     Text(
-                        text = "Download Storage Folder",
+                        text = "İndirme klasörü",
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.SemiBold,
                     )
@@ -93,7 +93,7 @@ fun DownloadSettingsDialog(
                             onClick = {
                                 scope.launch(Dispatchers.IO) {
                                     val selected = NativeFileDialog.chooseDirectory(
-                                        title = "Select Download Directory",
+                                        title = "İndirme klasörü seç",
                                         category = NativeFileDialog.Category.DOWNLOADS,
                                         initialDirectory = downloadPath,
                                     )
@@ -106,7 +106,7 @@ fun DownloadSettingsDialog(
                         ) {
                             Icon(Icons.Default.FolderOpen, contentDescription = null, modifier = Modifier.size(16.dp))
                             Spacer(modifier = Modifier.width(6.dp))
-                            Text("Change Directory...")
+                            Text("Klasörü değiştir...")
                         }
 
                         com.lagradost.cloudstream3.desktop.ui.components.DesktopOutlinedButton(
@@ -119,7 +119,7 @@ fun DownloadSettingsDialog(
                             },
                             shape = com.lagradost.cloudstream3.desktop.ui.theme.LocalDesktopButtonShapes.current.compact,
                         ) {
-                            Text("Open in Explorer")
+                            Text("Klasörde aç")
                         }
                     }
                 }
@@ -139,13 +139,13 @@ fun DownloadSettingsDialog(
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         Text(
-                            text = "Maximum Concurrent Downloads",
+                            text = "Aynı anda en çok indirme",
                             style = MaterialTheme.typography.titleMedium,
                             fontWeight = FontWeight.SemiBold,
                             modifier = Modifier.weight(1f, fill = false),
                         )
                         DesktopBadgePill(
-                            text = "${localMaxConcurrent.toInt()} simultaneous tasks",
+                            text = "Aynı anda ${localMaxConcurrent.toInt()} indirme",
                             containerColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.15f),
                             contentColor = MaterialTheme.colorScheme.primary,
                             shape = RoundedCornerShape(8.dp),
@@ -183,13 +183,13 @@ fun DownloadSettingsDialog(
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         Text(
-                            text = "Download Connections (Threads)",
+                            text = "İndirme bağlantıları",
                             style = MaterialTheme.typography.titleMedium,
                             fontWeight = FontWeight.SemiBold,
                             modifier = Modifier.weight(1f, fill = false),
                         )
                         DesktopBadgePill(
-                            text = "${localDownloadThreads.toInt()} connections",
+                            text = "${localDownloadThreads.toInt()} bağlantı",
                             containerColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.15f),
                             contentColor = MaterialTheme.colorScheme.primary,
                             shape = RoundedCornerShape(8.dp),
@@ -255,7 +255,7 @@ fun DownloadSettingsDialog(
                 horizontalArrangement = Arrangement.End,
             ) {
                 com.lagradost.cloudstream3.desktop.ui.components.DesktopButton(onClick = onDismiss) {
-                    Text("Done")
+                    Text("Tamam")
                 }
             }
         }

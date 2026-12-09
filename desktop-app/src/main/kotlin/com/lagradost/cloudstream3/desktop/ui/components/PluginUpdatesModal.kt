@@ -127,7 +127,7 @@ internal fun PluginUpdateGridCard(
                             modifier = Modifier.size(13.dp),
                         )
                         Text(
-                            text = "Auto-Updated • $timeString",
+                            text = "Kendiliğinden güncellendi • $timeString",
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             fontSize = 12.sp,
                             maxLines = 1,
@@ -141,7 +141,7 @@ internal fun PluginUpdateGridCard(
             Spacer(modifier = Modifier.width(10.dp))
 
             DesktopBadgePill(
-                text = "Installed",
+                text = "Kurulu",
                 containerColor = Color(0xFF4CAF50).copy(alpha = 0.14f),
                 contentColor = Color(0xFF4CAF50),
                 border = androidx.compose.foundation.BorderStroke(1.dp, Color(0xFF4CAF50).copy(alpha = 0.35f)),
@@ -296,7 +296,7 @@ fun PluginUpdatesModal(
                                 color = MaterialTheme.colorScheme.primary,
                             )
                             Spacer(modifier = Modifier.width(8.dp))
-                            Text("Checking...", fontSize = 13.sp)
+                            Text("Denetleniyor...", fontSize = 13.sp)
                         } else {
                             Icon(
                                 Icons.Default.Refresh,
@@ -348,7 +348,7 @@ fun PluginUpdatesModal(
                     onValueChange = { searchQuery = it },
                     placeholder = {
                         Text(
-                            "Filter updates by extension name or version...",
+                            "Eklenti adına ya da sürüme göre süz...",
                             fontSize = 13.sp,
                             color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
                         )
@@ -368,7 +368,7 @@ fun PluginUpdatesModal(
                             modifier = Modifier.padding(end = 8.dp),
                         ) {
                             DesktopBadgePill(
-                                text = "${filteredUpdates.size} of ${updatesHistory.size} updates",
+                                text = "${updatesHistory.size} güncellemeden ${filteredUpdates.size} tanesi",
                                 containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.6f),
                                 contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
                                 fontSize = 11.sp,
@@ -428,14 +428,14 @@ fun PluginUpdatesModal(
                         }
 
                         Text(
-                            text = "Everything is up to date",
+                            text = "Her şey güncel",
                             color = MaterialTheme.colorScheme.onSurface,
                             fontSize = 18.sp,
                             fontWeight = FontWeight.SemiBold,
                         )
 
                         Text(
-                            text = "All installed extensions and plugins are running their latest available versions.",
+                            text = "Kurulu tüm eklentiler en son sürümde.",
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             fontSize = 13.sp,
                             modifier = Modifier.widthIn(max = 420.dp),

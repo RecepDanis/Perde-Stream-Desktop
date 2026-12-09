@@ -14,7 +14,7 @@ import com.lagradost.cloudstream3.desktop.ui.base.UiState
 enum class DownloadsTab(val title: String) {
     ALL("All Downloads"),
     SHOWS("Shows & Series"),
-    MOVIES("Filmler"),
+    MOVIES("Movies"),
     MANGA("Manga"),
     ACTIVE_QUEUE("Active Queue"),
 }

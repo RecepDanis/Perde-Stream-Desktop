@@ -110,8 +110,8 @@ fun BrowseTab(
         CloudstreamAlertDialog(
             show = true,
             onDismissRequest = { showBulkUninstallConfirm = false },
-            title = { Text("Confirm Uninstall") },
-            text = { Text("Are you sure you want to uninstall ${selectedInstalledItems.size} selected extension(s)?") },
+            title = { Text("Kaldırmayı onayla") },
+            text = { Text("Seçili ${selectedInstalledItems.size} eklenti kaldırılsın mı?") },
             confirmButton = {
                 DesktopTextButton(
                     onClick = {
@@ -120,11 +120,11 @@ fun BrowseTab(
                         selectedPluginKeys = selectedPluginKeys - selectedInstalledItems.map { "${it.first}:${it.second.internalName}" }.toSet()
                     },
                 ) {
-                    Text("Uninstall", color = MaterialTheme.colorScheme.error, fontWeight = FontWeight.Bold)
+                    Text("Kaldır", color = MaterialTheme.colorScheme.error, fontWeight = FontWeight.Bold)
                 }
             },
             dismissButton = {
-                DesktopTextButton(onClick = { showBulkUninstallConfirm = false }) { Text("Cancel") }
+                DesktopTextButton(onClick = { showBulkUninstallConfirm = false }) { Text("Vazgeç") }
             },
         )
     }
@@ -136,7 +136,7 @@ fun BrowseTab(
         ExtensionSearchToolbar(
             query = searchQuery,
             onQueryChange = { searchQuery = it },
-            placeholder = "Search ${plugins.size} plugins by name, language, or provider...",
+            placeholder = "${plugins.size} eklentide ad, dil ya da kaynağa göre ara...",
             matchCount = if (searchQuery.isNotBlank()) filteredPlugins.size else null,
             searchMaxWidth = 340.dp,
             modifier = Modifier.padding(bottom = 8.dp),
@@ -149,12 +149,12 @@ fun BrowseTab(
                         contentPadding = PaddingValues(horizontal = 12.dp),
                     ) {
                         when {
-                            selectedLanguages.isEmpty() -> Text("Lang: All", fontSize = 12.sp, fontWeight = FontWeight.Medium)
+                            selectedLanguages.isEmpty() -> Text("Dil: hepsi", fontSize = 12.sp, fontWeight = FontWeight.Medium)
                             selectedLanguages.size == 1 -> Row(verticalAlignment = Alignment.CenterVertically) {
                                 FlagImage(selectedLanguages.first(), modifier = Modifier.padding(end = 4.dp).size(14.dp))
                                 Text(selectedLanguages.first().uppercase(), fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
                             }
-                            else -> Text("${selectedLanguages.size} Languages", fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
+                            else -> Text("${selectedLanguages.size} dil", fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
                         }
                         Spacer(Modifier.width(4.dp))
                         Icon(Icons.Default.ArrowDropDown, contentDescription = null, modifier = Modifier.size(16.dp))
@@ -400,7 +400,7 @@ fun BrowseTab(
                             colors = ButtonDefaults.outlinedButtonColors(contentColor = MaterialTheme.colorScheme.error),
                             border = androidx.compose.foundation.BorderStroke(1.dp, MaterialTheme.colorScheme.error.copy(alpha = 0.55f)),
                         ) {
-                            Text("Uninstall (${selectedInstalledItems.size})", fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
+                            Text("Kaldır (${selectedInstalledItems.size})", fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
                         }
                     }
                 }
@@ -436,13 +436,13 @@ fun BrowseTab(
                             )
                             Spacer(Modifier.height(4.dp))
                             Text(
-                                "No Extensions Yet",
+                                "Henüz eklenti yok",
                                 style = MaterialTheme.typography.titleLarge,
                                 fontWeight = FontWeight.Bold,
                                 color = MaterialTheme.colorScheme.onSurface,
                             )
                             Text(
-                                "Extensions are installed from repositories. Add a repository first, then come back here to browse and install.",
+                                "Eklentiler depolardan kurulur. Önce bir depo ekle, sonra buradan göz atıp kur.",
                                 style = MaterialTheme.typography.bodyMedium,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 textAlign = androidx.compose.ui.text.style.TextAlign.Center,
@@ -473,7 +473,7 @@ fun BrowseTab(
                                 Column(modifier = Modifier.weight(1f)) {
                                     Text("Depo ekle", fontWeight = FontWeight.SemiBold, fontSize = 14.sp)
                                     Text(
-                                        "Repositories are curated collections of extensions",
+                                        "Depolar eklenti koleksiyonlarıdır",
                                         fontSize = 12.sp,
                                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                                     )
@@ -511,13 +511,13 @@ fun BrowseTab(
                                 }
                                 Column(modifier = Modifier.weight(1f)) {
                                     Text(
-                                        "Browse & Install Extensions",
+                                        "Eklentilere göz at ve kur",
                                         fontWeight = FontWeight.SemiBold,
                                         fontSize = 14.sp,
                                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                                     )
                                     Text(
-                                        "Come back here to search and install extensions",
+                                        "Eklenti aramak ve kurmak için buraya dön",
                                         fontSize = 12.sp,
                                         color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
                                     )
@@ -537,7 +537,7 @@ fun BrowseTab(
                     ) {
                         CircularProgressIndicator(modifier = Modifier.size(40.dp), strokeWidth = 3.dp)
                         Text(
-                            "Fetching extensions from repositories…",
+                            "Eklentiler depolardan alınıyor…",
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             fontSize = 13.sp,
                         )
@@ -549,9 +549,9 @@ fun BrowseTab(
             filteredPlugins.isEmpty() -> {
                 ExtensionEmptyStateCard(
                     icon = Icons.Outlined.FolderOpen,
-                    title = "No extensions match your filters",
-                    description = "Try clearing or adjusting your search query, language, repository, or category filter.",
-                    actionLabel = "Clear all filters",
+                    title = "Süzgece uyan eklenti yok",
+                    description = "Aramayı ya da dil, depo, kategori süzgeçlerini değiştir.",
+                    actionLabel = "Tüm süzgeçleri temizle",
                     onAction = {
                         selectedLanguages = emptySet()
                         selectedCategories = emptySet()

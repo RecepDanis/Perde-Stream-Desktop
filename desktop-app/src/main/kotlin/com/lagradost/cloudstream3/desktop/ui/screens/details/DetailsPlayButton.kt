@@ -208,7 +208,7 @@ fun DetailsPlayButton(
             onClick = {
                 if (isUnavailable) {
                     com.lagradost.cloudstream3.desktop.ui.components.AppToastManager.showInfo(
-                        "No streaming links or episodes were found on ${provider.name} for this title.",
+                        "${provider.name} kaynağında bu yapım için bağlantı ya da bölüm bulunamadı.",
                     )
                 } else {
                     onPlay(targetActionEp)
@@ -288,7 +288,7 @@ fun DetailsDownloadButton(
                 shadowElevation = 6.dp,
             ) {
                 Text(
-                    text = "Download",
+                    text = "İndir",
                     modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
                     style = MaterialTheme.typography.labelSmall,
                     color = theme.TextPrimary,

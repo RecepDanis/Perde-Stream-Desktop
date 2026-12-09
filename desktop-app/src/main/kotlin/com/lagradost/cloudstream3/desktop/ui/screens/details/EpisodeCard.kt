@@ -129,7 +129,7 @@ fun EpisodeCard(
                 com.lagradost.cloudstream3.desktop.ui.components.AppToastManager.showWarning(msg)
             } else {
                 val dateText = releaseStatus.formattedDate ?: releaseStatus.statusBadgeText ?: "a future date"
-                com.lagradost.cloudstream3.desktop.ui.components.AppToastManager.showInfo("Episode is unreleased (Scheduled for $dateText)")
+                com.lagradost.cloudstream3.desktop.ui.components.AppToastManager.showInfo("Bölüm henüz çıkmadı ($dateText)")
             }
         } else {
             currentOnPlay(ep)
@@ -412,7 +412,7 @@ fun EpisodeCard(
                             .border(1.dp, Color.White.copy(alpha = 0.1f), RoundedCornerShape(16.dp))
                             .padding(horizontal = 12.dp, vertical = 4.dp),
                     ) {
-                        Text("Hidden by Anti-spoiler", color = Color.White, fontSize = 11.sp, fontWeight = FontWeight.SemiBold)
+                        Text("Sürpriz bozan koruması gizledi", color = Color.White, fontSize = 11.sp, fontWeight = FontWeight.SemiBold)
                     }
                 }
             }
@@ -521,7 +521,7 @@ fun EpisodeCard(
                                     modifier = Modifier.size(if (isNarrow) 9.dp else 11.dp),
                                 )
                                 Text(
-                                    text = "Upcoming",
+                                    text = "Yakında",
                                     style = MaterialTheme.typography.labelSmall.copy(
                                         fontSize = if (isNarrow) 9.5.sp else 11.sp,
                                         fontWeight = FontWeight.Bold,

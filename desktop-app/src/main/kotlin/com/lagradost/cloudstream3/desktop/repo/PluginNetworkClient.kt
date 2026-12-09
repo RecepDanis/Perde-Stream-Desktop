@@ -115,7 +115,7 @@ internal object PluginNetworkClient {
                         val repoName = finalUrl.substringBeforeLast('/').substringAfterLast('/').ifBlank { "Custom Repository" }
                         return@withContext Repository(
                             name = repoName,
-                            description = "Imported plugin repository",
+                            description = "İçe aktarılan eklenti deposu",
                             manifestVersion = 1,
                             pluginLists = listOf(finalUrl),
                             iconUrl = null,

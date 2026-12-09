@@ -116,7 +116,7 @@ private val SHADER_SLIDER_SPECS = listOf(
     ),
     ReaderShaderSliderSpec(
         id = "brightness",
-        label = "Brightness",
+        label = "Parlaklık",
         minValue = -0.45f,
         maxValue = 0.45f,
         neutralValue = 0f,

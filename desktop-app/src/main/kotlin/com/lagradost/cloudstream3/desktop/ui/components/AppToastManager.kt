@@ -118,7 +118,7 @@ object AppToastManager {
 
     fun showPluginQuarantined(pluginName: String, reason: String?) {
         val cleanReason = reason?.takeIf { it.isNotBlank() } ?: "Incompatible or corrupt bytecode"
-        showError("❌ Plugin '$pluginName' failed to load and was disabled: $cleanReason", durationMs = 6000L)
+        showError("❌ '$pluginName' eklentisi yüklenemedi ve kapatıldı: $cleanReason", durationMs = 6000L)
     }
 
     fun dismiss(id: Long) {

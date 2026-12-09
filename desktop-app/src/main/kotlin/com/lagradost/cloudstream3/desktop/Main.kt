@@ -412,7 +412,7 @@ fun main(args: Array<String> = emptyArray()) {
                         } catch (t: Throwable) {
                             AppLogger.e("Application startup encountered critical error; engaging Safe Mode.", t)
                             com.lagradost.cloudstream3.desktop.init.SafeModeState.enable("Startup error: ${t.message ?: t.javaClass.simpleName}")
-                            com.lagradost.cloudstream3.desktop.ui.components.AppToastManager.showError("Startup error: Safe Mode enabled.")
+                            com.lagradost.cloudstream3.desktop.ui.components.AppToastManager.showError("Başlatma hatası: Güvenli mod açıldı.")
                         } finally {
                             // UI splash dismissal is guaranteed, ensuring the user is never stuck on startup screen
                             kotlinx.coroutines.withContext(Dispatchers.Main) {
@@ -431,7 +431,7 @@ fun main(args: Array<String> = emptyArray()) {
                     // If offline at boot, alert user that offline mode is active
                     val initiallyOnline = com.lagradost.cloudstream3.desktop.network.NetworkMonitor.isOnline.value
                     if (!initiallyOnline) {
-                        com.lagradost.cloudstream3.desktop.ui.components.AppToastManager.showInfo("Offline Mode: Local library and downloaded content available.")
+                        com.lagradost.cloudstream3.desktop.ui.components.AppToastManager.showInfo("Çevrimdışı: yerel kütüphane ve indirilenler kullanılabilir.")
                     }
 
                     // Background updater: wait until startupJob finishes completely and defer non-urgent checks
@@ -469,7 +469,7 @@ fun main(args: Array<String> = emptyArray()) {
                             com.lagradost.cloudstream3.desktop.network.NetworkMonitor.isOnline.collect { online ->
                                 if (online) {
                                     if (wasOffline) {
-                                        com.lagradost.cloudstream3.desktop.ui.components.AppToastManager.showSuccess("Internet connection restored. Synchronizing online content...")
+                                        com.lagradost.cloudstream3.desktop.ui.components.AppToastManager.showSuccess("İnternet bağlantısı geri geldi. İçerik eşitleniyor...")
                                         wasOffline = false
                                         launchAutoUpdater()
                                         com.lagradost.cloudstream3.desktop.updates.UnifiedUpdateManager.checkAllUpdates()

@@ -74,7 +74,7 @@ fun P2pTorrentDisclaimerDialog(
                             modifier = Modifier.size(28.dp),
                         )
                         Text(
-                            text = "Make sure you understand what torrenting is before continuing.",
+                            text = "Devam etmeden önce torrentin ne olduğunu bildiğinden emin ol.",
                             style = MaterialTheme.typography.titleMedium,
                             fontWeight = FontWeight.Bold,
                             color = warningColor,

@@ -184,14 +184,14 @@ data class ProductionCompany(
 
 enum class DetailsSectionKey(val displayName: String, val description: String) {
     EPISODES("Episodes & Content", "Episode grid, season selector, and watch progress"),
-    CAST("Oyuncular ve Ekip", "Actors, characters, directors, and creators"),
-    TRAILERS("Videolar ve fragmanlar", "Categorized trailers, teasers, and clips"),
+    CAST("Cast & Crew", "Actors, characters, directors, and creators"),
+    TRAILERS("Videos & Trailers", "Categorized trailers, teasers, and clips"),
     SCREENSHOTS("Screenshots Gallery", "High-resolution production backdrops"),
     COLLECTION("Franchise Collection", "Franchise sequels, prequels, and sagas"),
     RECOMMENDATIONS("Similar Content", "Recommendations and similar media"),
     INFO("Details & Technical Info", "Release date, runtime, status, certification, budget, and language"),
-    STUDIOS("Stüdyolar", "Animation studios, film producers, and production companies"),
-    NETWORKS("Kanallar", "Broadcasters, television networks, and streaming channels"),
+    STUDIOS("Studios", "Animation studios, film producers, and production companies"),
+    NETWORKS("Networks", "Broadcasters, television networks, and streaming channels"),
     REVIEWS("Community Reviews", "User star ratings and written reviews"),
     ;
 

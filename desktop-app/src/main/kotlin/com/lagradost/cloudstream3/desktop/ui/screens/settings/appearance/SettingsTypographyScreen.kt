@@ -34,10 +34,10 @@ fun SettingsTypographyScreen() {
     val coroutineScope = rememberCoroutineScope()
 
     SettingsScrollablePage {
-        SettingsGroupCard(title = "App Font") {
+        SettingsGroupCard(title = "Uygulama yazı tipi") {
             SettingsDropdownItem(
-                label = "Font Family",
-                subtitle = "Applied globally across all titles, cards, and UI components",
+                label = "Yazı tipi",
+                subtitle = "Tüm başlıklara, kartlara ve arayüze uygulanır",
                 options = availableFonts.map { it to it },
                 currentValue = selectedFont,
                 fontFamilyForOption = { com.lagradost.cloudstream3.desktop.ui.theme.getFontFamily(it) },
@@ -45,9 +45,9 @@ fun SettingsTypographyScreen() {
             )
         }
 
-        SettingsGroupCard(title = "Custom Font Studio") {
+        SettingsGroupCard(title = "Özel yazı tipi") {
             Text(
-                text = "Install any .ttf, .otf, or .woff font file and it will be available immediately in the picker above.",
+                text = "Bir .ttf, .otf ya da .woff dosyası kur, hemen yukarıdaki listede görünür.",
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -63,7 +63,7 @@ fun SettingsTypographyScreen() {
                     onClick = {
                         try {
                             val chosenFile = com.lagradost.cloudstream3.desktop.utils.NativeFileDialog.open(
-                                title = "Select Font File (.ttf, .otf, .woff)",
+                                title = "Yazı tipi dosyası seç (.ttf, .otf, .woff)",
                                 allowedExtensions = listOf("ttf", "otf", "woff"),
                                 category = com.lagradost.cloudstream3.desktop.utils.NativeFileDialog.Category.FONT,
                             )
@@ -83,7 +83,7 @@ fun SettingsTypographyScreen() {
                 ) {
                     Icon(Icons.Default.Add, contentDescription = null, modifier = Modifier.size(16.dp))
                     Spacer(Modifier.width(6.dp))
-                    Text("Install Font (.ttf / .otf)")
+                    Text("Yazı tipi kur (.ttf / .otf)")
                 }
 
                 DesktopOutlinedButton(
@@ -91,7 +91,7 @@ fun SettingsTypographyScreen() {
                 ) {
                     Icon(Icons.Default.FolderOpen, contentDescription = null, modifier = Modifier.size(16.dp))
                     Spacer(Modifier.width(6.dp))
-                    Text("Open Fonts Folder")
+                    Text("Yazı tipi klasörünü aç")
                 }
             }
 
@@ -111,7 +111,7 @@ fun SettingsTypographyScreen() {
                 )
 
                 Text(
-                    text = "Installed Fonts (${userInstalledFonts.size})",
+                    text = "Kurulu yazı tipleri (${userInstalledFonts.size})",
                     style = MaterialTheme.typography.bodyMedium,
                     fontWeight = FontWeight.SemiBold,
                 )
@@ -137,7 +137,7 @@ fun SettingsTypographyScreen() {
                                         fontWeight = FontWeight.Bold,
                                     )
                                     Text(
-                                        text = "The quick brown fox jumps over the lazy dog 1234567890",
+                                        text = "Pijamalı hasta yağız şoföre çabucak güvendi 1234567890",
                                         style = MaterialTheme.typography.bodySmall,
                                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                                     )

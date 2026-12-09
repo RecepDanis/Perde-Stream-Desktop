@@ -83,7 +83,7 @@ fun SettingsStreamPrioritiesScreen(
         SettingsIntroBannerCard(
             icon = Icons.Default.Tune,
             title = "Yayın öncelikleri",
-            subtitle = "Configure resolution hierarchy, audio track priority queue, and subtitle track priority queue for automatic stream selection.",
+            subtitle = "Otomatik yayın seçimi için çözünürlük, ses dili ve altyazı dili önceliğini ayarla.",
         )
 
         // Tab Selector & Action Presets Row
@@ -101,19 +101,19 @@ fun SettingsStreamPrioritiesScreen(
                 horizontalArrangement = Arrangement.spacedBy(4.dp),
             ) {
                 StreamPriorityTabButton(
-                    text = "Resolutions",
+                    text = "Çözünürlükler",
                     icon = Icons.Default.HighQuality,
                     selected = selectedTab == 0,
                     onClick = { selectedTab = 0 },
                 )
                 StreamPriorityTabButton(
-                    text = "Audio Languages",
+                    text = "Ses dilleri",
                     icon = Icons.Default.GraphicEq,
                     selected = selectedTab == 1,
                     onClick = { selectedTab = 1 },
                 )
                 StreamPriorityTabButton(
-                    text = "Subtitle Languages",
+                    text = "Altyazı dilleri",
                     icon = Icons.Default.Subtitles,
                     selected = selectedTab == 2,
                     onClick = { selectedTab = 2 },
@@ -165,7 +165,7 @@ fun SettingsStreamPrioritiesScreen(
                             shape = chipShape,
                             contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp),
                         ) {
-                            Text("Prefer English", fontSize = 12.sp)
+                            Text("İngilizce tercih et", fontSize = 12.sp)
                         }
 
                         DesktopOutlinedButton(
@@ -175,7 +175,7 @@ fun SettingsStreamPrioritiesScreen(
                             shape = chipShape,
                             contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp),
                         ) {
-                            Text("Prefer Japanese", fontSize = 12.sp)
+                            Text("Japonca tercih et", fontSize = 12.sp)
                         }
 
                         DesktopOutlinedButton(
@@ -198,7 +198,7 @@ fun SettingsStreamPrioritiesScreen(
                             shape = chipShape,
                             contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp),
                         ) {
-                            Text("Prefer English", fontSize = 12.sp)
+                            Text("İngilizce tercih et", fontSize = 12.sp)
                         }
 
                         DesktopOutlinedButton(
@@ -238,7 +238,7 @@ fun SettingsStreamPrioritiesScreen(
                             val currentPriority = qualityPriorities[qualVal] ?: 4
                             StreamPriorityRow(
                                 title = qualLabel,
-                                subtitle = "Score bonus weight: +${currentPriority * 10} pts",
+                                subtitle = "Puan katkısı: +${currentPriority * 10}",
                                 priority = currentPriority,
                                 onPriorityChange = { newPriority ->
                                     viewModel.onEvent(SettingsUiEvent.SetQualityPriority(qualVal, newPriority))
@@ -487,7 +487,7 @@ internal fun PriorityStackManager(
             color = MaterialTheme.colorScheme.primary,
         )
         Text(
-            text = "Drag the handles (⠿) to reorder priority. Top rank (#1) is matched first.",
+            text = "Sıralamak için tutamaçları (⠿) sürükle. En üstteki (#1) önce seçilir.",
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
@@ -501,7 +501,7 @@ internal fun PriorityStackManager(
             ) {
                 Box(modifier = Modifier.padding(20.dp), contentAlignment = Alignment.Center) {
                     Text(
-                        text = "No languages prioritized. Streams will fall back to provider defaults.",
+                        text = "Öncelikli dil yok. Kaynağın varsayılanı kullanılır.",
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -659,13 +659,13 @@ internal fun PriorityStackManager(
         ) {
             Column {
                 Text(
-                    text = "Available Languages",
+                    text = "Kullanılabilir diller",
                     style = MaterialTheme.typography.titleSmall,
                     fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.onSurface,
                 )
                 Text(
-                    text = "Click 'Add' to append to the priority queue.",
+                    text = "Öncelik listesine eklemek için 'Ekle'ye tıkla.",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )

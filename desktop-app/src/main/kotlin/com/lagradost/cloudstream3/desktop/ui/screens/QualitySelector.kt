@@ -21,7 +21,7 @@ data class QualityOption(
 )
 
 enum class StreamFormatFilter(val label: String) {
-    ALL("Tüm biçimler"),
+    ALL("All Formats"),
     DIRECT("Direct (MP4/MKV)"),
     HLS("HLS (m3u8)"),
     DASH("DASH (mpd)"),
@@ -76,7 +76,7 @@ fun QualitySelector(
                         tint = DesktopUi.Accent,
                     )
                     Text(
-                        "Resolution Quality",
+                        "Çözünürlük",
                         style = MaterialTheme.typography.labelMedium,
                         fontWeight = FontWeight.Bold,
                         color = DesktopUi.TextPrimary,

@@ -296,7 +296,7 @@ internal fun ContextMenuCardPreview(
                 ) {
                     if (!isSpoilerRevealed) {
                         Text(
-                            text = "⚠️ Spoiler Hidden (Click to reveal synopsis)",
+                            text = "⚠️ Sürpriz bozan gizli (özeti görmek için tıkla)",
                             color = Color.White.copy(alpha = 0.5f),
                             fontSize = 13.sp,
                             textAlign = TextAlign.Center,

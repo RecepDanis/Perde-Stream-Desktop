@@ -96,13 +96,13 @@ fun ProviderSelectionDialog(
             ) {
                 Column {
                     Text(
-                        text = "Search Sources",
+                        text = "Arama kaynakları",
                         style = MaterialTheme.typography.titleLarge,
                         fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.onSurface,
                     )
                     Text(
-                        text = "Select which providers to search across simultaneously",
+                        text = "Aynı anda hangi kaynaklarda aranacağını seç",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -120,7 +120,7 @@ fun ProviderSelectionDialog(
                         },
                         contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp),
                     ) {
-                        Text("Select All", fontWeight = FontWeight.SemiBold, fontSize = 12.sp)
+                        Text("Hepsini seç", fontWeight = FontWeight.SemiBold, fontSize = 12.sp)
                     }
 
                     com.lagradost.cloudstream3.desktop.ui.components.DesktopOutlinedButton(
@@ -143,7 +143,7 @@ fun ProviderSelectionDialog(
             OutlinedTextField(
                 value = providerModalSearch,
                 onValueChange = { providerModalSearch = it },
-                placeholder = { Text("Filter providers...", fontSize = 13.sp) },
+                placeholder = { Text("Kaynaklarda ara...", fontSize = 13.sp) },
                 singleLine = true,
                 leadingIcon = { Icon(Icons.Default.Search, contentDescription = null, modifier = Modifier.size(18.dp)) },
                 trailingIcon = {
@@ -348,7 +348,7 @@ fun ProviderSelectionDialog(
 
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     com.lagradost.cloudstream3.desktop.ui.components.DesktopTextButton(onClick = onDismissRequest) {
-                        Text("Cancel")
+                        Text("Vazgeç")
                     }
                     com.lagradost.cloudstream3.desktop.ui.components.DesktopButton(
                         onClick = {
@@ -357,7 +357,7 @@ fun ProviderSelectionDialog(
                             onDismissRequest()
                         },
                     ) {
-                        Text("Apply & Search", fontWeight = FontWeight.SemiBold)
+                        Text("Uygula ve ara", fontWeight = FontWeight.SemiBold)
                     }
                 }
             }

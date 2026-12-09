@@ -174,7 +174,7 @@ fun TopBarNotificationCenter() {
                         tint = MaterialTheme.colorScheme.primary,
                     )
                     Text(
-                        text = "Activity & Notifications",
+                        text = "Etkinlik ve bildirimler",
                         style = MaterialTheme.typography.titleSmall,
                         fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.onSurface,
@@ -230,7 +230,7 @@ fun TopBarNotificationCenter() {
                             onSkipClick = {
                                 scope.launch(Dispatchers.IO) {
                                     UnifiedUpdateManager.ignoreUpdate(update)
-                                    AppToastManager.showInfo("Skipped update ${update.newVersion}")
+                                    AppToastManager.showInfo("${update.newVersion} güncellemesi atlandı")
                                 }
                             },
                         )
@@ -332,7 +332,7 @@ fun TopBarNotificationCenter() {
                             color = MaterialTheme.colorScheme.onSurface,
                         )
                         Text(
-                            text = "No pending background operations or alerts",
+                            text = "Bekleyen iş ya da bildirim yok",
                             fontSize = 11.5.sp,
                             color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.75f),
                         )
@@ -378,7 +378,7 @@ private fun WarmupTaskCard(
                         color = MaterialTheme.colorScheme.primary,
                     )
                     Text(
-                        text = "Warming up extensions",
+                        text = "Eklentiler hazırlanıyor",
                         fontSize = 12.sp,
                         fontWeight = FontWeight.SemiBold,
                         color = MaterialTheme.colorScheme.onSurface,
@@ -402,7 +402,7 @@ private fun WarmupTaskCard(
 
             if (currentPluginName.isNotBlank()) {
                 Text(
-                    text = "Loading: $currentPluginName",
+                    text = "Yükleniyor: $currentPluginName",
                     fontSize = 10.5.sp,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     maxLines = 1,
@@ -450,7 +450,7 @@ private fun UpdateNoticeCard(
                     overflow = TextOverflow.Ellipsis,
                 )
                 Text(
-                    text = "v${update.newVersion} available",
+                    text = "v${update.newVersion} çıktı",
                     fontSize = 11.sp,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )

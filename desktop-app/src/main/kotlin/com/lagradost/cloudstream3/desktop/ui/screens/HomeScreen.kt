@@ -365,12 +365,12 @@ fun ComposeHomeScreen(
                         com.lagradost.cloudstream3.desktop.ui.components.DesktopButton(
                             onClick = { onNavigate(Config.Extensions(initialTab = 0)) },
                         ) {
-                            Text("Browse Plugins")
+                            Text("Eklentilere göz at")
                         }
                         com.lagradost.cloudstream3.desktop.ui.components.DesktopOutlinedButton(
                             onClick = { onNavigate(Config.Extensions(initialTab = 3)) },
                         ) {
-                            Text("Install Add-ons")
+                            Text("Eklenti kur")
                         }
                     }
                 }
@@ -380,9 +380,9 @@ fun ComposeHomeScreen(
                 Column(modifier = Modifier.fillMaxWidth()) {
                     HomeHeroCarouselPlaceholder()
                     Spacer(modifier = Modifier.height(16.dp))
-                    CategoryRowPlaceholder(title = "Loading...", showLargeHeader = true)
+                    CategoryRowPlaceholder(title = "Yükleniyor...", showLargeHeader = true)
                     Spacer(modifier = Modifier.height(16.dp))
-                    CategoryRowPlaceholder(title = "Loading...", showLargeHeader = true)
+                    CategoryRowPlaceholder(title = "Yükleniyor...", showLargeHeader = true)
                 }
             }
         }

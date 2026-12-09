@@ -195,13 +195,13 @@ private fun renderAndShowCrashDialog(
         val openReportBtn = JButton("Open Crash Report").apply {
             addActionListener {
                 if (savedReport == null || !savedReport.exists()) {
-                    footerLabel.text = "No report file was saved. Use Copy Crash Report to keep it."
+                    footerLabel.text = "Rapor dosyası kaydedilmedi. Saklamak için 'Çökme raporunu kopyala'yı kullan."
                 } else {
                     try {
                         Desktop.getDesktop().open(savedReport)
                     } catch (_: Exception) {
                         runCatching { ProcessBuilder("notepad.exe", savedReport.absolutePath).start() }
-                            .onFailure { footerLabel.text = "Could not open ${savedReport.absolutePath}" }
+                            .onFailure { footerLabel.text = "${savedReport.absolutePath} açılamadı" }
                     }
                 }
             }
@@ -209,7 +209,7 @@ private fun renderAndShowCrashDialog(
         val openLogsBtn = JButton("Open Logs Folder").apply {
             addActionListener {
                 if (!openLogsFolder()) {
-                    footerLabel.text = "Logs folder: ${PlatformPaths.logsDir.absolutePath}"
+                    footerLabel.text = "Kayıt klasörü: ${PlatformPaths.logsDir.absolutePath}"
                 }
             }
         }
@@ -219,7 +219,7 @@ private fun renderAndShowCrashDialog(
                     File(PlatformPaths.appDataDir, ".safe_mode").createNewFile()
                     footerLabel.text = "<html><font size='2' color='#E65100'><b>Safe Mode armed (.safe_mode created). Relaunch app to enter Safe Mode.</b></font></html>"
                 } catch (e: Throwable) {
-                    footerLabel.text = "Failed arming Safe Mode: ${e.message}"
+                    footerLabel.text = "Güvenli mod açılamadı: ${e.message}"
                 }
             }
         }

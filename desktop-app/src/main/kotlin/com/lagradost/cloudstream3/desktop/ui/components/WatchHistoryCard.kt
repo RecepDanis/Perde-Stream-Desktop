@@ -280,7 +280,7 @@ fun WatchHistoryCard(
             // Top-left provider branding (if enabled in appearance settings)
             if (onReLink != null) {
                 DesktopBadgePill(
-                    text = "Source missing",
+                    text = "Kaynak yok",
                     containerColor = Color(0xFFE65100).copy(alpha = 0.9f),
                     contentColor = Color.White,
                     border = BorderStroke(1.dp, Color(0xFFFFA726).copy(alpha = 0.6f)),
@@ -777,7 +777,7 @@ fun WatchHistoryCardDetailed(
 
                 Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
                     if (onReLink != null) {
-                        Text("Source missing", color = MaterialTheme.colorScheme.error, fontSize = 10.sp)
+                        Text("Kaynak yok", color = MaterialTheme.colorScheme.error, fontSize = 10.sp)
                     }
                     // Show Title Row
                     Text(

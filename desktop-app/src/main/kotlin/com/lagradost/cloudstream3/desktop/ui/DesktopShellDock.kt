@@ -498,21 +498,21 @@ internal fun MobileBottomNavBar(
         ) {
             MobileTabItem(
                 icon = PremiumIcons.Home,
-                label = "Home",
+                label = "Ana Sayfa",
                 selected = currentTitle == "Home",
                 onClick = { onNavigate(Config.Home) },
             )
 
             MobileTabItem(
                 icon = PremiumIcons.Search,
-                label = "Search",
+                label = "Ara",
                 selected = currentTitle == "Search" || currentTitle == "Explore & Catalogs",
                 onClick = onSearchClick,
             )
 
             MobileTabItem(
                 icon = PremiumIcons.Library,
-                label = "Library",
+                label = "Kütüphane",
                 selected = currentTitle == "Library" || currentTitle == "Watch History",
                 onClick = { onNavigate(Config.Library) },
             )

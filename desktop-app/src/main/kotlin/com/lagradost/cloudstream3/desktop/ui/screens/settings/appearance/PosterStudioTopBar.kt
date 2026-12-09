@@ -73,7 +73,7 @@ fun PosterStudioTopBar(
                     )
                 }
                 Text(
-                    text = "Design poster cards, badges, and home shelves with a real-time preview.",
+                    text = "Afiş kartlarını, rozetleri ve rafları canlı önizlemeyle düzenle.",
                     style = MaterialTheme.typography.bodySmall,
                     color = theme.TextMuted,
                 )

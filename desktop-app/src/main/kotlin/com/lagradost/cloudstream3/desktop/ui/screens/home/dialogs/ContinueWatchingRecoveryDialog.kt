@@ -69,7 +69,7 @@ fun ContinueWatchingRecoveryDialog(
                 }
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
-                        text = "Source Unavailable / Transfer Provider",
+                        text = "Kaynak yok / başka kaynağa taşı",
                         style = MaterialTheme.typography.titleLarge,
                         fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.onSurface,
@@ -112,7 +112,7 @@ fun ContinueWatchingRecoveryDialog(
                 } else if (matchedResults.isNotEmpty()) {
                     Column(modifier = Modifier.fillMaxSize()) {
                         Text(
-                            text = "Found ${matchedResults.size} matches on your active providers. Click any match to transfer watch progress:",
+                            text = "Etkin kaynaklarda ${matchedResults.size} eşleşme bulundu. İzleme ilerlemesini taşımak için birine tıkla:",
                             style = MaterialTheme.typography.labelLarge,
                             fontWeight = FontWeight.SemiBold,
                             color = MaterialTheme.colorScheme.onSurface,
@@ -188,13 +188,13 @@ fun ContinueWatchingRecoveryDialog(
                         verticalArrangement = Arrangement.Center,
                     ) {
                         Text(
-                            text = "No automatic matches found on your active providers.",
+                            text = "Etkin kaynaklarda eşleşme bulunamadı.",
                             style = MaterialTheme.typography.bodyLarge,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             modifier = Modifier.padding(bottom = 8.dp),
                         )
                         Text(
-                            text = "You can install more providers from Extensions or remove this history card.",
+                            text = "Eklentilerden yeni kaynak kurabilir ya da bu kaydı silebilirsin.",
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.8f),
                         )
@@ -219,7 +219,7 @@ fun ContinueWatchingRecoveryDialog(
                 ) {
                     Icon(Icons.Default.Delete, contentDescription = null, modifier = Modifier.size(16.dp))
                     Spacer(Modifier.width(6.dp))
-                    Text("Remove from Continue Watching")
+                    Text("İzlemeye devam et listesinden çıkar")
                 }
 
                 com.lagradost.cloudstream3.desktop.ui.components.DesktopOutlinedButton(onClick = onDismiss) {

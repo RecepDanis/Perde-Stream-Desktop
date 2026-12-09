@@ -93,7 +93,7 @@ fun CrashRecoveryDialog() {
                             runCatching {
                                 java.awt.Desktop.getDesktop().open(DesktopBackupEngine.getBackupsRootDir())
                             }.onFailure {
-                                AppToastManager.showError("Could not open backups folder")
+                                AppToastManager.showError("Yedek klasörü açılamadı")
                             }
                         }
                     },
@@ -110,9 +110,9 @@ fun CrashRecoveryDialog() {
                 DesktopOutlinedButton(
                     onClick = {
                         if (openLogsFolder()) {
-                            AppToastManager.showInfo("Opened logs folder in Explorer")
+                            AppToastManager.showInfo("Kayıt klasörü açıldı")
                         } else {
-                            AppToastManager.showError("Could not open logs folder")
+                            AppToastManager.showError("Kayıt klasörü açılamadı")
                         }
                     },
                 ) {
@@ -122,7 +122,7 @@ fun CrashRecoveryDialog() {
                         modifier = Modifier.size(16.dp),
                     )
                     Spacer(Modifier.width(6.dp))
-                    Text("Open Logs")
+                    Text("Kayıtları aç")
                 }
 
                 DesktopButton(
@@ -134,7 +134,7 @@ fun CrashRecoveryDialog() {
                                     val copied = (recoveringCrash && copyLastCrashReportToClipboard()) ||
                                         copyDiagnosticLogsToClipboard()
                                     if (copied) {
-                                        AppToastManager.showSuccess("Diagnostic logs copied to clipboard")
+                                        AppToastManager.showSuccess("Tanılama kayıtları panoya kopyalandı")
                                         CrashRecoveryManager.dismiss()
                                         DatabaseFactory.clearLastQuarantinedBackupNotice()
                                     } else {

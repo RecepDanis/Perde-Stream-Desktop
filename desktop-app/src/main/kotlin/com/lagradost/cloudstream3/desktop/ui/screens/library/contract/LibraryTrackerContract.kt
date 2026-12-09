@@ -17,11 +17,11 @@ enum class AniListWindowTab(val label: String) {
 }
 
 enum class AuditFilterOption(val label: String, val filterState: SyncState?) {
-    ALL("Tümü", null),
+    ALL("All", null),
     SENT("Synced", SyncState.SENT),
     BLOCKED("Blocked", SyncState.BLOCKED),
     CANCELLED("Cancelled", SyncState.CANCELLED),
-    FAILED("Başarısız", SyncState.FAILED),
+    FAILED("Failed", SyncState.FAILED),
 }
 
 @Immutable

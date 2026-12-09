@@ -178,7 +178,7 @@ class ExtensionsViewModel(
             } catch (e: Throwable) {
                 val reason = e.message ?: e.javaClass.simpleName
                 updateState { copy(statusText = "Error removing repositories: $reason") }
-                com.lagradost.cloudstream3.desktop.ui.components.AppToastManager.showError("Failed removing repositories: $reason")
+                com.lagradost.cloudstream3.desktop.ui.components.AppToastManager.showError("Depolar kaldırılamadı: $reason")
             } finally {
                 updateState { copy(isFetching = false) }
             }
@@ -210,7 +210,7 @@ class ExtensionsViewModel(
             } catch (e: Throwable) {
                 val reason = com.lagradost.cloudstream3.desktop.repo.ExtensionRetryUtils.formatFailureReason(e)
                 updateState { copy(statusText = "Error refreshing: $reason") }
-                com.lagradost.cloudstream3.desktop.ui.components.AppToastManager.showError("Repository sync failed: $reason")
+                com.lagradost.cloudstream3.desktop.ui.components.AppToastManager.showError("Depolar eşitlenemedi: $reason")
             } finally {
                 updateState { copy(isSyncing = false, isFetching = false) }
             }
@@ -221,7 +221,7 @@ class ExtensionsViewModel(
         syncJob?.cancel()
         syncJob = viewModelScope.launch(Dispatchers.IO) {
             updateState { copy(isSyncing = true, isFetching = true, statusText = "Refreshing repositories...") }
-            com.lagradost.cloudstream3.desktop.ui.components.AppToastManager.showInfo("Checking extension repositories for updates...")
+            com.lagradost.cloudstream3.desktop.ui.components.AppToastManager.showInfo("Depolarda güncelleme aranıyor...")
             try {
                 syncPluginRepositories.await { done, total ->
                     val currentPlugins = getAvailablePlugins.get()
@@ -234,13 +234,13 @@ class ExtensionsViewModel(
                 }
                 val allPlugins = getAvailablePlugins.get()
                 updateState { copy(plugins = allPlugins, statusText = "Refresh completed successfully.") }
-                com.lagradost.cloudstream3.desktop.ui.components.AppToastManager.showSuccess("Extension repositories synced.")
+                com.lagradost.cloudstream3.desktop.ui.components.AppToastManager.showSuccess("Depolar eşitlendi.")
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Throwable) {
                 val reason = com.lagradost.cloudstream3.desktop.repo.ExtensionRetryUtils.formatFailureReason(e)
                 updateState { copy(statusText = "Error refreshing: $reason") }
-                com.lagradost.cloudstream3.desktop.ui.components.AppToastManager.showError("Repository update check failed: $reason")
+                com.lagradost.cloudstream3.desktop.ui.components.AppToastManager.showError("Depo güncellemesi denetlenemedi: $reason")
             } finally {
                 updateState { copy(isSyncing = false, isFetching = false) }
             }
@@ -266,7 +266,7 @@ class ExtensionsViewModel(
                     }
                 }
                 val allPlugins = getAvailablePlugins.get()
-                val text = "Fetched ${allPlugins.size} plugins from ${getPluginRepositories.get().size} repositories."
+                val text = "${getPluginRepositories.get().size} depodan ${allPlugins.size} eklenti alındı."
                 updateState { copy(plugins = allPlugins, statusText = text) }
             } catch (e: Throwable) {
                 updateState { copy(statusText = "Error: ${e.message}") }
@@ -278,7 +278,7 @@ class ExtensionsViewModel(
 
     private fun loadPluginsFromManager() {
         val allPlugins = getAvailablePlugins.get()
-        val text = "Showing ${allPlugins.size} plugins from ${getPluginRepositories.get().size} repositories."
+        val text = "${getPluginRepositories.get().size} depodan ${allPlugins.size} eklenti gösteriliyor."
         updateState { copy(plugins = allPlugins, statusText = text) }
     }
 
@@ -496,12 +496,12 @@ class ExtensionsViewModel(
                         val reusedSuffix = if (reusedCount > 0) " ($reusedCount reused from cache)" else ""
                         val failedSuffix = if (failedTotal > 0) "; $failedTotal failed" else ""
                         val trustSuffix = if (flaggedBypass.isNotEmpty()) "; ${flaggedBypass.size} need review" else ""
-                        val summary = "Installed $installedCount extension(s) for '$profileName'$reusedSuffix$failedSuffix$trustSuffix"
+                        val summary = "'$profileName' için $installedCount eklenti kuruldu$reusedSuffix$failedSuffix$trustSuffix"
                         updateState { copy(statusText = summary) }
                         com.lagradost.cloudstream3.desktop.ui.components.AppToastManager.showSuccess(summary)
                     }
                     failedTotal > 0 -> {
-                        val summary = "Failed to install $failedTotal extension(s)."
+                        val summary = "$failedTotal eklenti kurulamadı."
                         updateState { copy(statusText = summary) }
                         com.lagradost.cloudstream3.desktop.ui.components.AppToastManager.showError(summary)
                     }
@@ -541,17 +541,17 @@ class ExtensionsViewModel(
                     refreshInstalled()
                     pluginRepo.incrementSyncGeneration()
                     com.lagradost.cloudstream3.desktop.ui.components.AppToastManager.showSuccess(
-                        "Trusted and installed '${plugin.name}' for '$profileName'",
+                        "'${plugin.name}' '$profileName' için kuruldu",
                     )
                 } else {
                     com.lagradost.cloudstream3.desktop.ui.components.AppToastManager.showError(
-                        "Failed to download '${plugin.name}'",
+                        "'${plugin.name}' indirilemedi",
                     )
                 }
             } catch (e: Throwable) {
                 com.lagradost.common.logging.AppLogger.e("Error loading plugin", e)
                 com.lagradost.cloudstream3.desktop.ui.components.AppToastManager.showError(
-                    "Failed to load '${plugin.name}': ${e.message ?: e.javaClass.simpleName}",
+                    "'${plugin.name}' yüklenemedi: ${e.message ?: e.javaClass.simpleName}",
                 )
             } finally {
                 updateState { copy(pluginRequiringBypass = null, isDialogInstalling = false, installingPlugins = installingPlugins - allKeys) }
@@ -616,11 +616,11 @@ class ExtensionsViewModel(
                 if (successCount > 0) {
                     val failedSuffix = if (failedCount > 0) " ($failedCount failed)" else ""
                     com.lagradost.cloudstream3.desktop.ui.components.AppToastManager.showSuccess(
-                        "Trusted and installed $successCount extension(s) for '$profileName'$failedSuffix",
+                        "'$profileName' için $successCount eklenti kuruldu$failedSuffix",
                     )
                 } else if (failedCount > 0) {
                     com.lagradost.cloudstream3.desktop.ui.components.AppToastManager.showError(
-                        "Failed to install $failedCount trusted extension(s).",
+                        "$failedCount eklenti kurulamadı.",
                     )
                 }
             } finally {
@@ -756,7 +756,7 @@ class ExtensionsViewModel(
             } catch (e: Exception) {
                 com.lagradost.common.logging.AppLogger.e("Error loading local plugin", e)
                 com.lagradost.cloudstream3.desktop.ui.components.AppToastManager.showError(
-                    "Failed to load local plugin '${file.name}': ${e.message ?: e.javaClass.simpleName}",
+                    "'${file.name}' yerel eklentisi yüklenemedi: ${e.message ?: e.javaClass.simpleName}",
                 )
             }
             refreshInstalled()
@@ -775,11 +775,11 @@ class ExtensionsViewModel(
                 refreshInstalled()
                 pluginRepo.incrementSyncGeneration()
                 com.lagradost.common.logging.AppLogger.i("Reloaded plugin $pluginName after settings update")
-                com.lagradost.cloudstream3.desktop.ui.components.AppToastManager.showSuccess("Reloaded '$pluginName'")
+                com.lagradost.cloudstream3.desktop.ui.components.AppToastManager.showSuccess("'$pluginName' yeniden yüklendi")
             } catch (e: Throwable) {
                 com.lagradost.common.logging.AppLogger.e("Failed to reload plugin $pluginName", e)
                 com.lagradost.cloudstream3.desktop.ui.components.AppToastManager.showError(
-                    "Failed to reload '$pluginName': ${e.message ?: e.javaClass.simpleName}",
+                    "'$pluginName' yeniden yüklenemedi: ${e.message ?: e.javaClass.simpleName}",
                 )
             }
         }

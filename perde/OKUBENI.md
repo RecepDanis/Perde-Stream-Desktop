@@ -3,7 +3,7 @@
 [cloudstream-desktop-unofficial](https://github.com/errorcode26/cloudstream-desktop-unofficial) temelli, Türkçe ve sade Windows uygulaması (GPL-3.0).
 
 ## Neler farklı
-- **Türkçe arayüz** (`perde/ceviriler.tsv`, `perde/turkce.py`).
+- **Türkçe arayüz** (`perde/ceviriler.tsv`, `perde/turkce.py`; kalanları görmek için `perde/kalan.py`).
 - **Sade menü:** Ana Sayfa, Ara, Kütüphane, Eklentiler, Ayarlar. Keşfet, Manga, İndirilenler, Geçmiş gizli.
 - **Sade ayarlar:** Görünüm, Oynatıcı, Eklentiler, Eklentileri test et, Ağ, Güncellemeler, Hakkında.
 - **Karışık ana sayfa:** her açılışta ana sayfası olan kaynaklardan rastgele 8 tanesi. Ana sayfa yönetiminde "Karışık" düğmesi; elle kaynak seçince Karışık kapanır.

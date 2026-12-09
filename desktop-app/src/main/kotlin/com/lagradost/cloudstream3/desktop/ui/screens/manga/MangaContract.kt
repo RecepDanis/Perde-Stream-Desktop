@@ -49,7 +49,7 @@ enum class MangaPageFitMode(val label: String) {
 enum class MangaReaderBackdrop(val label: String) {
     THEME("Theme"),
     DARK_SLATE("Dark Canvas"),
-    AMOLED_BLACK("AMOLED siyah"),
+    AMOLED_BLACK("AMOLED Black"),
 }
 
 @Serializable
@@ -249,7 +249,7 @@ sealed interface MangaHomeUiEffect : UiEffect {
 
 enum class MangaChapterViewMode(val label: String) {
     CARDS("Cards"),
-    COMPACT("Sıkı"),
+    COMPACT("Compact"),
     LIST("List"),
 }
 

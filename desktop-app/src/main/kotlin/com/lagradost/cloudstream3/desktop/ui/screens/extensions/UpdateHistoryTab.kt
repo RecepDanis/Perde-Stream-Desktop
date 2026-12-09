@@ -63,9 +63,9 @@ fun UpdateHistoryTab(
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         ExtensionSectionHeader(
-            title = "Extension Update History",
+            title = "Eklenti güncelleme geçmişi",
             count = updatesHistory.size,
-            subtitle = "Recent repository sync updates and version changes",
+            subtitle = "Son depo eşitlemeleri ve sürüm değişiklikleri",
             leadingIcon = Icons.Default.Update,
             actions = {
                 if (onBack != null) {
@@ -75,7 +75,7 @@ fun UpdateHistoryTab(
                     ) {
                         Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = null, modifier = Modifier.size(16.dp))
                         Spacer(Modifier.width(6.dp))
-                        Text("Back to Extensions", fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
+                        Text("Eklentilere dön", fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
                     }
                 }
             },
@@ -107,16 +107,16 @@ fun UpdateHistoryTab(
             updatesHistory.isEmpty() -> {
                 ExtensionEmptyStateCard(
                     icon = Icons.Outlined.CheckCircle,
-                    title = "All plugins up to date",
-                    description = "When repositories sync and install newer versions, update logs will appear here.",
+                    title = "Tüm eklentiler güncel",
+                    description = "Depolar eşitlenip yeni sürümler kurulunca kayıtlar burada görünür.",
                 )
             }
             filteredUpdates.isEmpty() -> {
                 ExtensionEmptyStateCard(
                     icon = Icons.Outlined.FolderOpen,
                     title = "No update logs match \"$searchQuery\"",
-                    description = "Try searching with a different plugin name or version.",
-                    actionLabel = "Clear Search",
+                    description = "Başka bir eklenti adı ya da sürümle ara.",
+                    actionLabel = "Aramayı temizle",
                     onAction = { searchQuery = "" },
                 )
             }
@@ -189,7 +189,7 @@ fun UpdateHistoryTab(
 
                                     if (update.isSuccess) {
                                         Text(
-                                            text = "Auto-updated via repository sync",
+                                            text = "Depo eşitlemesiyle güncellendi",
                                             style = MaterialTheme.typography.bodySmall,
                                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                                             maxLines = 1,

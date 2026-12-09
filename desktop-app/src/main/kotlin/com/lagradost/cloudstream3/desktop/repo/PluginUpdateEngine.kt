@@ -222,7 +222,7 @@ internal object PluginUpdateEngine {
                     )
                 }
                 if (legacyStaged > 0) {
-                    AppToastManager.showInfo("Legacy extension updates prepared. Restart to apply them.")
+                    AppToastManager.showInfo("Eklenti güncellemeleri hazır. Uygulamak için yeniden başlat.")
                 }
                 if (failures.isNotEmpty()) {
                     DesktopDataStore.addUpdateHistory(failures)
@@ -232,14 +232,14 @@ internal object PluginUpdateEngine {
                     PluginWarmupState.setUpdateFailed(first.pluginName)
                     warmupTerminalSet = true
                     AppToastManager.showError(
-                        "Update failed for '${first.pluginName}'$extra: ${ExtensionRetryUtils.formatFailureMessage(first.errorMessage)}",
+                        "'${first.pluginName}'$extra güncellenemedi: ${ExtensionRetryUtils.formatFailureMessage(first.errorMessage)}",
                     )
                 } else if (hotSwapped > 0 || legacyStaged > 0) {
                     val label = if ((hotSwapped + legacyStaged) == 1) lastSuccessName else "${hotSwapped + legacyStaged} extensions"
                     PluginWarmupState.setUpdateSuccess(label, lastSuccessVersion)
                     warmupTerminalSet = true
                 } else if (force) {
-                    AppToastManager.showInfo("All CloudStream extensions are up to date.")
+                    AppToastManager.showInfo("Tüm eklentiler güncel.")
                 }
                 CheckResult(hotSwapped + legacyStaged, failures)
             } finally {
@@ -326,7 +326,7 @@ internal object PluginUpdateEngine {
                     runCatching { ActiveProviderRepository.refreshProviders() }
                     PluginWarmupState.setUpdateSuccess(displayName, remote.version)
                     terminalStateSet = true
-                    AppToastManager.showInfo("$displayName updated to v${remote.version}.")
+                    AppToastManager.showInfo("$displayName v${remote.version} sürümüne güncellendi.")
                 }
                 updated
             } else {
@@ -335,7 +335,7 @@ internal object PluginUpdateEngine {
                 if (staged == PluginUpdateStore.Preparation.STAGED) {
                     PluginWarmupState.setUpdateSuccess(displayName, remote.version)
                     terminalStateSet = true
-                    AppToastManager.showInfo("$displayName update prepared. Restart to apply it.")
+                    AppToastManager.showInfo("$displayName güncellemesi hazır. Uygulamak için yeniden başlat.")
                 }
                 staged == PluginUpdateStore.Preparation.STAGED
             }
@@ -345,7 +345,7 @@ internal object PluginUpdateEngine {
             AppLogger.e("Could not prepare active extension update for '$displayName'", t)
             PluginWarmupState.setUpdateFailed(displayName)
             terminalStateSet = true
-            AppToastManager.showError("Update check failed for '$displayName': ${ExtensionRetryUtils.formatFailureReason(t)}")
+            AppToastManager.showError("'$displayName' güncellemesi denetlenemedi: ${ExtensionRetryUtils.formatFailureReason(t)}")
             false
         } finally {
             if (!terminalStateSet) {
@@ -424,7 +424,7 @@ internal object PluginUpdateEngine {
             if (restoredPrevious) {
                 AppToastManager.showWarning("Update for '$pluginName' failed ($reason). Restored v${previousEntry.version}.")
             } else {
-                AppToastManager.showError("Update for '$pluginName' failed ($reason) and previous version reload failed.")
+                AppToastManager.showError("'$pluginName' güncellenemedi ($reason) ve önceki sürüm de yüklenemedi.")
             }
             throw loadErr
         }
@@ -471,7 +471,7 @@ internal object PluginUpdateEngine {
         ) {
             if (force) {
                 AppToastManager.showInfo(
-                    "Extension '${remote.name}' is being updated, please wait...",
+                    "'${remote.name}' eklentisi güncelleniyor, lütfen bekle...",
                     durationMs = 4000L,
                 )
             }

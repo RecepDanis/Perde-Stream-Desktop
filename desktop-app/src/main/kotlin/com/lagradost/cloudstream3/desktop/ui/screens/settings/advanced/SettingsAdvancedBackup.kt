@@ -369,7 +369,7 @@ private fun BackupExportOptionsDialog(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 DesktopTextButton(onClick = onDismiss, enabled = !isCreating, modifier = Modifier.height(40.dp)) {
-                    Text("Cancel")
+                    Text("Vazgeç")
                 }
                 Spacer(Modifier.width(10.dp))
                 DesktopOutlinedButton(onClick = onSaveDefault, enabled = !isCreating, modifier = Modifier.height(40.dp)) {
@@ -491,7 +491,7 @@ private fun BackupRestoreConfirmDialog(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 DesktopTextButton(onClick = onDismiss, enabled = !isRestoring, modifier = Modifier.height(40.dp)) {
-                    Text("Cancel")
+                    Text("Vazgeç")
                 }
                 Spacer(Modifier.width(12.dp))
                 DesktopButton(onClick = onConfirm, enabled = !isRestoring, modifier = Modifier.height(40.dp)) {

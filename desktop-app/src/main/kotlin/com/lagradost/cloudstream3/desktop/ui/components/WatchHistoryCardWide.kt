@@ -343,7 +343,7 @@ fun WatchHistoryCardWide(
                                     verticalAlignment = Alignment.CenterVertically,
                                 ) {
                                         DesktopBadgePill(
-                                            text = "Source missing",
+                                            text = "Kaynak yok",
                                             containerColor = Color(0xFFE65100).copy(alpha = 0.85f),
                                             contentColor = Color.White,
                                             border = BorderStroke(1.dp, Color(0xFFFFA726).copy(alpha = 0.5f)),

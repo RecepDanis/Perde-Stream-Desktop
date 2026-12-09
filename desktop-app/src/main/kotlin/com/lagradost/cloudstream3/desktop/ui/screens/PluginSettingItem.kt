@@ -119,7 +119,7 @@ fun PluginSettingItem(
                                 )
                                 if (isDomainOrUrlKey(schema.key)) {
                                     Text(
-                                        text = "Active mirror / endpoint",
+                                        text = "Etkin ayna / adres",
                                         style = MaterialTheme.typography.bodySmall,
                                         color = MaterialTheme.colorScheme.primary,
                                     )
@@ -416,13 +416,13 @@ fun PluginSettingItem(
                                     ) {
                                         Column(modifier = Modifier.weight(1f)) {
                                             Text(
-                                                text = "Sub-Providers & Channels",
+                                                text = "Alt kaynaklar ve kanallar",
                                                 style = MaterialTheme.typography.bodyMedium,
                                                 fontWeight = FontWeight.Medium,
                                                 color = MaterialTheme.colorScheme.onSurface,
                                             )
                                             Text(
-                                                text = "$enabledCount of ${optionsList.size} enabled",
+                                                text = "${optionsList.size} içinden $enabledCount açık",
                                                 style = MaterialTheme.typography.bodySmall,
                                                 color = MaterialTheme.colorScheme.primary,
                                             )
@@ -461,7 +461,7 @@ fun PluginSettingItem(
                                                         color = MaterialTheme.colorScheme.onSurface,
                                                     )
                                                     Text(
-                                                        text = "$enabledCount of ${optionsList.size} sources active",
+                                                        text = "${optionsList.size} kaynaktan $enabledCount etkin",
                                                         style = MaterialTheme.typography.bodySmall,
                                                         color = MaterialTheme.colorScheme.primary,
                                                     )
@@ -498,7 +498,7 @@ fun PluginSettingItem(
                                                     OutlinedTextField(
                                                         value = searchQuery,
                                                         onValueChange = { searchQuery = it },
-                                                        placeholder = { Text("Filter ${optionsList.size} sources...", style = MaterialTheme.typography.bodySmall) },
+                                                        placeholder = { Text("${optionsList.size} kaynakta ara...", style = MaterialTheme.typography.bodySmall) },
                                                         leadingIcon = {
                                                             Icon(
                                                                 imageVector = Icons.Default.Search,
@@ -528,7 +528,7 @@ fun PluginSettingItem(
                                                             }
                                                         },
                                                         modifier = Modifier.weight(1f),
-                                                    ) { Text("Enable All") }
+                                                    ) { Text("Hepsini aç") }
                                                     DesktopOutlinedButton(
                                                         onClick = {
                                                             if (isDisablingKey) {
@@ -597,7 +597,7 @@ fun PluginSettingItem(
                                                 DesktopButton(
                                                     onClick = { showProviderDialog = false },
                                                 ) {
-                                                    Text("Done", fontWeight = FontWeight.Bold)
+                                                    Text("Tamam", fontWeight = FontWeight.Bold)
                                                 }
                                             }
                                         }

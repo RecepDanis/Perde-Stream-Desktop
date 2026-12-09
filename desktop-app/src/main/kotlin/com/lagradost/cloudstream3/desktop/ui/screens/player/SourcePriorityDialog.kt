@@ -86,13 +86,13 @@ fun SourcePriorityDialog(
                     }
                     Column {
                         Text(
-                            text = "Stream & Language Priorities",
+                            text = "Yayın ve dil öncelikleri",
                             style = MaterialTheme.typography.headlineSmall,
                             fontWeight = FontWeight.Bold,
                             color = MaterialTheme.colorScheme.onSurface,
                         )
                         Text(
-                            text = "Customize automatic stream ranking, resolution preferences, and audio/subtitle language priority queues",
+                            text = "Yayın sıralamasını, çözünürlük tercihini ve ses/altyazı dil önceliğini ayarla",
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
@@ -121,19 +121,19 @@ fun SourcePriorityDialog(
                     horizontalArrangement = Arrangement.spacedBy(4.dp),
                 ) {
                     StreamPriorityTabButton(
-                        text = "Resolutions",
+                        text = "Çözünürlükler",
                         icon = Icons.Default.HighQuality,
                         selected = selectedTab == 0,
                         onClick = { selectedTab = 0 },
                     )
                     StreamPriorityTabButton(
-                        text = "Audio Languages",
+                        text = "Ses dilleri",
                         icon = Icons.Default.GraphicEq,
                         selected = selectedTab == 1,
                         onClick = { selectedTab = 1 },
                     )
                     StreamPriorityTabButton(
-                        text = "Subtitle Languages",
+                        text = "Altyazı dilleri",
                         icon = Icons.Default.Subtitles,
                         selected = selectedTab == 2,
                         onClick = { selectedTab = 2 },
@@ -185,7 +185,7 @@ fun SourcePriorityDialog(
                                 shape = chipShape,
                                 contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp),
                             ) {
-                                Text("Prefer English", fontSize = 12.sp)
+                                Text("İngilizce tercih et", fontSize = 12.sp)
                             }
 
                             DesktopOutlinedButton(
@@ -195,7 +195,7 @@ fun SourcePriorityDialog(
                                 shape = chipShape,
                                 contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp),
                             ) {
-                                Text("Prefer Japanese", fontSize = 12.sp)
+                                Text("Japonca tercih et", fontSize = 12.sp)
                             }
 
                             DesktopOutlinedButton(
@@ -218,7 +218,7 @@ fun SourcePriorityDialog(
                                 shape = chipShape,
                                 contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp),
                             ) {
-                                Text("Prefer English", fontSize = 12.sp)
+                                Text("İngilizce tercih et", fontSize = 12.sp)
                             }
 
                             DesktopOutlinedButton(
@@ -318,7 +318,7 @@ fun SourcePriorityDialog(
                     onClick = onDismissRequest,
                     contentPadding = PaddingValues(horizontal = 28.dp, vertical = 12.dp),
                 ) {
-                    Text("Done", fontWeight = FontWeight.Bold)
+                    Text("Tamam", fontWeight = FontWeight.Bold)
                 }
             }
         }

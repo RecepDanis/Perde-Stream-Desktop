@@ -1,0 +1,542 @@
+No errors yet.	Henüz hata yok.
+Startup error: ${t.message ?: t.javaClass.simpleName}	Başlatma hatası: ${t.message ?: t.javaClass.simpleName}
+Episode ${episode.episode}	Bölüm ${episode.episode}
+Chapter ${c + 1}	Kısım ${c + 1}
+Select Subtitle File	Altyazı dosyası seç
+Medium	Orta
+Episode ${it.episode}	Bölüm ${it.episode}
+Auto	Otomatik
+Accept	Kabul et
+Skip Recap	Özeti atla
+Skip Preview	Fragmanı atla
+Skip Outro	Bitişi atla
+Live	Canlı
+ (Score: $score)	 (Puan: $score)
+Episode $eNum	Bölüm $eNum
+Episode 1	Bölüm 1
+Episode $epNum	Bölüm $epNum
+All	Tümü
+Streams	Yayınlar
+Subtitles	Altyazılar
+Catalogs	Kataloglar
+Other	Diğer
+Profiles	Profiller
+Home	Ana Sayfa
+Watch History	İzleme Geçmişi
+Search	Ara
+Library	Kütüphane
+Details: $it	Ayrıntılar: $it
+Details	Ayrıntılar
+Sources: $it	Kaynaklar: $it
+Sources	Kaynaklar
+Create Profile	Profil oluştur
+Edit Profile	Profili düzenle
+Cast & Crew	Oyuncular ve Ekip
+Player Error: $err	Oynatıcı hatası: $err
+Go Back	Geri dön
+Episode ${task.episode ?: 1}	Bölüm ${task.episode ?: 1}
+Top	Üst
+Bottom	Alt
+Left	Sol
+Right	Sağ
+Top Left	Sol üst
+Top Right	Sağ üst
+Bottom Left	Sol alt
+Bottom Right	Sağ alt
+Radial	Dairesel
+Play Local File	Yerel dosya oynat
+Retry	Tekrar dene
+Check	Denetle
+Select Video File	Video dosyası seç
+Local File	Yerel dosya
+Local	Yerel
+Network Stream	Ağ yayını
+Network	Ağ
+Play	Oynat
+Release Notes	Sürüm notları
+Close	Kapat
+Remove from library	Kütüphaneden çıkar
+Add to library	Kütüphaneye ekle
+Move Category	Kategori değiştir
+Remove from Library	Kütüphaneden çıkar
+Resume episode	Bölüme devam et
+Play episode	Bölümü oynat
+Mark previous as watched	Öncekileri izlendi say
+Clear watch progress	İzleme ilerlemesini sil
+Watched	İzlendi
+Episode $it	Bölüm $it
+TV Series	Dizi
+Movie	Film
+Live Stream	Canlı yayın
+Database Recovery Triggered	Veritabanı kurtarma başlatıldı
+Backups	Yedekler
+Failed to copy crash logs	Çökme kayıtları kopyalanamadı
+Copy Crash Report	Çökme raporunu kopyala
+Dismiss	Kapat
+Back	Geri
+View All	Tümünü gör
+Kids	Çocuk
+Kids Profile • Active	Çocuk profili • Etkin
+Active Profile	Etkin profil
+SWITCH ACCOUNT	HESAP DEĞİŞTİR
+Kids Profile	Çocuk profili
+PIN Protected	PIN korumalı
+Add	Ekle
+↑ Update	↑ Güncelle
+Keep Disabled	Kapalı kalsın
+Locked	Kilitli
+PIN Accepted	PIN kabul edildi
+Playback & Speed	Oynatma ve hız
+Play / Pause	Oynat / Duraklat
+Speed up (+0.25x)	Hızlandır (+0.25x)
+Reset speed to 1.0x	Hızı 1.0x yap
+F / Double Click	F / Çift tıklama
+Exit Player	Oynatıcıdan çık
+Jump to 0% – 90%	0% – 90% konumuna atla
+Audio & Volume	Ses
+Volume ±5%	Ses ±5%
+Cycle Audio Tracks	Ses dilini değiştir
+Cycle Subtitle Tracks	Altyazıyı değiştir
+Shortcuts	Kısayollar
+Player Keyboard Shortcuts	Oynatıcı klavye kısayolları
+Updates	Güncellemeler
+Refresh	Yenile
+Check Updates	Güncellemeleri denetle
+Mark Read	Okundu say
+Clear	Temizle
+Compact	Sıkı
+Large	Büyük
+Release History & Rollback	Sürüm geçmişi ve geri dönüş
+Refresh releases	Sürümleri yenile
+Update	Güncelle
+Rollback	Geri dön
+Safe Mode	Güvenli mod
+View Live Logs	Canlı günlüğü aç
+Hide from top bar	Üst çubuktan gizle
+Switch Profile	Profil değiştir
+Add Profile	Profil ekle
+Complete	Tamamlandı
+Failed	Başarısız
+${activeTask.title}: Failed	${activeTask.title}: Başarısız
+Clear All	Tümünü temizle
+All caught up	Yeni bir şey yok
+${activeUpdate.title} Update	${activeUpdate.title} güncellemesi
+What's New	Yenilikler
+Failed to save update: ${e.message}	Güncelleme kaydedilemedi: ${e.message}
+Later	Sonra
+Update Resolver Now	Çözümleyiciyi şimdi güncelle
+NEW SEASON	YENİ SEZON
+NEW EPISODE	YENİ BÖLÜM
+Caught Up	Güncel
+New Episode	Yeni bölüm
+Up Next	Sıradaki
+Completed	Tamamlandı
+Proceed Without WebView2?	WebView2 olmadan devam edilsin mi?
+Welcome to CloudStream Desktop	Perde Stream Desktop'a hoş geldin
+Multi-Provider	Çoklu kaynak
+Select Provider	Kaynak seç
+Providers	Kaynaklar
+Playback Failed	Oynatılamadı
+Error	Hata
+Movie Details	Film ayrıntıları
+Show Details	Dizi ayrıntıları
+Clear Watch History?	İzleme geçmişi silinsin mi?
+Your watch history is empty	İzleme geçmişin boş
+Browse Home	Ana sayfaya göz at
+No providers	Kaynak yok
+Local Bookmarks (${uiState.bookmarks.size})	Yer imleri (${uiState.bookmarks.size})
+Local Bookmarks	Yer imleri
+Remove from $providerName?	$providerName listesinden çıkarılsın mı?
+No local bookmarks yet	Henüz yer imi yok
+Browse Shows	Dizilere göz at
+All Sources	Tüm kaynaklar
+Playback failed: $errorMessage	Oynatılamadı: $errorMessage
+URL copied to clipboard.	Adres panoya kopyalandı.
+Disable All	Hepsini kapat
+Hide	Gizle
+Show	Göster
+Provider	Kaynak
+All Formats	Tüm biçimler
+Priorities & Sources	Öncelikler ve kaynaklar
+Stream Format & Protocol	Yayın biçimi ve protokol
+Specials	Özel bölümler
+Directors & Creators	Yönetmenler ve yaratıcılar
+Directors	Yönetmenler
+Voice: $subName	Seslendiren: $subName
+COLLECTION / SAGA	SERİ
+Close episode search	Bölüm aramasını kapat
+Toggle Episode View	Bölüm görünümünü değiştir
+Clear episode search	Bölüm aramasını temizle
+✓ Watched	✓ İzlendi
+Mark Watched	İzlendi say
+Episode	Bölüm
+Episodes	Bölümler
+Sort ▼	Sırala ▼
+Sort ▲	Sırala ▲
+Airs tomorrow	Yarın yayında
+Airs today	Bugün yayında
+Airs $formattedOut	Yayın: $formattedOut
+Scroll Left	Sola kaydır
+Scroll Right	Sağa kaydır
+Clear search	Aramayı temizle
+Show less	Daha az göster
+Show more	Daha fazla göster
+Library Status	Kütüphane durumu
+Add to Library	Kütüphaneye ekle
+Trailer	Fragman
+$tag Ep $prog	$tag Bölüm $prog
+Ep $prog	Bölüm $prog
+Resume Special E${targetEp.episode}	Özel bölüme devam et B${targetEp.episode}
+Resume E${targetEp.episode}	Devam et B${targetEp.episode}
+Resume	Devam et
+Play Special E${targetEp.episode}	Özel bölümü oynat B${targetEp.episode}
+Play E${targetEp.episode}	Oynat B${targetEp.episode}
+User Reviews	Kullanıcı yorumları
+← → Navigate  •  Esc Close	← → Gezin  •  Esc Kapat
+Source	Kaynak
+Release Date	Çıkış tarihi
+Status	Durum
+First Aired	İlk yayın
+ ($episodes Episodes)	 ($episodes bölüm)
+Budget	Bütçe
+Box Office	Gişe
+STUDIOS & NETWORKS	STÜDYOLAR VE KANALLAR
+Removed from favorites	Favorilerden çıkarıldı
+Trailers	Fragmanlar
+Videos & Trailers	Videolar ve fragmanlar
+Collapse	Daralt
+Play Trailer	Fragmanı oynat
+EPISODE ${ep.episode}	BÖLÜM ${ep.episode}
+SEASON $sNum • EPISODE $epNum	SEZON $sNum • BÖLÜM $epNum
+Cast	Oyuncular
+Writers & Creators	Yazarlar ve yaratıcılar
+Producers	Yapımcılar
+Specials Cast & Crew	Özel bölüm oyuncu ve ekibi
+Full Cast & Crew	Tüm oyuncular ve ekip
+Search cast or crew...	Oyuncu ya da ekip ara...
+EXEC PRODUCER	YÜRÜTÜCÜ YAPIMCI
+Creator	Yaratıcı
+Studios	Stüdyolar
+Networks	Kanallar
+Repo: All	Depo: hepsi
+${selectedRepos.size} Repos	${selectedRepos.size} depo
+Fetch	Getir
+Clear (${selectedCatalogItems.size})	Temizle (${selectedCatalogItems.size})
+Add a Repository	Depo ekle
+Go to Repositories	Depolara git
+Clear all filters	Tüm süzgeçleri temizle
+All Repositories	Tüm depolar
+Remove	Kaldır
+Repositories	Depolar
+Browse Catalog	Kataloğa göz at
+Copy repository URL	Depo adresini kopyala
+Remove repository	Depoyu kaldır
+Profile: ${uiState.activeProfileName}	Profil: ${uiState.activeProfileName}
+Update Logs	Güncelleme kayıtları
+Refresh All	Hepsini yenile
+Active	Etkin
+Skip All	Hepsini atla
+Added ${addedRepos.size} repository(s): $repoNames.	${addedRepos.size} depo eklendi: $repoNames.
+Error: ${e.message}	Hata: ${e.message}
+Refresh completed successfully.	Yenileme tamamlandı.
+Load Local	Dosyadan yükle
+Clear Search	Aramayı temizle
+Failed (Click to Retry)	Başarısız (yeniden denemek için tıkla)
+Remove Repository	Depoyu kaldır
+Copy JSON URL	JSON adresini kopyala
+Copied!	Kopyalandı!
+Clear (${selectedItems.size})	Temizle (${selectedItems.size})
+Clear Filters	Süzgeçleri temizle
+Add Repository	Depo ekle
+Add Repo	Depo ekle
+Remove ${selectedRepos.size} Repositories	${selectedRepos.size} depoyu kaldır
+Filter ${repos.size} saved repositories...	${repos.size} kayıtlı depoda ara...
+Clear (${selectedRepos.size})	Temizle (${selectedRepos.size})
+Browse (${selectedRepos.size})	Göz at (${selectedRepos.size})
+Remove (${selectedRepos.size})	Kaldır (${selectedRepos.size})
+No Repositories Added	Henüz depo eklenmedi
+Clear Filter	Süzgeci temizle
+Search update history...	Güncelleme geçmişinde ara...
+Clear Logs	Kayıtları temizle
+Updated	Güncellendi
+Watch history cleared	İzleme geçmişi silindi
+Move Up	Yukarı taşı
+Toggle Catalogs	Katalogları aç/kapat
+No catalogs available.	Katalog yok.
+Category	Kategori
+Previous spotlight item	Önceki öne çıkan
+Next spotlight item	Sonraki öne çıkan
+Watch Now	Şimdi izle
+Active Providers Feed	Etkin kaynaklar
+No active providers	Etkin kaynak yok
+⚡ Hybrid	⚡ Karma
+No catalogs available for this provider.	Bu kaynağın kataloğu yok.
+Previous Slide	Önceki
+Next Slide	Sonraki
+Featured Spotlight	Öne çıkanlar
+Clear History	Geçmişi temizle
+Reset Order	Sırayı sıfırla
+Movies	Filmler
+Series	Diziler
+Docs	Belgeseller
+Save & Close	Kaydet ve kapat
+Hybrid Provider (Direct + P2P)	Karma kaynak (doğrudan + P2P)
+Selected	Seçili
+Select to load catalogs	Katalogları yüklemek için seç
+Customize Catalogs	Katalogları düzenle
+Dropped	Bırakıldı
+Paused	Ara verildi
+Search local bookmarks...	Yer imlerinde ara...
+Favorite	Favori
+Default	Varsayılan
+Date Added (Oldest)	Eklenme tarihi (eski)
+Alphabetical (A-Z)	Alfabetik (A-Z)
+Alphabetical (Z-A)	Alfabetik (Z-A)
+My Score (High-Low)	Puanım (yüksekten)
+Release Year (Newest)	Çıkış yılı (yeni)
+Search stopped.	Arama durduruldu.
+Copy Stream URL	Yayın adresini kopyala
+Play Stream	Yayını oynat
+Player error	Oynatıcı hatası
+Source Priorities	Kaynak öncelikleri
+All Qualities	Tüm kaliteler
+Episode ${history.episode}: $epTitle	Bölüm ${history.episode}: $epTitle
+Episode ${history.episode}	Bölüm ${history.episode}
+Refresh Streams	Yayınları yenile
+Stop	Durdur
+Age at Death	Öldüğünde yaşı
+Age	Yaş
+Died	Ölüm
+Birthplace	Doğum yeri
+Credits	Yapımlar
+${detail.movieCredits.size} Movies • ${detail.tvCredits.size} TV Shows	${detail.movieCredits.size} film • ${detail.tvCredits.size} dizi
+Biography	Biyografi
+Filmography	Filmografi
+Episode $episode: $epName	Bölüm $episode: $epName
+Episode $episode	Bölüm $episode
+Playback paused: Sleep timer expired	Oynatma duraklatıldı: uyku zamanlayıcısı doldu
+Episode is locked.	Bölüm kilitli.
+Next episode is locked.	Sonraki bölüm kilitli.
+Episode ${episode.episode ?: 1}	Bölüm ${episode.episode ?: 1}
+Playback Error	Oynatma hatası
+Title: $showName $epNum	Başlık: $showName $epNum
+Provider: $providerName	Kaynak: $providerName
+Skipped	Atlandı
+Type: ${ex.javaClass.simpleName}	Tür: ${ex.javaClass.simpleName}
+No streams discovered.	Yayın bulunamadı.
+Loaded subtitle: $safeName	Altyazı yüklendi: $safeName
+Subtitle	Altyazı
+Low	Düşük
+Aggressive	Güçlü
+Bass Boost	Bas güçlendirme
+Vocal Boost	Konuşma güçlendirme
+Next Episode	Sonraki bölüm
+Live (Auto)	Canlı (otomatik)
+Live 1080p	Canlı 1080p
+Live 720p	Canlı 720p
+Live 480p	Canlı 480p
+Auto (Adaptive Stream)	Otomatik (uyarlanır)
+Prefer 4K	4K tercih et
+Prefer 1080p	1080p tercih et
+Reset Defaults	Varsayılana dön
+Show Backdrop	Arka planı göster
+< Prev	< Önceki
+Next >	Sonraki >
+No episode data available.	Bölüm bilgisi yok.
+Show Logo	Logoyu göster
+Previous Episode	Önceki bölüm
+Skip back 10s	10 sn geri
+Pause	Duraklat
+Skip forward 10s	10 sn ileri
+Backdrop	Arka plan
+Please wait while we buffer the stream…	Yayın yükleniyor, lütfen bekle…
+VIDEO SOURCES	VİDEO KAYNAKLARI
+Dropped Frames	Atlanan kareler
+Video Codec	Video kodeği
+Audio Codec	Ses kodeği
+HW Decoder	Donanım çözücü
+Video Bitrate	Video bit hızı
+Audio Bitrate	Ses bit hızı
+Forward 10s	10 sn ileri
+Volume	Ses
+All episodes watched.	Tüm bölümler izlendi.
+Close Player	Oynatıcıyı kapat
+Failed to parse subtitle: $message	Altyazı okunamadı: $message
+Filter Sources	Kaynakları süz
+${selectedNames.size} Sources	${selectedNames.size} kaynak
+Search failed	Arama başarısız
+Fill search text	Aranacak bir şey yaz
+Appearance & Theme	Görünüm ve tema
+Playback & Media	Oynatma ve medya
+Stream Priorities	Yayın öncelikleri
+Audio & Equalizer	Ses ve ekolayzer
+Subtitles & Styling	Altyazılar ve görünüm
+Downloads Engine	İndirmeler
+Extensions & Sources	Eklentiler ve kaynaklar
+Network & DNS	Ağ ve DNS
+About	Hakkında
+Theme & Colors	Tema ve renkler
+Layout & Dock	Yerleşim ve menü
+Details Page	Ayrıntı sayfası
+Backdrop & Effects	Arka plan ve efektler
+Keyboard Shortcuts	Klavye kısayolları
+Typography	Yazı tipi
+Posters & Cards	Afişler ve kartlar
+Keyboard Shortcuts & Hotkeys	Klavye kısayolları
+Search...	Ara...
+No results.	Sonuç yok.
+Crash report copied to clipboard	Çökme raporu panoya kopyalandı
+About CloudStream Desktop	Perde Stream Desktop hakkında
+CloudStream Desktop Logo	Perde Stream Desktop logosu
+CloudStream Desktop	Perde Stream Desktop
+Source Repositories & Upstream Core	Kaynak kodu ve temel aldığı projeler
+Desktop Source Code	Masaüstü kaynak kodu
+Report desktop bugs & view releases here	Hata bildirimi ve sürümler
+SUPPORT & BUG REPORTS	DESTEK VE HATA BİLDİRİMİ
+Copy System Summary	Sistem özetini kopyala
+Copied	Kopyalandı
+Copy	Kopyala
+Repository: $desktopRepoUrl	Depo: $desktopRepoUrl
+System summary copied to clipboard	Sistem özeti panoya kopyalandı
+Failed to copy system summary	Sistem özeti kopyalanamadı
+Copy Last Crash Report	Son çökme raporunu kopyala
+Legal Notice & Disclaimer	Yasal uyarı
+Legal Notice	Yasal uyarı
+Catalog Shelves	Katalog rafları
+Reset Filters	Süzgeçleri sıfırla
+Navigate to $title	$title sayfasına git
+Hardware Accel	Donanım hızlandırma
+Auto-Play & Skip	Otomatik oynatma ve atlama
+Auto-Play Active	Otomatik oynatma açık
+Priority Stack	Öncelik sırası
+Auto (System Negotiated)	Otomatik (sistem seçer)
+Video Output Driver	Video çıkış sürücüsü
+Smooth Video (Display Resample)	Akıcı video (ekrana uydur)
+Video Cache Buffer RAM	Video ön belleği (RAM)
+Pause Metadata Overlay	Duraklatınca bilgi göster
+Show Server & Quality	Sunucu ve kaliteyi göster
+Highest Available	En yüksek
+Stream Auto-Play & Timeout	Otomatik oynatma ve zaman aşımı
+Auto-Play Streams	Yayınları otomatik oynat
+Stream Probe & Failover Timeout	Yayın deneme zaman aşımı
+Aggressive (Night Mode)	Güçlü (gece modu)
+Equalizer Profile	Ekolayzer profili
+Flat (Neutral / Default)	Düz (varsayılan)
+Bass Boost (Deep Lows)	Bas güçlendirme
+Vocal Boost (Clear Dialogue)	Konuşma güçlendirme (net diyalog)
+Volume Overdrive (Boost to 200%)	Ses yükseltme (%200'e kadar)
+After 2 Episodes	2 bölümden sonra
+After 4 Episodes	4 bölümden sonra
+Off (Never Prompt)	Kapalı (hiç sorma)
+Zoom Out UI (-10% Scale)	Arayüzü küçült (-%10)
+Global	Genel
+Reset UI Zoom to 100%	Arayüz boyutunu %100 yap
+Refresh Home Feeds & Catalogs	Ana sayfayı ve katalogları yenile
+Hard Reload Active View	Bu ekranı baştan yükle
+Play Network Stream (M3U8 / MPD / Direct URL)	Ağ yayını oynat (M3U8 / MPD / adres)
+Play / Pause Video	Videoyu oynat / duraklat
+Player	Oynatıcı
+Seek Backward 10s	10 sn geri sar
+Seek Forward 10s	10 sn ileri sar
+Hold Click	Basılı tut
+Double Click	Çift tıklama
+Volume Up (+5%)	Sesi aç (+%5)
+Decrease Playback Speed (-0.25x)	Yavaşlat (-0.25x)
+Reset Playback Speed to 1.0x Normal	Hızı normale (1.0x) döndür
+Navigate Focus Forward	Odağı ileri taşı
+Navigate Focus Backward	Odağı geri taşı
+Reset	Sıfırla
+Decrease	Azalt
+Active Priority Queue	Etkin öncelik sırası
+Drag to reorder	Sıralamak için sürükle
+Code: $code	Kod: $code
+Override Embedded Subtitles	Gömülü altyazıyı geçersiz kıl
+Text Color	Yazı rengi
+Bold	Kalın
+Italic	Eğik
+Uppercase All Subtitles	Altyazıyı büyük harf yap
+Border	Kenarlık
+Border Color	Kenarlık rengi
+Border Size	Kenarlık kalınlığı
+Shadow	Gölge
+Shadow Color	Gölge rengi
+Shadow Offset	Gölge kayması
+Shadow Blur	Gölge bulanıklığı
+Reset to Defaults	Varsayılana dön
+Passed: ${testState.passed}	Çalışan: ${testState.passed}
+Failed: ${testState.failed}	Çalışmayan: ${testState.failed}
+Total: ${testState.total}	Toplam: ${testState.total}
+All (${allProviders.size})	Tümü (${allProviders.size})
+Passed (${testState.passed})	Çalışan (${testState.passed})
+Failed (${testState.failed})	Çalışmayan (${testState.failed})
+No passed providers yet.	Henüz çalışan kaynak yok.
+No failed providers!	Çalışmayan kaynak yok!
+No providers available to test.	Test edilecek kaynak yok.
+Passed	Çalışıyor
+Not Tested	Test edilmedi
+Check for updates	Güncellemeleri denetle
+ • Published: ${update.publishedAt}	 • Yayın: ${update.publishedAt}
+View & Update	Gör ve güncelle
+Source: $sourceDisplayName	Kaynak: $sourceDisplayName
+Folder	Klasör
+Delete	Sil
+Backup failed: ${e.message}	Yedekleme başarısız: ${e.message}
+Update check failed: ${e.message}	Güncelleme denetlenemedi: ${e.message}
+Failed to check update: ${e.message}	Güncelleme denetlenemedi: ${e.message}
+Failed to set directory: ${e.message}	Klasör ayarlanamadı: ${e.message}
+Curated Palette	Hazır renkler
+Reset to Default	Varsayılana dön
+Apply & Save	Uygula ve kaydet
+Episode ${idx + 1}	Bölüm ${idx + 1}
+Preview	Önizleme
+Decrease $label	$label azalt
+Live Preview	Canlı önizleme
+Popular Series & Shows	Popüler diziler
+Light Theme	Açık tema
+AMOLED Black	AMOLED siyah
+Wallpaper Active	Duvar kâğıdı açık
+No Effects	Efekt yok
+Details Page Layout	Ayrıntı sayfası yerleşimi
+Card Style Presets	Kart stilleri
+Poster Card Width	Afiş genişliği
+Card Layout Style	Kart yerleşimi
+Home Spotlight Hero	Ana sayfa öne çıkanlar
+Hero Auto-Slide Delay	Öne çıkanlar geçiş süresi
+Backdrop Blur Radius	Arka plan bulanıklığı
+Hide Provider & Scraper Names Everywhere	Kaynak adlarını her yerde gizle
+Show SUB / DUB Audio Badges	Altyazılı / dublaj rozetlerini göster
+Text Legibility Shadows	Yazı gölgeleri
+Text Shadow Blur Radius	Yazı gölgesi bulanıklığı
+Poster Depth Effect	Afiş derinlik efekti
+Left Sidebar (Default)	Sol kenar çubuğu (varsayılan)
+Top Bar (Header)	Üst çubuk
+Bottom Bar	Alt çubuk
+Right Sidebar	Sağ kenar çubuğu
+Global UI Scale / Zoom	Arayüz boyutu
+Reset (100%)	Sıfırla (100%)
+Clock & Date Display Mode	Saat ve tarih gösterimi
+Time & Date	Saat ve tarih
+Time Format	Saat biçimi
+Date Format	Tarih biçimi
+Full (30 August 2026)	Uzun (30 Ağustos 2026)
+Quality Badges (4K / 1080p)	Kalite rozetleri (4K / 1080p)
+Blue	Mavi
+Purple	Mor
+Amber	Kehribar
+Red	Kırmızı
+Dark Mode	Koyu tema
+Light Mode	Açık tema
+Cast & Profile Photos	Oyuncu ve profil fotoğrafları
+Apply Color	Rengi uygula
+Hex Code	Hex kodu
+Wallpaper Image	Duvar kâğıdı resmi
+Active Wallpaper	Etkin duvar kâğıdı
+Choose Wallpaper Image	Duvar kâğıdı seç
+No Custom Wallpaper Active	Duvar kâğıdı yok
+Blur	Bulanıklık
+Opacity	Saydamlık
+UI Card & Glass Opacity	Kart saydamlığı
+UI Scale: 100% (Default)	Arayüz boyutu: 100% (varsayılan)
+Light	Açık
+Dark	Koyu
+Classic Dark	Klasik koyu

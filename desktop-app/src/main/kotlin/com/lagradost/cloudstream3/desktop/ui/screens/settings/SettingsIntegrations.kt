@@ -1,0 +1,609 @@
+package com.lagradost.cloudstream3.desktop.ui.screens.settings
+
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.OpenInNew
+import androidx.compose.material.icons.filled.*
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import com.lagradost.cloudstream3.desktop.metadata.MetadataConfig
+import com.lagradost.cloudstream3.desktop.stremio.StremioAddonManager
+import com.lagradost.cloudstream3.desktop.ui.components.AppToastManager
+import com.lagradost.cloudstream3.desktop.ui.components.DesktopBadgePill
+import com.lagradost.cloudstream3.desktop.ui.components.DesktopButton
+import com.lagradost.cloudstream3.desktop.ui.components.DesktopChipFlowRow
+import com.lagradost.cloudstream3.desktop.ui.components.DesktopFilledTonalButton
+import com.lagradost.cloudstream3.desktop.ui.components.DesktopSwitch
+import com.lagradost.cloudstream3.desktop.ui.components.LocalDesktopTheme
+import com.lagradost.cloudstream3.desktop.ui.screens.details.TmdbEnrichmentService
+
+/**
+ * Main Metadata & Integrations Hub.
+ * Features 4 high-level dashboard cards that drill down into dedicated Sub-Screens.
+ */
+@Composable
+fun SettingsIntegrations(
+    onNavigateToSubScreen: (SettingsSubScreen) -> Unit = {},
+) {
+    val tmdbEnabled by MetadataConfig.tmdbEnabled.collectAsState()
+    val customTmdbKey by MetadataConfig.customTmdbApiKey.collectAsState()
+    val tmdbLanguage by MetadataConfig.tmdbLanguage.collectAsState()
+
+    val anilistEnabled by MetadataConfig.anilistEnabled.collectAsState()
+    val kitsuEnabled by MetadataConfig.kitsuEnabled.collectAsState()
+    val animeTitleLang by MetadataConfig.animeTitleLanguage.collectAsState()
+    val animePrimary by MetadataConfig.animePrimaryProvider.collectAsState()
+
+    val stremioAddons by StremioAddonManager.addons.collectAsState()
+
+    SettingsScrollablePage {
+        SettingsIntroBannerCard(
+            icon = Icons.Default.AutoAwesome,
+            title = "Metadata & Integrations Hub",
+            subtitle = "Manage native artwork engines, anime GraphQL providers, and community Stremio catalogs.",
+            modifier = Modifier.highlightAndScrollIfRequested("Metadata & Integrations Hub"),
+        )
+
+        // 1. TMDB Engine Studio Card
+        IntegrationHubCard(
+            title = "The Movie Database (TMDB)",
+            subtitle = "Provides backdrops, logos, actors, movie financials, TV networks, and trailers.",
+            icon = Icons.Default.Movie,
+            enabled = tmdbEnabled,
+            onToggle = { MetadataConfig.setTmdbEnabled(it) },
+            badges = listOf(
+                when {
+                    customTmdbKey.isNotBlank() -> "Custom API Key"
+                    TmdbEnrichmentService.hasBakedApiKey() -> "Built-in API Key"
+                    else -> "API Key Required"
+                },
+                "Lang: $tmdbLanguage",
+            ),
+            buttonLabel = "Configure TMDB Studio",
+            onConfigureClick = { onNavigateToSubScreen(SettingsSubScreen.INTEGRATIONS_TMDB) },
+        )
+
+        // 2. Anime Engines Studio Card (AniList & Kitsu)
+        val animeActive = anilistEnabled || kitsuEnabled
+        IntegrationHubCard(
+            title = "Anime Engines (AniList & Kitsu)",
+            subtitle = "Japanese voice actors, character photos, studio badges, and simulcast air schedules.",
+            icon = Icons.Default.Animation,
+            enabled = animeActive,
+            onToggle = {
+                MetadataConfig.setAniListEnabled(it)
+                MetadataConfig.setKitsuEnabled(it)
+            },
+            badges = listOf(
+                "Primary: ${if (animePrimary == "anilist") "AniList" else "Kitsu"}",
+                "Title: ${animeTitleLang.replaceFirstChar { it.uppercase() }}",
+            ),
+            buttonLabel = "Configure Anime Studio",
+            onConfigureClick = { onNavigateToSubScreen(SettingsSubScreen.INTEGRATIONS_ANIME) },
+        )
+
+        // 3. Stremio Addons Ecosystem Card
+        val metadataAddons = remember(stremioAddons) { stremioAddons.filter { it.providesMetadata } }
+        val theme = LocalDesktopTheme.current
+        Surface(
+            shape = RoundedCornerShape(16.dp),
+            color = when {
+                theme.isLightMode -> theme.SurfaceCard
+                theme.isAmoled -> Color.Black
+                else -> MaterialTheme.colorScheme.surfaceVariant.copy(alpha = theme.cardOpacity)
+            },
+            border = BorderStroke(
+                1.dp,
+                if (theme.isLightMode) theme.Divider else MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.35f),
+            ),
+            modifier = Modifier
+                .fillMaxWidth()
+                .highlightAndScrollIfRequested("Stremio Community Addons"),
+        ) {
+            Row(
+                modifier = Modifier.padding(20.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.SpaceBetween,
+            ) {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(14.dp),
+                    modifier = Modifier.weight(1f),
+                ) {
+                    Box(
+                        modifier = Modifier
+                            .size(40.dp)
+                            .clip(RoundedCornerShape(10.dp))
+                            .background(MaterialTheme.colorScheme.tertiary.copy(alpha = 0.15f)),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Icon(
+                            Icons.Default.Extension,
+                            contentDescription = null,
+                            tint = MaterialTheme.colorScheme.tertiary,
+                            modifier = Modifier.size(22.dp),
+                        )
+                    }
+                    Column {
+                        Text(
+                            text = "Stremio Community Addons",
+                            style = MaterialTheme.typography.titleMedium,
+                            fontWeight = FontWeight.Bold,
+                            color = MaterialTheme.colorScheme.onSurface,
+                        )
+                        Text(
+                            text = "Manage community manifests, catalogs, and streaming resolvers under Extensions & Sources (${stremioAddons.size} active, ${metadataAddons.size} metadata providers).",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                }
+                Spacer(Modifier.width(16.dp))
+                DesktopFilledTonalButton(
+                    onClick = { SettingsSession.selectedLeaf = LeafTab.EXTENSIONS },
+                ) {
+                    Icon(Icons.AutoMirrored.Filled.OpenInNew, contentDescription = null, modifier = Modifier.size(16.dp))
+                    Spacer(Modifier.width(6.dp))
+                    Text("Open Addons Hub")
+                }
+            }
+        }
+
+        // 4. Explore & Catalog Shelves Card
+        Surface(
+            shape = RoundedCornerShape(16.dp),
+            color = when {
+                theme.isLightMode -> theme.SurfaceCard
+                theme.isAmoled -> Color.Black
+                else -> MaterialTheme.colorScheme.surfaceVariant.copy(alpha = theme.cardOpacity)
+            },
+            border = BorderStroke(
+                1.dp,
+                if (theme.isLightMode) theme.Divider else MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.35f),
+            ),
+            modifier = Modifier
+                .fillMaxWidth()
+                .highlightAndScrollIfRequested("Explore & Catalog Shelves"),
+        ) {
+            Row(
+                modifier = Modifier.padding(20.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.SpaceBetween,
+            ) {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(14.dp),
+                    modifier = Modifier.weight(1f),
+                ) {
+                    Box(
+                        modifier = Modifier
+                            .size(40.dp)
+                            .clip(RoundedCornerShape(10.dp))
+                            .background(MaterialTheme.colorScheme.secondary.copy(alpha = 0.15f)),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Icon(
+                            Icons.Default.Explore,
+                            contentDescription = null,
+                            tint = MaterialTheme.colorScheme.secondary,
+                            modifier = Modifier.size(22.dp),
+                        )
+                    }
+                    Column {
+                        Text(
+                            text = "Explore & Catalog Shelves",
+                            style = MaterialTheme.typography.titleMedium,
+                            fontWeight = FontWeight.Bold,
+                            color = MaterialTheme.colorScheme.onSurface,
+                        )
+                        Text(
+                            text = "Reorder catalog categories via drag-and-drop, toggle category visibility on or off, and customize shelf titles for the Explore page.",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                }
+                Spacer(Modifier.width(16.dp))
+                DesktopFilledTonalButton(
+                    onClick = { onNavigateToSubScreen(SettingsSubScreen.EXPLORE_CATALOGS) },
+                ) {
+                    Icon(Icons.Default.Tune, contentDescription = null, modifier = Modifier.size(16.dp))
+                    Spacer(Modifier.width(6.dp))
+                    Text("Manage Shelves")
+                }
+            }
+        }
+    }
+}
+
+/**
+ * Sub-Screen 1: Dedicated TMDB Studio.
+ */
+@Composable
+fun SettingsTmdbScreen() {
+    val tmdbEnabled by MetadataConfig.tmdbEnabled.collectAsState()
+    val customTmdbKey by MetadataConfig.customTmdbApiKey.collectAsState()
+    val tmdbLanguage by MetadataConfig.tmdbLanguage.collectAsState()
+    val tmdbImageLanguage by MetadataConfig.tmdbImageLanguage.collectAsState()
+    val tmdbIncludeAdult by MetadataConfig.tmdbIncludeAdult.collectAsState()
+    val showFinancials by MetadataConfig.showFinancials.collectAsState()
+    val separateNetworks by MetadataConfig.separateNetworks.collectAsState()
+    val maxTrailers by MetadataConfig.maxTrailers.collectAsState()
+
+    var editingTmdbKey by remember(customTmdbKey) { mutableStateOf(customTmdbKey) }
+
+    val languages = listOf(
+        "en-US" to "English (United States)",
+        "es-ES" to "Español (España)",
+        "es-MX" to "Español (Latinoamérica)",
+        "fr-FR" to "Français (France)",
+        "de-DE" to "Deutsch (Deutschland)",
+        "it-IT" to "Italiano (Italia)",
+        "pt-BR" to "Português (Brasil)",
+        "ja-JP" to "日本語 (Japanese)",
+        "ko-KR" to "한국어 (Korean)",
+        "zh-CN" to "中文 (简体中文)",
+        "ru-RU" to "Русский (Russian)",
+        "hi-IN" to "हिन्दी (Hindi)",
+        "ar-SA" to "العربية (Arabic)",
+    )
+
+    SettingsScrollablePage {
+        // Master Toggle Card
+        SettingsGroupCard(title = "The Movie Database (TMDB)") {
+            SettingsToggleItem(
+                label = "Enable TMDB Metadata Engine",
+                subtitle = "Enriches movies and TV series with high-resolution backdrops, logos, cast, and trailers.",
+                checked = tmdbEnabled,
+                onCheckedChange = { MetadataConfig.setTmdbEnabled(it) },
+            )
+        }
+
+        if (tmdbEnabled) {
+            // API Key Card
+            SettingsGroupCard(title = "TMDB API Key") {
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .highlightAndScrollIfRequested("TMDB API Key")
+                        .padding(vertical = 4.dp, horizontal = 4.dp),
+                    verticalArrangement = Arrangement.spacedBy(10.dp),
+                ) {
+                    OutlinedTextField(
+                        value = editingTmdbKey,
+                        onValueChange = { editingTmdbKey = it },
+                        label = { Text("Custom V3 API Key (Optional)") },
+                        placeholder = {
+                            Text(
+                                if (TmdbEnrichmentService.hasBakedApiKey()) {
+                                    "Leave blank to use build-configured key"
+                                } else {
+                                    "Enter your TMDB v3 API key"
+                                },
+                            )
+                        },
+                        singleLine = true,
+                        modifier = Modifier.fillMaxWidth(),
+                        shape = RoundedCornerShape(10.dp),
+                        trailingIcon = {
+                            if (editingTmdbKey != customTmdbKey) {
+                                DesktopButton(
+                                    onClick = {
+                                        MetadataConfig.setCustomTmdbApiKey(editingTmdbKey)
+                                        AppToastManager.showSuccess("TMDB API Key updated")
+                                    },
+                                    shape = com.lagradost.cloudstream3.desktop.ui.theme.LocalDesktopButtonShapes.current.compact,
+                                    modifier = Modifier.padding(end = 4.dp),
+                                ) {
+                                    Text("Save", fontSize = 12.sp)
+                                }
+                            }
+                        },
+                    )
+                    Text(
+                        text = when {
+                            customTmdbKey.isNotBlank() -> "✓ Using your custom user TMDB API key."
+                            TmdbEnrichmentService.hasBakedApiKey() -> "✓ Using build-configured TMDB API key."
+                            else -> "No TMDB key configured in this build. Enter a custom TMDB v3 API key above or set tmdb.key in local.properties."
+                        },
+                        style = MaterialTheme.typography.bodySmall,
+                        color = if (customTmdbKey.isNotBlank() || TmdbEnrichmentService.hasBakedApiKey()) {
+                            MaterialTheme.colorScheme.primary
+                        } else {
+                            MaterialTheme.colorScheme.error
+                        },
+                    )
+                }
+            }
+
+            // Localization Card
+            SettingsGroupCard(title = "Localization & Artwork") {
+                SettingsDropdownItem(
+                    label = "Overview & Title Language",
+                    subtitle = "Preferred language for plot summaries, taglines, and episode titles.",
+                    options = languages,
+                    currentValue = tmdbLanguage,
+                    onSelectionChanged = { MetadataConfig.setTmdbLanguage(it) },
+                )
+
+                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f))
+
+                SettingsDropdownItem(
+                    label = "Poster & Backdrop Language Priority",
+                    subtitle = "Order of preference for poster and backdrop image languages.",
+                    options = listOf(
+                        "en,en-US,null" to "International English (en, en-US, no text)",
+                        "null,en" to "Clean Textless Artwork First (null, en)",
+                        "auto" to "Match Localized Metadata Language",
+                    ),
+                    currentValue = tmdbImageLanguage,
+                    onSelectionChanged = { MetadataConfig.setTmdbImageLanguage(it) },
+                )
+            }
+
+            // Display Features Card
+            SettingsGroupCard(title = "Display & Details Features") {
+                SettingsToggleItem(
+                    label = "Show Movie Financials (Budget & Box Office)",
+                    subtitle = "Display production budget and worldwide box office earnings in the hero specs.",
+                    checked = showFinancials,
+                    onCheckedChange = { MetadataConfig.setShowFinancials(it) },
+                )
+
+                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f))
+
+                SettingsToggleItem(
+                    label = "Separate Networks & Studios",
+                    subtitle = "Split broadcaster logos (HBO, Netflix, Apple TV+) from production companies.",
+                    checked = separateNetworks,
+                    onCheckedChange = { MetadataConfig.setSeparateNetworks(it) },
+                )
+
+                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f))
+
+                SettingsToggleItem(
+                    label = "Include Adult (18+) Content in TMDB Search",
+                    subtitle = "Allows matching against 18+ adult titles in TMDB catalog queries.",
+                    checked = tmdbIncludeAdult,
+                    onCheckedChange = { MetadataConfig.setTmdbIncludeAdult(it) },
+                )
+            }
+
+            // TVmaze Secondary TV Engine Card
+            val tvmazeEnabled by MetadataConfig.tvmazeEnabled.collectAsState()
+            SettingsGroupCard(title = "TVmaze TV Engine (Precision Schedules & Fallback)") {
+                SettingsToggleItem(
+                    label = "TVmaze TV Series Metadata",
+                    subtitle = "Zero-key secondary engine. Enriches streaming web channels (Prime Video, Apple TV+), exact upcoming air dates, and missing episode stills.",
+                    checked = tvmazeEnabled,
+                    onCheckedChange = { MetadataConfig.setTvmazeEnabled(it) },
+                )
+            }
+
+            // Media & Trailers Card
+            SettingsGroupCard(title = "Video Trailers & Clips") {
+                SettingsDropdownItem(
+                    label = "Maximum Trailers to Fetch",
+                    subtitle = "Limits the number of YouTube video clips loaded to keep details instant.",
+                    options = listOf(
+                        5 to "5 Trailers & Teasers",
+                        10 to "10 Trailers & Clips (Recommended)",
+                        15 to "15 Video Clips",
+                        25 to "25 Video Clips (Deep Library)",
+                    ),
+                    currentValue = maxTrailers,
+                    onSelectionChanged = { MetadataConfig.setMaxTrailers(it) },
+                )
+            }
+        }
+    }
+}
+
+/**
+ * Sub-Screen 2: Dedicated Anime Engines Studio (AniList & Kitsu).
+ */
+@Composable
+fun SettingsAnimeScreen() {
+    val anilistEnabled by MetadataConfig.anilistEnabled.collectAsState()
+    val kitsuEnabled by MetadataConfig.kitsuEnabled.collectAsState()
+    val animeTitleLang by MetadataConfig.animeTitleLanguage.collectAsState()
+    val animeVoiceCast by MetadataConfig.animeVoiceCast.collectAsState()
+    val animeSimulcast by MetadataConfig.animeSimulcast.collectAsState()
+    val animeStudios by MetadataConfig.animeStudios.collectAsState()
+    val animePrimary by MetadataConfig.animePrimaryProvider.collectAsState()
+
+    SettingsScrollablePage {
+        // Engine Priority & Providers Card
+        SettingsGroupCard(title = "Anime Metadata Providers") {
+            SettingsToggleItem(
+                label = "AniList (Official GraphQL Engine)",
+                subtitle = "High-res banner artwork, Japanese voice actors with photos, and simulcast schedules.",
+                checked = anilistEnabled,
+                onCheckedChange = { MetadataConfig.setAniListEnabled(it) },
+            )
+
+            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f))
+
+            SettingsToggleItem(
+                label = "Kitsu (REST API Fallback Engine)",
+                subtitle = "Secondary anime catalog for Romaji and alternative English title resolution.",
+                checked = kitsuEnabled,
+                onCheckedChange = { MetadataConfig.setKitsuEnabled(it) },
+            )
+
+            if (anilistEnabled && kitsuEnabled) {
+                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f))
+
+                SettingsDropdownItem(
+                    label = "Primary Anime Metadata Engine",
+                    subtitle = "Select which engine resolves anime metadata first.",
+                    options = listOf(
+                        "anilist" to "AniList (GraphQL) — Recommended",
+                        "kitsu" to "Kitsu (REST API)",
+                    ),
+                    currentValue = animePrimary,
+                    onSelectionChanged = { MetadataConfig.setAnimePrimaryProvider(it) },
+                )
+            }
+        }
+
+        // Title Naming Preferences
+        SettingsGroupCard(title = "Anime Title Naming") {
+            SettingsDropdownItem(
+                label = "Preferred Title Language",
+                subtitle = "Format used for anime series titles across details and player.",
+                options = listOf(
+                    "romaji" to "Romaji (e.g. Sousou no Frieren, Kimetsu no Yaiba)",
+                    "english" to "English (e.g. Frieren: Beyond Journey's End, Demon Slayer)",
+                    "native" to "Native Japanese (e.g. 葬送のフリーレン, 鬼滅の刃)",
+                ),
+                currentValue = animeTitleLang,
+                onSelectionChanged = { MetadataConfig.setAnimeTitleLanguage(it) },
+            )
+        }
+
+        // Anime Rich Metadata Features
+        SettingsGroupCard(title = "Anime Rich Features") {
+            SettingsToggleItem(
+                label = "Japanese Voice Cast & Character Photos",
+                subtitle = "Display anime character portraits linked with Japanese voice actor cards.",
+                checked = animeVoiceCast,
+                onCheckedChange = { MetadataConfig.setAnimeVoiceCast(it) },
+            )
+
+            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f))
+
+            SettingsToggleItem(
+                label = "Simulcast Schedules & Airing Countdowns",
+                subtitle = "Synthesize locked episode cards with real-time countdowns for airing seasonal anime.",
+                checked = animeSimulcast,
+                onCheckedChange = { MetadataConfig.setAnimeSimulcast(it) },
+            )
+
+            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f))
+
+            SettingsToggleItem(
+                label = "Animation Studio Badges",
+                subtitle = "Display official animation studio badges (MAPPA, Ufotable, Madhouse, Bones).",
+                checked = animeStudios,
+                onCheckedChange = { MetadataConfig.setAnimeStudios(it) },
+            )
+        }
+    }
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Reusable Component Helpers
+// ─────────────────────────────────────────────────────────────────────────────
+
+@Composable
+private fun IntegrationHubCard(
+    title: String,
+    subtitle: String,
+    icon: ImageVector,
+    enabled: Boolean,
+    onToggle: (Boolean) -> Unit,
+    badges: List<String>,
+    buttonLabel: String,
+    onConfigureClick: () -> Unit,
+) {
+    val theme = LocalDesktopTheme.current
+    Surface(
+        shape = RoundedCornerShape(16.dp),
+        color = when {
+            theme.isLightMode -> theme.SurfaceCard
+            theme.isAmoled -> Color.Black
+            else -> MaterialTheme.colorScheme.surfaceVariant.copy(alpha = theme.cardOpacity)
+        },
+        border = BorderStroke(
+            1.dp,
+            if (theme.isLightMode) theme.Divider else MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.35f),
+        ),
+        modifier = Modifier
+            .fillMaxWidth()
+            .highlightAndScrollIfRequested(title),
+    ) {
+        Column(
+            modifier = Modifier.padding(20.dp),
+            verticalArrangement = Arrangement.spacedBy(14.dp),
+        ) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Box(
+                    modifier = Modifier
+                        .size(36.dp)
+                        .clip(RoundedCornerShape(8.dp))
+                        .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.15f)),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Icon(
+                        icon,
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.primary,
+                        modifier = Modifier.size(20.dp),
+                    )
+                }
+                Spacer(Modifier.width(12.dp))
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(
+                        text = title,
+                        style = MaterialTheme.typography.titleMedium,
+                        fontWeight = FontWeight.Bold,
+                        color = MaterialTheme.colorScheme.onSurface,
+                    )
+                    Text(
+                        text = subtitle,
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+                Spacer(Modifier.width(12.dp))
+                DesktopSwitch(checked = enabled, onCheckedChange = onToggle)
+            }
+
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.SpaceBetween,
+            ) {
+                DesktopChipFlowRow(
+                    horizontalSpacing = 8.dp,
+                    verticalSpacing = 6.dp,
+                    modifier = Modifier.weight(1f, fill = false).padding(end = 12.dp),
+                ) {
+                    badges.forEach { badge ->
+                        DesktopBadgePill(
+                            text = badge,
+                            containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.6f),
+                            contentColor = MaterialTheme.colorScheme.primary,
+                            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.3f)),
+                            fontWeight = FontWeight.Medium,
+                            contentPadding = PaddingValues(horizontal = 8.dp, vertical = 4.dp),
+                        )
+                    }
+                }
+
+                DesktopButton(
+                    onClick = onConfigureClick,
+                ) {
+                    Text(buttonLabel, fontSize = 13.sp, maxLines = 1, softWrap = false)
+                    Spacer(Modifier.width(6.dp))
+                    Icon(Icons.Default.ChevronRight, contentDescription = null, modifier = Modifier.size(16.dp))
+                }
+            }
+        }
+    }
+}

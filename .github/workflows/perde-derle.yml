@@ -1,0 +1,76 @@
+# Perde Stream Desktop: Windows kurulum dosyası.
+#   - Elle çalıştırma (Actions › Perde derle › Run workflow): kurulum dosyası "artifact" olarak çıkar.
+#   - "v*" etiketi gönderilince: aynı dosyalar GitHub Releases'e konur (uygulamanın güncelleyicisi oradan okur).
+# Asıl projenin testleri İngilizce yazılara baktığı için burada çalıştırılmaz.
+name: Perde derle
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+    - uses: actions/checkout@v4
+      with:
+        submodules: recursive
+        fetch-depth: 1
+
+    - uses: actions/setup-java@v4
+      with:
+        java-version: '21'
+        distribution: 'temurin'
+
+    - uses: gradle/actions/setup-gradle@v3
+
+    - name: libmpv-2.dll
+      shell: pwsh
+      env:
+        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      run: pwsh -File ".github/scripts/fetch-libmpv.ps1"
+
+    - name: Sürüm
+      id: v
+      shell: bash
+      run: |
+        if [[ "$GITHUB_REF_TYPE" == "tag" ]]; then V=${GITHUB_REF_NAME#v}; else V=$(cat perde/SURUM); fi
+        echo "version=$V" >> "$GITHUB_OUTPUT"
+
+    - name: Derle (uygulama, MSI, taşınabilir zip)
+      shell: bash
+      run: ./gradlew :desktop-app:createReleaseDistributable :desktop-app:verifyReleaseDistributableSmoke -PrequireMpv=true :desktop-app:packageReleaseMsi :desktop-app:packageReleasePortableZip -PAPP_VERSION=${{ steps.v.outputs.version }} --no-daemon --no-build-cache
+
+    - name: Inno Setup
+      run: choco install innosetup --yes
+
+    - name: Kurulum dosyası
+      shell: pwsh
+      run: |
+        "#define AppVersion `"${{ steps.v.outputs.version }}`"" | Out-File installer/version.iss -Encoding ascii
+        $n = ("${{ steps.v.outputs.version }}" -replace '[^0-9.]', '').Split('.') + @('0','0','0','0')
+        "#define NumericVersion `"$($n[0..3] -join '.')`"" | Out-File installer/version.iss -Append -Encoding ascii
+        & "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" "installer\setup.iss"
+        if (-not (Get-ChildItem desktop-app/build/outputs -Filter "Perde-Stream-Setup-*.exe")) { Write-Error "kurulum dosyası çıkmadı"; exit 1 }
+
+    - uses: actions/upload-artifact@v4
+      with:
+        name: Perde-Stream-Setup
+        path: |
+          desktop-app/build/outputs/Perde-Stream-Setup-*.exe
+          desktop-app/build/outputs/Perde-Stream-Portable-*.zip
+
+    - name: Yayınla
+      if: github.ref_type == 'tag'
+      uses: softprops/action-gh-release@v2
+      with:
+        files: |
+          desktop-app/build/outputs/Perde-Stream-Setup-*.exe
+          desktop-app/build/outputs/Perde-Stream-Portable-*.zip
+        prerelease: false
+        make_latest: true
